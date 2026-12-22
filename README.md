@@ -2,6 +2,14 @@
 
 本仓库包含触觉毛笔的传感硬件、采集工具及书写机器人相关代码。当前硬件入口已更新为 **11 × 40 mm 四层笔杆传感板**；圆形板和早期双层方案保留为历史资料。
 
+## PenScope 0.18.4 · 触觉毛笔交接
+
+**拿到笔后先看 [Windows / macOS 安装与第一次试笔](src/brushbot/pen_monitor/README.md)。** 已有配套固件时无需重刷。将 SW1 拨到 USB，用数据线连接，确认三个传感器正常后悬空归零。连接默认 100 Hz，只做预览，按 **开始采集** 才保存数据。
+
+- [桌面端源码](src/brushbot/pen_monitor/)提供三轴曲线、笔锋罗盘、IMU 整笔姿态和纸面挤压预览。换电脑时按指南重新做三姿态标定，地磁补偿参数保存在本机。
+- [长条板 USB 固件](firmware/pen_strip_teammate/README.md)包含 ESP32-S3 引脚、编译烧录步骤和 21 列数据格式。使用这套固件时，桌面端只需要 [PenScope 依赖](requirements-penscope.txt)。
+- [离线测试](tests/test_pen_monitor.py)覆盖数据解析、校准、断流、记录和显示。个人采集数据、设备标定和应用构建产物留在本机。
+
 ## 当前笔杆板 · 2026-11-05
 
 - [详细信息与操作指南](hardware/pen_sensor_strip_v1/README.md)：器件、接口、GPIO、USB/BAT 供电、接线、烧录、传感器和 BLE 使用。
@@ -12,9 +20,9 @@
 
 当前设计采用 ESP32-S3-PICO-1-N8R8、板载 MLX90393、LSM6DSOX 和外接笔头 MLX90393。两颗磁传感器各用一路 I²C，IMU 使用四线 SPI。USB-C 位于笔尾，电池焊盘同端，笔头接口位于另一端。
 
-SW1 强制选择 USB 或电池：所选电源接入即上电，缺失时不自动回退。板上不充电，SW1 不负责切换 USB/BLE 通信模式。**使用方案已确认：实验／测试使用 USB 版固件；演示前通过 USB 烧录 BLE 版，再拔 USB、选 BAT、电池供电。两套固件和电脑接收程序待实现及实测，当前 PCB 保持不变。**
+SW1 强制选择 USB 或电池供电。所选电源接入即上电，缺失时不自动回退。板上不充电，SW1 只切换电源。本分支提供 USB 通信，BLE 演示固件尚未实现。
 
-2026-11-05 正式 PCB 已将 U5 旁 VSYS 短颈改为 0.40 mm，并采用平滑渐变接入焊盘；此前 USB 孔避让和电池 GND 丝印调整均保留。原工程保存重开后 DRC 0、27/27 网络连通，新 Gerber 连通检查通过。首板上电、USB、三传感器采集、BLE、温升、射频和制造装配仍待验证。
+2026-11-05 正式 PCB 已将 U5 旁 VSYS 短颈改为 0.40 mm，并采用平滑渐变接入焊盘；此前 USB 孔避让和电池 GND 丝印调整均保留。原工程保存重开后 DRC 0、27/27 网络连通，新 Gerber 连通检查通过。以上是制板前的验证记录。实物 USB 采集及校准请按上方 PenScope 指南操作。
 
 ![当前 Gerber 正反面 CAM 预览](hardware/pen_sensor_strip_v1/verification/20261105_vsys/PCB_Gerber_top_bottom.png)
 

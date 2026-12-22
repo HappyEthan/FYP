@@ -6,6 +6,7 @@ dependencies = ["numpy", "pybullet", "pillow", "matplotlib", "mujoco"]
 
 [project.optional-dependencies]
 monitor = ["pyqtgraph>=0.13", "PyQt5>=5.15", "pyserial>=3.5"]
+pen-monitor = ["pyqtgraph>=0.14,<0.15", "PySide6-Essentials>=6.8,<7", "pyserial==3.5"]
 
 [build-system]
 requires = ["setuptools>=61"]
