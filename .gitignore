@@ -81,3 +81,6 @@ tmp/
 .codex_ppt_review/
 archive/presentations/
 output/
+
+# PenScope 单文件版本的本地设备偏好
+PenScope/configs/
