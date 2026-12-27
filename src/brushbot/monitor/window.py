@@ -17,7 +17,7 @@ from brushbot.monitor import sources as S
 from brushbot.monitor.experiment_panel import ExperimentPanel
 from brushbot.monitor.cartesian_return_panel import CartesianReturnPanel
 from brushbot.monitor.control import MonitorControlServer
-from brushbot.platform_support import default_serial_port, runtime_temp_path
+from brushbot.core.platform_support import default_serial_port, runtime_temp_path
 
 BUF_SECONDS = 60
 RATE_HZ = 100

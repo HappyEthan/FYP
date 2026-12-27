@@ -4,8 +4,8 @@ from __future__ import annotations
 import math
 import numpy as np
 
-from brushbot.feedforward import lookup_depth_m, validate_context
-from brushbot.strokeplan_compile import sample_stroke
+from brushbot.planning.feedforward import lookup_depth_m, validate_context
+from brushbot.planning.strokeplan_compile import sample_stroke
 
 DT = .02
 CHARACTER_ENTRY = dict(mode='directional_character', assume_pose_invariant=True,

@@ -42,7 +42,7 @@ status: active
 
 ## 已实现的入口
 
-脚本为 [`scripts/stroke_templates.py`](../../scripts/stroke_templates.py)，核心位于 [`src/brushbot/stroke_templates/`](../../src/brushbot/stroke_templates/)。教学图缓存在本机后全部离线运行，无新产品依赖。自带数据分别标记教学规则重建、字体或解析几何原型，不能替代实测书写参考。
+脚本为 [`scripts/stroke_templates.py`](../../scripts/stroke_templates.py)，核心位于 [`src/brushbot/planning/stroke_templates/`](../../src/brushbot/planning/stroke_templates/)。教学图缓存在本机后全部离线运行，无新产品依赖。自带数据分别标记教学规则重建、字体或解析几何原型，不能替代实测书写参考。
 
 **固定首页：[笔画与字的资料库](../../outputs/stroke_templates/index.html)。** 第一个页签“笔画库”默认打开，按横、竖、撇、捺、点、提及后续折钩从基础到复合展示；第二个页签“字库”浏览原图、彩色 XY、复核状态，点击进入已有修正页。默认各类最新版本，可搜索并切换全部版本；相同内容的副本合并显示。同一类型/写法/风格内部按清单修改时间选最新，复制后重置时间可能改变版本选择。笔画缩略图保留代表参考的原方向，同一类型先除以各自参考宽度再使用共同显示尺度；搜索单条写法也保留这一比例。该比例用于比较几何形状，不表示不同原图具有相同的物理尺寸。
 
@@ -190,7 +190,7 @@ v1 仅检查生成路径不超出 600×600 画布，斜捺仍有约 11.15% 行�
 
 参考资料是[硬笔书法28个基本笔画写法字帖教程](https://zhuanlan.zhihu.com/p/569336204)和[楷书基本笔法十二例](https://www.cn5v.com/2020/03/14226.html)。前者已阅读正文和选用配图，作为结构/方向参考；后者仅核实搜索索引正文，原站配图未核验，作为毛笔笔法的定性约束。硬笔表格中的起行收格往往是累计形态，程序没有把各格骨架拼接，也没有把配图当作实测运动。
 
-[`teaching_recipes.py`](../../src/brushbot/stroke_templates/teaching_recipes.py)保留原五笔，并装配 [`teaching_basics.py`](../../src/brushbot/stroke_templates/teaching_basics.py)中其余写法的三次 Bézier 局部段、阶段、事件、宽度节点；来源映射在 [`teaching_assets.json`](../../src/brushbot/stroke_templates/teaching_assets.json)。控制点、相对宽度数值、事件位置均为人工设定的工程初值。程序按段顺序连接连续 XY；阶段来自配方的 entry/body/exit 标记，不再固定按总弧长的 10%/90% 切分。事件同时保存采样索引、XY、整笔行程 s、阶段内 u 和定性提按/速度提示；s 和 u 都不是时间。
+[`teaching_recipes.py`](../../src/brushbot/planning/stroke_templates/teaching_recipes.py)保留原五笔，并装配 [`teaching_basics.py`](../../src/brushbot/planning/stroke_templates/teaching_basics.py)中其余写法的三次 Bézier 局部段、阶段、事件、宽度节点；来源映射在 [`teaching_assets.json`](../../src/brushbot/planning/stroke_templates/teaching_assets.json)。控制点、相对宽度数值、事件位置均为人工设定的工程初值。程序按段顺序连接连续 XY；阶段来自配方的 entry/body/exit 标记，不再固定按总弧长的 10%/90% 切分。事件同时保存采样索引、XY、整笔行程 s、阶段内 u 和定性提按/速度提示；s 和 u 都不是时间。
 
 “长度对照”单独改变所选主体段沿自身弦方向的跨度，保留横向曲势；起笔、收笔和局部折/钩/捺脚段保持本地形状，后续段随连接点平移。横折钩的横、竖可独立改变，横撇的横、撇可独立改变。页面预置相对当前配方 ±20% 的单因素对照；范围为 0.5–1.6，超范围选项不提供。这是工程预览范围，并非已验证的通用书法适用范围。
 

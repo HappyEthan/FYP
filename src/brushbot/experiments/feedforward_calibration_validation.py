@@ -15,7 +15,7 @@ from brushbot.experiments.cartesian_return import build_return_route
 from brushbot.experiments.engine import height_deadline_policy
 from brushbot.experiments.four_direction_sweep import FourDirectionSweepEngine, compile_sweep
 from brushbot.experiments.z_identification import DT, _check_trajectory, _ease
-from brushbot.strokeplan import Stroke, StrokePlan
+from brushbot.planning.strokeplan import Stroke, StrokePlan
 
 COMMON_WAIT = np.array([-.15, .5, .07, 0., math.radians(15), 0.])
 

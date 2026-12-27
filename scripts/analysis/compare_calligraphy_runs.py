@@ -13,7 +13,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
-from brushbot.target_strokeplan import StrokePlan
+from brushbot.planning.target_strokeplan import StrokePlan
 
 
 def error_metrics(e):

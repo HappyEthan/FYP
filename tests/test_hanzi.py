@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from brushbot.calligraphy.hanzi import (
+from brushbot.planning.calligraphy.hanzi import (
     load_medians,
     medians_to_strokes,
     strokes_to_waypoints,

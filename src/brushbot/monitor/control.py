@@ -7,8 +7,8 @@ import queue
 import socket
 import threading
 
-from brushbot.local_ipc import bind_local_server, connect_local, remove_endpoint
-from brushbot.platform_support import runtime_temp_path
+from brushbot.core.local_ipc import bind_local_server, connect_local, remove_endpoint
+from brushbot.core.platform_support import runtime_temp_path
 
 
 class MonitorControlServer:

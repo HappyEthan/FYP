@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from brushbot.strokeplan import StrokePlan
+from brushbot.planning.strokeplan import StrokePlan
 from scripts.legacy.generate_slow_press_plan import build_slow_press_plan
 
 

@@ -9,7 +9,7 @@ from pathlib import Path
 from brushbot.experiments.acquisition import SampleHub
 from brushbot.experiments.engine import ExperimentEngine
 from brushbot.experiments.recording import RunRecorder
-from brushbot.z_control import ZController
+from brushbot.control.z_control import ZController
 
 
 class FakeArm:

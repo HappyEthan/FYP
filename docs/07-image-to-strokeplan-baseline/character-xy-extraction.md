@@ -116,7 +116,7 @@ PYTHONPATH=src:. python scripts/extract_character_xy.py \
 CSV 的 `u_px, v_px` 始终是纠正 EXIF 后的原图像素中心；`x, y, arc_length` 使用根数据的 `units`。点状部分只在节点中，不伪装为零长度路径；只有点的输入同样能生成报告及空路径数组。
 
 ```python
-from brushbot.character_xy import extract_character, load_geometry, sample_path
+from brushbot.planning.character_xy import extract_character, load_geometry, sample_path
 
 extract_character("character.png", "outputs/character_xy/run_v1")
 geometry = load_geometry("outputs/character_xy/run_v1")  # 检查文件哈希及几何 ID

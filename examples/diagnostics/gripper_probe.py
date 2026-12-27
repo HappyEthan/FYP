@@ -18,7 +18,7 @@ import argparse
 import sys
 import time
 
-from brushbot.backends.vendor.CPS import CPSClient
+from brushbot.control.backends.vendor.CPS import CPSClient
 
 GID = 1                       # 真机探测: 插件注册的夹爪有效编号为 1, GID=0 报 60000 无效参数
 MM_PER_COUNT = 0.095          # 95um/计数

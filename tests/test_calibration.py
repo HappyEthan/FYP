@@ -1,4 +1,4 @@
-from brushbot.calligraphy.calibration import func_brush
+from brushbot.planning.calligraphy.calibration import func_brush
 
 def test_func_brush_monotonic_decreasing():
     # r 越大(笔画越宽) -> z 越小(压越深)

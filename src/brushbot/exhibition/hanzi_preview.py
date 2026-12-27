@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from brushbot.calligraphy.hanzi import load_medians, medians_to_strokes, strokes_to_waypoints
+from brushbot.planning.calligraphy.hanzi import load_medians, medians_to_strokes, strokes_to_waypoints
 
 
 DEFAULT_GRAPHICS = Path(__file__).resolve().parents[3] / "data" / "makemeahanzi" / "graphics.txt"

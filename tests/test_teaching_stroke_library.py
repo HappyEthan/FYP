@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 import pytest
 
-from brushbot.stroke_templates.schema import identity, validate_template
+from brushbot.planning.stroke_templates.schema import identity, validate_template
 from tests.test_stroke_template_cli import command
 
 
@@ -20,7 +20,7 @@ BASIC_TYPES = {'heng','shu','pie','na','dian','ti','shugou','wangou','xiegou','w
 
 
 def source_fixture(tmp_path):
-    from brushbot.stroke_templates.teaching_recipes import default_config
+    from brushbot.planning.stroke_templates.teaching_recipes import default_config
     config = default_config()
     directory = tmp_path/'sources'; directory.mkdir()
     for recipe in config['strokes']:
@@ -31,8 +31,8 @@ def source_fixture(tmp_path):
 
 
 def test_independent_compound_spans_keep_entry_exit_geometry_and_named_features():
-    from brushbot.stroke_templates.teaching import generate_stroke
-    from brushbot.stroke_templates.teaching_recipes import default_config
+    from brushbot.planning.stroke_templates.teaching import generate_stroke
+    from brushbot.planning.stroke_templates.teaching_recipes import default_config
     recipe = next(r for r in default_config()['strokes'] if r['type']=='hengzhegou')
     original = generate_stroke(recipe)
     changed = generate_stroke(recipe, body_scales={'horizontal': 1.4, 'vertical': .7})
@@ -51,8 +51,8 @@ def test_independent_compound_spans_keep_entry_exit_geometry_and_named_features(
 
 
 def test_phase_boundaries_are_defined_by_recipe_parts_and_width_remains_an_intent():
-    from brushbot.stroke_templates.teaching import generate_stroke
-    from brushbot.stroke_templates.teaching_recipes import default_config
+    from brushbot.planning.stroke_templates.teaching import generate_stroke
+    from brushbot.planning.stroke_templates.teaching_recipes import default_config
     for recipe in default_config()['strokes']:
         stroke = generate_stroke(recipe)
         assert 0 < stroke['anchors'][1] < stroke['anchors'][2] < len(stroke['xy'])-1
@@ -88,7 +88,7 @@ def test_cli_rebuilds_every_basic_type_and_distinct_writing_variants_with_source
         assert model['teaching']['events']
         assert all(d['visible_width_samples']==0 for d in model['prototype']['descriptors'])
         assert (path.parent/'source_illustration.bin').read_bytes() == (sources/model['teaching']['recipe']['illustration']['filename']).read_bytes()
-        from brushbot.stroke_templates import adapt_stroke
+        from brushbot.planning.stroke_templates import adapt_stroke
         reference=model['references'][0]
         adapted=adapt_stroke(model,reference['xy_px'],reference['anchors'],width_px=reference['width_px'],landmarks=reference['landmarks'])
         assert adapted['s'][0] == 0 and adapted['s'][-1] == 1
@@ -99,7 +99,7 @@ def test_cli_rebuilds_every_basic_type_and_distinct_writing_variants_with_source
 
 
 def test_bad_source_checksum_is_rejected_before_any_library_is_published(tmp_path):
-    from brushbot.stroke_templates.teaching import generate_library
+    from brushbot.planning.stroke_templates.teaching import generate_library
     config, sources = source_fixture(tmp_path)
     (sources/config['strokes'][0]['illustration']['filename']).write_bytes(b'changed')
     with pytest.raises(ValueError, match='checksum'):
@@ -109,7 +109,7 @@ def test_bad_source_checksum_is_rejected_before_any_library_is_published(tmp_pat
 
 @pytest.mark.parametrize('current,expected', [(1.2,[.96,1.44]), (1.6,[1.28]), (.5,[.6])])
 def test_length_comparisons_are_relative_to_the_current_recipe_and_stay_in_range(tmp_path,current,expected):
-    from brushbot.stroke_templates.teaching import generate_library
+    from brushbot.planning.stroke_templates.teaching import generate_library
     config,sources=source_fixture(tmp_path)
     recipe=next(r for r in config['strokes'] if r['type']=='hengzhegou')
     recipe['parameters']={'body_scales':{'horizontal':current}}
@@ -124,8 +124,8 @@ def test_length_comparisons_are_relative_to_the_current_recipe_and_stay_in_range
 
 
 def test_new_writing_variants_keep_their_distinct_direction_and_finish():
-    from brushbot.stroke_templates.teaching import generate_stroke
-    from brushbot.stroke_templates.teaching_recipes import default_config
+    from brushbot.planning.stroke_templates.teaching import generate_stroke
+    from brushbot.planning.stroke_templates.teaching_recipes import default_config
     strokes={r['id']:generate_stroke(r) for r in default_config()['strokes']}
     assert strokes['heng_long']['xy'][-1][0]>strokes['heng_short']['xy'][-1][0]
     assert strokes['shu_chuilu']['relative_width'][-1]>.5
@@ -139,8 +139,8 @@ def test_new_writing_variants_keep_their_distinct_direction_and_finish():
 
 
 def test_multiturn_stroke_can_change_its_second_horizontal_without_deforming_turns():
-    from brushbot.stroke_templates.teaching import generate_stroke
-    from brushbot.stroke_templates.teaching_recipes import default_config
+    from brushbot.planning.stroke_templates.teaching import generate_stroke
+    from brushbot.planning.stroke_templates.teaching_recipes import default_config
     recipe=next(r for r in default_config()['strokes'] if r['type']=='hengzhezhezhegou')
     original=generate_stroke(recipe)
     changed=generate_stroke(recipe,body_scales={'horizontal_2':1.4})
@@ -154,7 +154,7 @@ def test_multiturn_stroke_can_change_its_second_horizontal_without_deforming_tur
 
 
 def test_unit_mistake_in_editable_controls_is_rejected_before_raster_allocation(tmp_path,monkeypatch):
-    from brushbot.stroke_templates.teaching import generate_library
+    from brushbot.planning.stroke_templates.teaching import generate_library
     config,sources=source_fixture(tmp_path)
     config['strokes']=config['strokes'][:1]
     for part in config['strokes'][0]['parts']:
@@ -170,8 +170,8 @@ def test_unit_mistake_in_editable_controls_is_rejected_before_raster_allocation(
 
 
 def test_confirming_reconstruction_does_not_upgrade_it_to_observed_calligraphy(tmp_path):
-    from brushbot.stroke_templates import build_template
-    from brushbot.stroke_templates.teaching import generate_library
+    from brushbot.planning.stroke_templates import build_template
+    from brushbot.planning.stroke_templates.teaching import generate_library
     config, sources = source_fixture(tmp_path)
     generate_library(config, sources, tmp_path/'library')
     model = json.loads(next((tmp_path/'library').glob('templates/*/template.json')).read_text())
@@ -186,7 +186,7 @@ def test_confirming_reconstruction_does_not_upgrade_it_to_observed_calligraphy(t
 
 @pytest.mark.parametrize('change', ['negative_index','wrong_progress','scalar_xy'])
 def test_invalid_teaching_event_mapping_is_rejected(tmp_path, change):
-    from brushbot.stroke_templates.teaching import generate_library
+    from brushbot.planning.stroke_templates.teaching import generate_library
     config, sources=source_fixture(tmp_path)
     config['strokes']=config['strokes'][:1]
     generate_library(config,sources,tmp_path/'library')

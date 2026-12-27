@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from brushbot.stroke_templates.bundle import load_fitted_geometry
-from brushbot.stroke_templates.examples import generate_examples
+from brushbot.planning.stroke_templates.bundle import load_fitted_geometry
+from brushbot.planning.stroke_templates.examples import generate_examples
 
 
 ROOT = Path(__file__).resolve().parents[1]

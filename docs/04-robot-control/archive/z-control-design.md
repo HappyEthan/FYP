@@ -45,8 +45,8 @@ PI 的积分必须有边界与条件：只在有效接触、有效传感器数�
 
 | 部分 | 代码与状态 |
 |---|---|
-| 目标到压深 | [`feedforward.py`](../../../src/brushbot/feedforward.py) 校验独立表及适用上下文，在标定范围内插值；[`strokeplan_compile.py`](../../../src/brushbot/strokeplan_compile.py) 先按时间插值目标再查表。 |
-| 控制器计算 | [`z_control.py`](../../../src/brushbot/z_control.py) 的 `step_magnitude()` 接收当前水平磁幅值目标、实测值和独立前馈压深，具备 P/PI 计算、积分限幅与饱和时冻结。其较早的 `step()` 路径使用三轴磁模长和旧坐标符号，不代表现行 StrokePlan 执行口径。 |
+| 目标到压深 | [`feedforward.py`](../../../src/brushbot/planning/feedforward.py) 校验独立表及适用上下文，在标定范围内插值；[`strokeplan_compile.py`](../../../src/brushbot/planning/strokeplan_compile.py) 先按时间插值目标再查表。 |
+| 控制器计算 | [`z_control.py`](../../../src/brushbot/control/z_control.py) 的 `step_magnitude()` 接收当前水平磁幅值目标、实测值和独立前馈压深，具备 P/PI 计算、积分限幅与饱和时冻结。其较早的 `step()` 路径使用三轴磁模长和旧坐标符号，不代表现行 StrokePlan 执行口径。 |
 | 当前单笔执行 | [`strokeplan_feedback.py`](../../../src/brushbot/experiments/strokeplan_feedback.py) 将 `ZController` 用于受限 P 修正，强制 `ki=0`，并对最终位姿做修正幅度、速度、加速度、深度和工作空间限制。 |
 
 下一步若启用 PI，应在相同 StrokePlan、前馈表、毛笔和纸面条件下，与纯前馈、前馈＋P 做重复比较；记录目标与实测磁幅值、误差、积分状态、Z 命令、限幅和异常。先确认 P 模式的跟踪与数据质量，再确定非零 `Ki`、积分使能条件、抗饱和和跨笔画重置方式。仿真支持算法机制，不等于真机增益已经定稿。

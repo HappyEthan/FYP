@@ -9,11 +9,11 @@ import sys
 import time
 
 import numpy as np
-from brushbot.strokeplan import StrokePlan
-from brushbot.target_strokeplan import StrokePlan as TargetPlan
-from brushbot.strokeplan_compile import compile_target_plan, LIMITATIONS
-from brushbot.feedforward import require_execution_approval
-from brushbot.platform_support import adapter_root, runtime_temp_path
+from brushbot.planning.strokeplan import StrokePlan
+from brushbot.planning.target_strokeplan import StrokePlan as TargetPlan
+from brushbot.planning.strokeplan_compile import compile_target_plan, LIMITATIONS
+from brushbot.planning.feedforward import require_execution_approval
+from brushbot.core.platform_support import adapter_root, runtime_temp_path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN_PATH = ROOT / 'runs/plans/target_v3.npz'

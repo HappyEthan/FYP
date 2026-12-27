@@ -56,7 +56,7 @@ Z 控制信号链 `MLX90393 (100 Hz) → 滤波器 → ZController → z_cmd` �
 | 运行时依赖 | 零新增（scipy 未安装且不加入运行时依赖） |
 
 <a id="source-1-3-滤波器实现srcbrushbotfilterpy新建"></a>
-### 3. 滤波器实现（`src/brushbot/filter.py`，新建）
+### 3. 滤波器实现（`src/brushbot/core/filter.py`，新建）
 
 两个类，API 与现有 `EMA`（`monitor/core.py:64`）保持一致（OneEuro 的 `update` 额外接受可选 `dt`，缺省行为与 EMA 形态相同），三通道独立：
 
@@ -240,7 +240,7 @@ EMA 的滚降是 **-6 dB/oct**（频率每翻倍多衰减一半）——比较�
 ---
 
 <a id="source-2-4-butterworth两级惯性串联srcbrushbotfilterpy"></a>
-### 4. Butterworth：两级惯性串联（`src/brushbot/filter.py`）
+### 4. Butterworth：两级惯性串联（`src/brushbot/core/filter.py`）
 
 **二阶** Butterworth 直觉上 = 两级"惯性"串联，所以滚降翻倍：**-12 dB/oct**，高频噪声压得比 EMA 狠一倍（分贝意义上）。"Butterworth" 这个设计的特点是**通带最平坦**：fc 以内的信号几乎不失真地通过（3 Hz 处幅值衰减 <1%，你可以在下一条命令里看到 |H|=0.991）。
 
@@ -270,7 +270,7 @@ y_t = b0·x_t + b1·x_{t−1} + b2·x_{t−2} − a1·y_{t−1} − a2·y_{t−2
 动手——问你自己的 Butterworth：3 Hz 信号过一次 8 Hz 滤波，迟到多少？
 
 ```bash
-python -c "import sys; sys.path.insert(0,'src'); import numpy as np; from brushbot.filter import ButterworthFilter; h=ButterworthFilter(8.0).freq_response(3.0); print('|H|=%.3f  phase=%.1f deg  delay=%.1f ms'%(abs(h), -np.degrees(np.angle(h)), -np.degrees(np.angle(h))/(360*3)*1000))"
+python -c "import sys; sys.path.insert(0,'src'); import numpy as np; from brushbot.core.filter import ButterworthFilter; h=ButterworthFilter(8.0).freq_response(3.0); print('|H|=%.3f  phase=%.1f deg  delay=%.1f ms'%(abs(h), -np.degrees(np.angle(h)), -np.degrees(np.angle(h))/(360*3)*1000))"
 ```
 
 输出：`|H|=0.991 phase=31.1deg delay=28.8ms` —— 幅值几乎不损（0.991），但 3 Hz 成分迟到约 29 ms。
@@ -307,7 +307,7 @@ fc ↑  →  相位滞后 ↓（好）  但  噪声 σ ↑（坏）
 动手——感受自适应：喂一个 100 µT/s 的斜坡（模拟持续下压），比较 β=0 和 β=0.05 的稳态滞后：
 
 ```bash
-python -c "import sys; sys.path.insert(0,'src'); import numpy as np; from brushbot.filter import OneEuroFilter; ramp=100*np.arange(300)/100; x=np.repeat(ramp[:,None],3,axis=1); print('beta=0    lag=%.1f uT'%(ramp[-1]-OneEuroFilter(1.0,0.0).update(x)[-1,0])); print('beta=0.05 lag=%.1f uT'%(ramp[-1]-OneEuroFilter(1.0,0.05).update(x)[-1,0]))"
+python -c "import sys; sys.path.insert(0,'src'); import numpy as np; from brushbot.core.filter import OneEuroFilter; ramp=100*np.arange(300)/100; x=np.repeat(ramp[:,None],3,axis=1); print('beta=0    lag=%.1f uT'%(ramp[-1]-OneEuroFilter(1.0,0.0).update(x)[-1,0])); print('beta=0.05 lag=%.1f uT'%(ramp[-1]-OneEuroFilter(1.0,0.05).update(x)[-1,0]))"
 ```
 
 输出：β=0 滞后 15.9 µT，β=0.05 滞后 1.3 µT——**动作中滞后缩小一个数量级**，而静止降噪能力不变。这正是提按信号"静止要稳、动作要快"的理想形状。
@@ -387,7 +387,7 @@ python scripts/analysis/compare_filters.py && xdg-open docs/assets/filter-pareto
 
 来源版本：`handoff-filter.md`。
 
-> ⚠️ **本文档已完成历史使命（2026-07-31 归档）**：滤波器库已交付（src/brushbot/filter.py）。历史孤立指标口径见 docs/01-monitor-filter/filter-comparison.md；旧仿真在环扫描结果已移除。以下内容仅作立项背景历史参考。
+> ⚠️ **本文档已完成历史使命（2026-07-31 归档）**：滤波器库已交付（src/brushbot/core/filter.py）。历史孤立指标口径见 docs/01-monitor-filter/filter-comparison.md；旧仿真在环扫描结果已移除。以下内容仅作立项背景历史参考。
 
 > 給下一個 session 的交接文件。
 > 狀態：監控窗口已有 EMA 平滑顯示（視覺用途）；**Z 控制迴路的即時濾波器尚未設計與實現**。
@@ -678,7 +678,7 @@ xdg-open /home/ethan/FYP/docs/assets/filter-comparison.png
 ### 4. 一分钟数字 sanity check（降噪立竿见影）
 
 ```bash
-cd /home/ethan/FYP && python -c "import sys; sys.path[:0]=['src','scripts']; from compare_filters import load_csv, sigmas; from brushbot.filter import ButterworthFilter, OneEuroFilter; d=load_csv('delta_b_v0_20260724/20260724_142504_idle_r01.csv'); print('raw      |sigma| = %.2f uT' % sigmas(d['dB'])[3]); print('Butter8  |sigma| = %.2f uT' % sigmas(ButterworthFilter(8.0).update(d['dB']))[3]); print('OneEuro  |sigma| = %.2f uT' % sigmas(OneEuroFilter(0.5, 0.03).update(d['dB']))[3])"
+cd /home/ethan/FYP && python -c "import sys; sys.path[:0]=['src','scripts']; from compare_filters import load_csv, sigmas; from brushbot.core.filter import ButterworthFilter, OneEuroFilter; d=load_csv('delta_b_v0_20260724/20260724_142504_idle_r01.csv'); print('raw      |sigma| = %.2f uT' % sigmas(d['dB'])[3]); print('Butter8  |sigma| = %.2f uT' % sigmas(ButterworthFilter(8.0).update(d['dB']))[3]); print('OneEuro  |sigma| = %.2f uT' % sigmas(OneEuroFilter(0.5, 0.03).update(d['dB']))[3])"
 ```
 
 预期：raw ≈ 6.9，Butter8 ≈ 3.4，OneEuro ≈ 2.7（µT）。

@@ -1,5 +1,5 @@
-from brushbot.types import State
-from brushbot.controller import OpenLoopController
+from brushbot.core.types import State
+from brushbot.control.controller import OpenLoopController
 
 def _state(t):
     return State(tcp_pose=(0,0,0,0,0,0), g_meas=0.0, t=t)

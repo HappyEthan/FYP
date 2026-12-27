@@ -1,4 +1,4 @@
-from brushbot.types import State, Command
+from brushbot.core.types import State, Command
 
 def test_state_fields():
     s = State(tcp_pose=(0.4, 0.0, 0.1, 3.14159, 0.0, 0.0), g_meas=0.0, t=0.0)

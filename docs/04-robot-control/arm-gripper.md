@@ -9,7 +9,7 @@ status: active
 
 ## 连接和坐标
 
-- 机械臂是华沿 Elfin 系列；原生接口封装在 [`CPSClient`](../../src/brushbot/backends/vendor/CPS.py) 与 [`HuayanBackend`](../../src/brushbot/backends/huayan.py)。较新的实验和回位脚本使用仓库外的 `elfin-dhag-adapter` / `HuayanRobot`，运行前须确认该适配器及其 Python 环境可用。
+- 机械臂是华沿 Elfin 系列；原生接口封装在 [`CPSClient`](../../src/brushbot/control/backends/vendor/CPS.py) 与 [`HuayanBackend`](../../src/brushbot/control/backends/huayan.py)。较新的实验和回位脚本使用仓库外的 `elfin-dhag-adapter` / `HuayanRobot`，运行前须确认该适配器及其 Python 环境可用。
 - 原生 HRIF 位姿使用 mm 和度；仓库内部控制器通常使用 m 和弧度。使用某个脚本前先看它的输入单位。具名 TCP/UCS 以及控制柜内的实际定义要与配置快照一致。
 - 进入运动前核对当前 FSM、TCP/UCS、纸面与工具坐标、当前位置、目标和整段路径净空。软件工作空间检查并不等于碰撞检测。异常时使用现场示教器/急停，并检查脚本记录的停止状态。
 
@@ -34,6 +34,6 @@ python scripts/clamp_brush.py --width-mm 14
 
 `clamp_brush.py` 默认 IP 为 `192.168.0.10`、夹爪 ID 为 1，默认目标开口 14 mm；它读连接状态、等待人工 Enter、移动夹爪并等到位，**不移动机械臂，也不自动松爪**。14 mm 只是当前脚本默认值，换笔时应核对实际夹持宽度和力度。若需完整开合验收，可运行[`examples/hardware/gripper_test.py`](../../examples/hardware/gripper_test.py)：它会依次全闭、全开、到 10 mm，须先清空指间区域并输入 `yes`。
 
-底层[`Gripper`](../../src/brushbot/gripper.py) 提供 `open()`、`close()`、`move_to_width(mm)`、`move_rel(delta_mm)`、`read()`、`stop()`、`clear_fault()` 和 `wait_done()`。移动命令非阻塞；要确认到位须读取状态或 `wait_done()`。速度范围为整数 1–100，力为整数 20–100，宽度 0–95 mm。出现 `60002` 时先核对供电、RS485 线序与示教器 HYGripper 插件连接参数。
+底层[`Gripper`](../../src/brushbot/control/gripper.py) 提供 `open()`、`close()`、`move_to_width(mm)`、`move_rel(delta_mm)`、`read()`、`stop()`、`clear_fault()` 和 `wait_done()`。移动命令非阻塞；要确认到位须读取状态或 `wait_done()`。速度范围为整数 1–100，力为整数 20–100，宽度 0–95 mm。出现 `60002` 时先核对供电、RS485 线序与示教器 HYGripper 插件连接参数。
 
 写字与 StrokePlan 实验假设笔和夹爪在一次运行中保持固定装配；正常完成、停止与回位脚本不会自动松爪。夹持可靠性及断电行为须由现场条件核对。

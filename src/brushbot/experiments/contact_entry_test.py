@@ -11,7 +11,7 @@ from brushbot.experiments.acquisition import SampleHub
 from brushbot.experiments.engine import height_deadline_policy
 from brushbot.experiments.four_direction_sweep import DIRECTIONS, FourDirectionSweepEngine, compile_sweep
 from brushbot.experiments.z_identification import DT, _check_trajectory, _ease, _ticks
-from brushbot.strokeplan import Stroke, StrokePlan
+from brushbot.planning.strokeplan import Stroke, StrokePlan
 
 LEGACY_ENTRY_POLICY = 'preload30_then_rotate_and_press_v1'
 ENTRY_POLICY = 'preload_then_rotate_and_press_v2'

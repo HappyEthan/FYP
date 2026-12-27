@@ -22,8 +22,8 @@ import statistics
 import sys
 import time
 
-from brushbot.backends.vendor.CPS import CPSClient, RbtFSM
-from brushbot.runtime import RealClock
+from brushbot.control.backends.vendor.CPS import CPSClient, RbtFSM
+from brushbot.control.runtime import RealClock
 
 MAX_AMP_MM = 10.0
 MAX_FREQ_HZ = 2.0

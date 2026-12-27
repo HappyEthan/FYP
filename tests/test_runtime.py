@@ -13,12 +13,12 @@ import numpy as np
 import pytest
 
 from brushbot.monitor.core import EMA
-from brushbot.runtime import (
+from brushbot.control.runtime import (
     NullClock, PlantLink, RealClock, TactileExecutor, TickLog)
-from brushbot.sim_loop import Plant, run_loop
-from brushbot.strokeplan import Stroke, StrokePlan
-from brushbot.types import Command
-from brushbot.z_control import ZController, calib_lookup_z
+from brushbot.simulation.sim_loop import Plant, run_loop
+from brushbot.planning.strokeplan import Stroke, StrokePlan
+from brushbot.core.types import Command
+from brushbot.control.z_control import ZController, calib_lookup_z
 
 
 class TestNullClock:
@@ -318,7 +318,7 @@ class TestReplaySensor:
             def read(self):
                 return self._batches.pop(0) if self._batches else []
 
-        from brushbot.runtime import ReplaySensor
+        from brushbot.control.runtime import ReplaySensor
         src = StubSource()
         sensor = ReplaySensor(src)
         assert src.started                       # 构造即 start

@@ -3,10 +3,10 @@ import xmlrpc.client
 
 import pytest
 
-from brushbot.backends.vendor import CPS
-from brushbot.backends.huayan import (
+from brushbot.control.backends.vendor import CPS
+from brushbot.control.backends.huayan import (
     HuayanBackend, HuayanError, _si_to_hrif, _hrif_to_si)
-from brushbot.types import Command
+from brushbot.core.types import Command
 
 
 class FakeTcp:

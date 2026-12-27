@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "analys
 from compare_filters import (build_configs, dynamic_rms, ema_freq_response,
                              f3db, fft_lowpass, group_delay_ms, phase_lag_deg,
                              recommend, sigmas, step_settle_ms)
-from brushbot.filter import ButterworthFilter
+from brushbot.core.filter import ButterworthFilter
 
 
 def test_fft_lowpass_zero_phase():

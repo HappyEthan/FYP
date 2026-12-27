@@ -2,7 +2,7 @@ import math
 
 import numpy as np
 
-from brushbot.strokeplan import Stroke, StrokePlan
+from brushbot.planning.strokeplan import Stroke, StrokePlan
 from scripts.legacy.execute_strokeplan import build_servo_poses, execute_plan
 
 

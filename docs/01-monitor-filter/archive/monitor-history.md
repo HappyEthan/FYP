@@ -120,7 +120,7 @@ class Source(Protocol):
 |---|---|
 | `SerialSource` | pyserial 读 `/dev/ttyUSB0` @115200，按行解析 `t_us,Bx,By,Bz`，跳过 `#` 开头的表头 |
 | `ReplaySource` | 读 V0 的 CSV+JSON，按记录的时间戳节奏回放；支持播放/暂停、变速、跳转（见 §4.3） |
-| `SynthSource` | 先用 `brushbot.tactile.writing_tactile` 离线算出一整段写字的合成 ΔB 序列，再按标称 100 Hz **逐点流式吐出**（叠加标称 B0 还原为原始 B），行为上等价于一个"虚拟传感器" |
+| `SynthSource` | 先用 `brushbot.simulation.tactile.writing_tactile` 离线算出一整段写字的合成 ΔB 序列，再按标称 100 Hz **逐点流式吐出**（叠加标称 B0 还原为原始 B），行为上等价于一个"虚拟传感器" |
 | `MuJoCoSource` | **仅预留接口**，待 Phase 3 的 ΔB 发散 bug 修复后实现 |
 
 <a id="source-1-32-线程模型"></a>

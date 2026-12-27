@@ -11,8 +11,8 @@ from brushbot.experiments.strokeplan_feedback import (
     StrokePlanPFeedback, resolve_p_profile,
 )
 from brushbot.experiments.strokeplan_pi_feedback import StrokePlanPIFeedback, resolve_pi_profile
-from brushbot.strokeplan import Stroke, StrokePlan as CompiledPlan
-from brushbot.strokeplan_compile import compile_target_plan, sample_stroke
+from brushbot.planning.strokeplan import Stroke, StrokePlan as CompiledPlan
+from brushbot.planning.strokeplan_compile import compile_target_plan, sample_stroke
 
 
 def runtime_settings(settings: dict, *, hardware=False) -> dict:

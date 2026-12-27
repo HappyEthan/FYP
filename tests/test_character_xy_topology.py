@@ -10,7 +10,7 @@ def skeleton(points, shape=(15, 15)):
 
 
 def test_line_graph_has_one_path_and_two_endpoints():
-    from brushbot.character_xy.topology import trace_skeleton
+    from brushbot.planning.character_xy.topology import trace_skeleton
 
     result = trace_skeleton(skeleton([(7, x) for x in range(2, 13)]))
     assert len(result['paths']) == 1
@@ -20,7 +20,7 @@ def test_line_graph_has_one_path_and_two_endpoints():
 
 
 def test_cross_is_four_segments_at_one_junction_not_two_invented_strokes():
-    from brushbot.character_xy.topology import trace_skeleton
+    from brushbot.planning.character_xy.topology import trace_skeleton
 
     mask = skeleton([(7, x) for x in range(2, 13)]+[(y, 7) for y in range(2, 13)])
     result = trace_skeleton(mask)
@@ -32,7 +32,7 @@ def test_cross_is_four_segments_at_one_junction_not_two_invented_strokes():
 
 
 def test_closed_cycle_is_preserved_with_a_deterministic_anchor():
-    from brushbot.character_xy.topology import trace_skeleton
+    from brushbot.planning.character_xy.topology import trace_skeleton
 
     points = ([(2, x) for x in range(2, 13)]+[(12, x) for x in range(2, 13)]
               +[(y, 2) for y in range(3, 12)]+[(y, 12) for y in range(3, 12)])
@@ -47,7 +47,7 @@ def test_closed_cycle_is_preserved_with_a_deterministic_anchor():
 
 
 def test_disconnected_paths_and_isolated_point_are_all_retained():
-    from brushbot.character_xy.topology import trace_skeleton
+    from brushbot.planning.character_xy.topology import trace_skeleton
 
     mask = skeleton([(2, x) for x in range(2, 7)]+[(10, x) for x in range(8, 13)]+[(6, 6)])
     result = trace_skeleton(mask)
@@ -58,7 +58,7 @@ def test_disconnected_paths_and_isolated_point_are_all_retained():
 
 
 def test_adjacent_junctions_are_grouped_and_internal_edges_are_accounted_for():
-    from brushbot.character_xy.topology import trace_skeleton
+    from brushbot.planning.character_xy.topology import trace_skeleton
 
     points = [(7, x) for x in range(2, 13)]+[(y, 6) for y in range(2, 8)]+[(y, 7) for y in range(7, 13)]
     result = trace_skeleton(skeleton(points))
@@ -71,7 +71,7 @@ def test_adjacent_junctions_are_grouped_and_internal_edges_are_accounted_for():
 
 
 def test_trace_order_and_ids_are_repeatable():
-    from brushbot.character_xy.topology import trace_skeleton
+    from brushbot.planning.character_xy.topology import trace_skeleton
 
     mask = skeleton([(7, x) for x in range(2, 13)]+[(y, 7) for y in range(2, 8)])
     first, second = trace_skeleton(mask), trace_skeleton(mask.copy())
@@ -82,7 +82,7 @@ def test_trace_order_and_ids_are_repeatable():
 
 
 def test_shared_primitives_keep_thick_stroke_components_and_diagonal_connections():
-    from brushbot.image_geometry import connected_components, thin_mask, pixel_graph
+    from brushbot.planning.image_geometry import connected_components, thin_mask, pixel_graph
 
     mask = np.zeros((30, 30), bool)
     mask[10:19, 3:26] = True

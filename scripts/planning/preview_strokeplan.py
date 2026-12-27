@@ -15,11 +15,11 @@ def main():
     parser.add_argument('--output-dir', type=Path, required=True)
     args = parser.parse_args()
     repo = args.repo.resolve()
-    if not (repo/'src/brushbot/target_strokeplan.py').is_file():
-        parser.error('--repo must contain brushbot.target_strokeplan')
+    if not (repo/'src/brushbot/planning/target_strokeplan.py').is_file():
+        parser.error('--repo must contain brushbot.planning.target_strokeplan')
     sys.path.insert(0, str(repo/'src'))
     import numpy as np
-    from brushbot.target_strokeplan import StrokePlan
+    from brushbot.planning.target_strokeplan import StrokePlan
     plan = StrokePlan.load(args.plan)
     if args.output_dir.exists():
         parser.error('output directory already exists; choose a new path')

@@ -5,7 +5,7 @@ status: active
 
 # 开环写字说明
 
-开环写字从汉字中线生成 XY 路径，按固定下笔高度和固定笔杆姿态执行，不读取磁触觉反馈。它是几何与机械臂运动的基线，不是现行 StrokePlan 文件执行入口。主要代码是[`examples/legacy/write_air.py`](../../examples/legacy/write_air.py)、[`hanzi.py`](../../src/brushbot/calligraphy/hanzi.py)、[`controller.py`](../../src/brushbot/controller.py)和[`huayan.py`](../../src/brushbot/backends/huayan.py)。
+开环写字从汉字中线生成 XY 路径，按固定下笔高度和固定笔杆姿态执行，不读取磁触觉反馈。它是几何与机械臂运动的基线，不是现行 StrokePlan 文件执行入口。主要代码是[`examples/legacy/write_air.py`](../../examples/legacy/write_air.py)、[`hanzi.py`](../../src/brushbot/planning/calligraphy/hanzi.py)、[`controller.py`](../../src/brushbot/control/controller.py)和[`huayan.py`](../../src/brushbot/control/backends/huayan.py)。
 
 ## 数据到动作
 

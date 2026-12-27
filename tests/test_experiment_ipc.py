@@ -7,8 +7,8 @@ from brushbot.experiments.fake import make_rig
 from brushbot.experiments.cartesian_return import CartesianReturnController
 from brushbot.experiments.ipc import ExperimentIPCServer, send_ipc_request
 from brushbot.experiments.service import ExperimentService
-from brushbot.local_ipc import connect_local
-from brushbot import local_ipc
+from brushbot.core.local_ipc import connect_local
+from brushbot.core import local_ipc
 
 
 def test_ipc_exposes_status_but_not_arbitrary_motion(tmp_path):

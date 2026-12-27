@@ -8,10 +8,10 @@ import sys
 import numpy as np
 import pytest
 
-from brushbot.stroke_templates import adapt_stroke, build_template
-from brushbot.stroke_templates.annotations import load_font_record, prepare_annotation
-from brushbot.stroke_templates.bundle import build_bundle, fit_bundle, load_fitted_geometry
-from brushbot.stroke_templates.examples import _render_font
+from brushbot.planning.stroke_templates import adapt_stroke, build_template
+from brushbot.planning.stroke_templates.annotations import load_font_record, prepare_annotation
+from brushbot.planning.stroke_templates.bundle import build_bundle, fit_bundle, load_fitted_geometry
+from brushbot.planning.stroke_templates.examples import _render_font
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,7 +68,7 @@ def test_all_five_yong_templates_build_and_fit_without_user_phase_editing(tmp_pa
 
 
 def test_manual_preserve_mode_keeps_all_points_exactly_even_without_a_template(tmp_path):
-    from brushbot.stroke_templates.quick_review import review_annotation
+    from brushbot.planning.stroke_templates.quick_review import review_annotation
     image, annotation = yong_annotation(tmp_path)
     edited = copy.deepcopy(annotation)
     for stroke in edited['strokes']:
@@ -128,9 +128,9 @@ def test_incompatible_yong_dictionary_hint_is_an_actionable_error(tmp_path, chan
 ])
 def test_quick_confirmation_never_promotes_fixture_evidence(tmp_path, provenance, expected):
     from PIL import Image, ImageDraw
-    from brushbot.stroke_templates.annotations import load_bound_image, reference_from_annotation
-    from brushbot.stroke_templates.bundle import fit_character
-    from brushbot.stroke_templates.quick_review import review_annotation
+    from brushbot.planning.stroke_templates.annotations import load_bound_image, reference_from_annotation
+    from brushbot.planning.stroke_templates.bundle import fit_character
+    from brushbot.planning.stroke_templates.quick_review import review_annotation
     image = tmp_path/'line.png'
     bitmap = Image.new('RGB', (120, 80), 'white')
     ImageDraw.Draw(bitmap).rectangle([5, 34, 115, 45], fill='black'); bitmap.save(image)

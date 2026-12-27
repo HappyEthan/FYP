@@ -18,7 +18,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from brushbot.filter import ButterworthFilter, OneEuroFilter  # noqa: E402
+from brushbot.core.filter import ButterworthFilter, OneEuroFilter  # noqa: E402
 from brushbot.monitor.core import EMA                          # noqa: E402
 
 FS = 100.0        # 采样率 Hz

@@ -11,7 +11,7 @@ status: active
 
 ## 当前执行范围
 
-[`strokeplan_compile.py`](../../src/brushbot/strokeplan_compile.py)目前按 20 ms 编译，只支持 +X 直线、固定姿态以及前馈表适用范围内的速度和磁目标；纸面坐标只支持 XY 平移。编译器检查目标长度、时间、深度、工作空间、速度、加速度和单步位移。真实轨迹净空、纸面和装配条件仍须现场核对。带记录的[`strokeplan_execution.py`](../../src/brushbot/experiments/strokeplan_execution.py)每次只接收一笔。
+[`strokeplan_compile.py`](../../src/brushbot/planning/strokeplan_compile.py)目前按 20 ms 编译，只支持 +X 直线、固定姿态以及前馈表适用范围内的速度和磁目标；纸面坐标只支持 XY 平移。编译器检查目标长度、时间、深度、工作空间、速度、加速度和单步位移。真实轨迹净空、纸面和装配条件仍须现场核对。带记录的[`strokeplan_execution.py`](../../src/brushbot/experiments/strokeplan_execution.py)每次只接收一笔。
 
 ## 输入文件与现场核对
 

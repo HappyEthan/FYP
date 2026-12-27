@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import argparse, math, os, sys
 
-from brushbot.calligraphy.hanzi import load_medians, medians_to_strokes
-from brushbot.backends.vendor.CPS import CPSClient
+from brushbot.planning.calligraphy.hanzi import load_medians, medians_to_strokes
+from brushbot.control.backends.vendor.CPS import CPSClient
 from brushbot.monitor.control import send_command
-from brushbot.platform_support import runtime_temp_path
-from brushbot.runtime import RealClock
+from brushbot.core.platform_support import runtime_temp_path
+from brushbot.control.runtime import RealClock
 
 WORK_Z_MM = 25.0
 LIFT_Z_MM = 50.0

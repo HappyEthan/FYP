@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from scripts.generate_strokeplan import generate
-from brushbot.strokeplan_compile import compile_target_plan
+from brushbot.planning.strokeplan_compile import compile_target_plan
 from brushbot.experiments.strokeplan_execution import compile_recorded_plan
 from tests.test_strokeplan_rotational_entry import fixture
 

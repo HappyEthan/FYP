@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from brushbot.platform_support import adapter_root
+from brushbot.core.platform_support import adapter_root
 
 
 ADAPTER_ROOT = adapter_root()

@@ -24,10 +24,10 @@ from brushbot.experiments.strokeplan_execution import (
     StrokePlanExperimentEngine, compile_recorded_plan, runtime_settings,
 )
 from brushbot.experiments.tcp_pose_capture import TCPPoseSampler
-from brushbot.feedforward import require_execution_approval
+from brushbot.planning.feedforward import require_execution_approval
 from brushbot.monitor.sources import SerialSource
-from brushbot.platform_support import default_serial_port, runtime_temp_path
-from brushbot.target_strokeplan import StrokePlan
+from brushbot.core.platform_support import default_serial_port, runtime_temp_path
+from brushbot.planning.target_strokeplan import StrokePlan
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -306,7 +306,7 @@ def main(argv=None, *, feedback_profile=None, confirm_execution=None):
         pose_sampler = None
         if args.record_actual_tcp:
             from huayan_robot.vendor import CPSClient
-            from brushbot.backends.huayan import HuayanBackend
+            from brushbot.control.backends.huayan import HuayanBackend
             pose_client = CPSClient(args.ip)
             pose_client.tcp.settimeout(.5)
             pose_backend = HuayanBackend(pose_client, servo_dt=.02)

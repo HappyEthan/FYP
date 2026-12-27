@@ -16,7 +16,7 @@ def line_image(tmp_path, name='line.png'):
 
 
 def test_default_output_is_cartesian_pixels_with_no_invented_timing_or_magnetic_fields(tmp_path):
-    from brushbot.character_xy.pipeline import analyze_character, sample_path
+    from brushbot.planning.character_xy.pipeline import analyze_character, sample_path
 
     analysis = analyze_character(line_image(tmp_path))
     geometry = analysis['geometry']
@@ -33,7 +33,7 @@ def test_default_output_is_cartesian_pixels_with_no_invented_timing_or_magnetic_
 
 
 def test_explicit_mm_mapping_agrees_with_source_pixel_coordinates(tmp_path):
-    from brushbot.character_xy.pipeline import analyze_character
+    from brushbot.planning.character_xy.pipeline import analyze_character
 
     geometry = analyze_character(line_image(tmp_path), mm_per_pixel=.5, origin_px=(5, 10),
                                   origin_xy=(100, 200), rotation_deg=90)['geometry']
@@ -43,7 +43,7 @@ def test_explicit_mm_mapping_agrees_with_source_pixel_coordinates(tmp_path):
 
 
 def test_resize_and_crop_map_pixel_centres_back_to_the_exif_corrected_source(tmp_path):
-    from brushbot.character_xy.pipeline import analyze_character, processed_to_original
+    from brushbot.planning.character_xy.pipeline import analyze_character, processed_to_original
 
     image = Image.new('L', (400, 200), 255)
     ImageDraw.Draw(image).line([(30, 50), (210, 50)], width=7, fill=0)
@@ -62,7 +62,7 @@ def test_resize_and_crop_map_pixel_centres_back_to_the_exif_corrected_source(tmp
 
 
 def test_all_disconnected_parts_and_dot_are_kept_without_joining_them(tmp_path):
-    from brushbot.character_xy.pipeline import analyze_character
+    from brushbot.planning.character_xy.pipeline import analyze_character
 
     image = Image.new('L', (61, 61), 255)
     draw = ImageDraw.Draw(image)
@@ -79,7 +79,7 @@ def test_all_disconnected_parts_and_dot_are_kept_without_joining_them(tmp_path):
 
 
 def test_identical_inputs_have_identical_ids_but_scale_or_threshold_changes_version(tmp_path):
-    from brushbot.character_xy.pipeline import analyze_character
+    from brushbot.planning.character_xy.pipeline import analyze_character
 
     source = line_image(tmp_path)
     first = analyze_character(source)['geometry']
@@ -93,7 +93,7 @@ def test_identical_inputs_have_identical_ids_but_scale_or_threshold_changes_vers
 
 
 def test_transparency_and_light_on_dark_input_preserve_shape(tmp_path):
-    from brushbot.character_xy.pipeline import analyze_character
+    from brushbot.planning.character_xy.pipeline import analyze_character
 
     transparent = Image.new('RGBA', (41, 21), (0, 0, 0, 0))
     ImageDraw.Draw(transparent).line([(5, 10), (35, 10)], fill=(0, 0, 0, 255))
@@ -107,7 +107,7 @@ def test_transparency_and_light_on_dark_input_preserve_shape(tmp_path):
 
 
 def test_exif_orientation_is_applied_before_coordinate_definition(tmp_path):
-    from brushbot.character_xy.pipeline import analyze_character
+    from brushbot.planning.character_xy.pipeline import analyze_character
 
     image = Image.new('RGB', (41, 21), 'white')
     ImageDraw.Draw(image).line([(5, 10), (35, 10)], fill='black')
@@ -125,14 +125,14 @@ def test_exif_orientation_is_applied_before_coordinate_definition(tmp_path):
     dict(max_side_px=0), dict(crop=(0, 0, 100, 100)), dict(adaptive=True, threshold=100),
     dict(adaptive=True, adaptive_window=4)])
 def test_invalid_options_are_rejected(options, tmp_path):
-    from brushbot.character_xy.pipeline import analyze_character
+    from brushbot.planning.character_xy.pipeline import analyze_character
 
     with pytest.raises(ValueError):
         analyze_character(line_image(tmp_path), **options)
 
 
 def test_constant_or_empty_images_fail_clearly(tmp_path):
-    from brushbot.character_xy.pipeline import analyze_character
+    from brushbot.planning.character_xy.pipeline import analyze_character
 
     source = tmp_path/'blank.png'
     Image.new('L', (50, 50), 255).save(source)
@@ -141,7 +141,7 @@ def test_constant_or_empty_images_fail_clearly(tmp_path):
 
 
 def test_sample_queries_reject_missing_paths_and_out_of_range_positions(tmp_path):
-    from brushbot.character_xy.pipeline import analyze_character, sample_path
+    from brushbot.planning.character_xy.pipeline import analyze_character, sample_path
 
     geometry = analyze_character(line_image(tmp_path))['geometry']
     for path, s in [('absent', .5), ('p0000', -1), ('p0000', 1.1), ('p0000', float('nan'))]:
@@ -150,7 +150,7 @@ def test_sample_queries_reject_missing_paths_and_out_of_range_positions(tmp_path
 
 
 def test_closed_cycle_survives_large_simplification_and_graph_cycle_is_recorded(tmp_path):
-    from brushbot.character_xy.pipeline import analyze_character
+    from brushbot.planning.character_xy.pipeline import analyze_character
 
     image = Image.new('L', (61, 61), 255)
     ImageDraw.Draw(image).rectangle((10, 10, 50, 50), outline=0)
@@ -171,7 +171,7 @@ def test_closed_cycle_survives_large_simplification_and_graph_cycle_is_recorded(
 
 
 def test_local_threshold_handles_shaded_background_and_tiny_component_fallback(tmp_path):
-    from brushbot.character_xy.pipeline import analyze_character
+    from brushbot.planning.character_xy.pipeline import analyze_character
 
     gradient = np.tile(np.linspace(100, 250, 121).astype('uint8'), (61, 1))
     gradient[27:32, 12:109] = 10
@@ -190,7 +190,7 @@ def test_local_threshold_handles_shaded_background_and_tiny_component_fallback(t
 
 
 def test_returning_loop_keeps_external_route_between_two_junction_boundary_pixels(tmp_path):
-    from brushbot.character_xy.pipeline import analyze_character
+    from brushbot.planning.character_xy.pipeline import analyze_character
 
     image = Image.new('L', (61, 61), 255)
     draw = ImageDraw.Draw(image)
@@ -208,7 +208,7 @@ def test_returning_loop_keeps_external_route_between_two_junction_boundary_pixel
 
 
 def test_cycle_split_between_two_nodes_does_not_collapse_into_overlapping_chords(tmp_path):
-    from brushbot.character_xy.pipeline import analyze_character
+    from brushbot.planning.character_xy.pipeline import analyze_character
 
     image = Image.new('L', (61, 61), 255)
     draw = ImageDraw.Draw(image)

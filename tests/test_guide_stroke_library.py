@@ -6,8 +6,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 import pytest
 
-from brushbot.stroke_templates.bundle import read_json, write_json
-from brushbot.stroke_templates.geometry import adapt_stroke
+from brushbot.planning.stroke_templates.bundle import read_json, write_json
+from brushbot.planning.stroke_templates.geometry import adapt_stroke
 from tests.test_guide_stroke_templates import review_fixture, seal_review
 from tests.test_stroke_template_cli import command
 

@@ -27,7 +27,7 @@
 ```sh
 git clone --depth 1 --single-branch --branch codex/penscope-handoff --filter=blob:none --sparse https://github.com/HappyEthan/FYP.git FYP-PenScope
 cd FYP-PenScope
-git sparse-checkout set src/brushbot/pen_monitor src/brushbot/tactile firmware/pen_strip_teammate scripts tests
+git sparse-checkout set src/brushbot/pen_monitor src/brushbot/simulation/tactile firmware/pen_strip_teammate scripts tests
 ```
 
 **Windows · PowerShell**
@@ -35,7 +35,7 @@ git sparse-checkout set src/brushbot/pen_monitor src/brushbot/tactile firmware/p
 ```powershell
 py -3.13 -m venv .venv-pen-monitor
 .\.venv-pen-monitor\Scripts\python.exe -m pip install -r apps/penscope/requirements.txt
-.\.venv-pen-monitor\Scripts\python.exe scripts\pen_monitor_app.py
+.\.venv-pen-monitor\Scripts\python.exe apps\penscope\launchers\pen_monitor_app.py
 ```
 
 **macOS · 终端**
@@ -46,7 +46,7 @@ python3.13 -m venv .venv-pen-monitor
 .venv-pen-monitor/bin/python apps/penscope/launchers/pen_monitor_app.py
 ```
 
-以后只需在仓库根目录运行最后一行。macOS 也可以双击 [apps/penscope/launchers/启动笔杆监控.command](../../../apps/penscope/launchers/启动笔杆监控.command)。此安装不需要机器人仿真依赖、Arduino IDE 或预先打包的应用。
+以后只需在仓库根目录运行最后一行。macOS 也可以双击 [启动笔杆监控.command](../../../apps/penscope/launchers/启动笔杆监控.command)。此安装不需要机器人仿真依赖、Arduino IDE 或预先打包的应用。
 
 ## 第一次试笔
 

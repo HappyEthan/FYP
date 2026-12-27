@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from brushbot.target_strokeplan import Stroke, StrokePlan
+from brushbot.planning.target_strokeplan import Stroke, StrokePlan
 from brushbot.experiments.strokeplan_execution import compile_recorded_plan
 from tests.test_strokeplan_experiment import inputs
 

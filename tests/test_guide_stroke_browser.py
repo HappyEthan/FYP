@@ -2,7 +2,7 @@
 import csv
 import time
 
-from brushbot.stroke_templates.teaching import generate_library
+from brushbot.planning.stroke_templates.teaching import generate_library
 from tests.quick_browser_helper import browser_page
 from tests.test_guide_stroke_templates import review_fixture
 from tests.test_teaching_stroke_library import source_fixture

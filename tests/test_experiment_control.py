@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from brushbot.z_control import ZController
+from brushbot.control.z_control import ZController
 
 
 CAL_Z = np.array([0.0, 1.0, 2.0])

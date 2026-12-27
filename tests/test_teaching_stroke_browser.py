@@ -5,7 +5,7 @@ import time
 
 import pytest
 
-from brushbot.stroke_templates.bundle import build_bundle
+from brushbot.planning.stroke_templates.bundle import build_bundle
 from tests.quick_browser_helper import browser_page
 from tests.test_teaching_stroke_library import source_fixture
 from tests.test_stroke_template_cli import command, fixture

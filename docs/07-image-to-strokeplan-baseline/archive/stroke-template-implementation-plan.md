@@ -9,7 +9,7 @@ status: archived
 
 **Goal:** 交付可离线建立、修正、适配和比较的分段 XY 模板工具，并保留后续磁响应关联依据。
 
-**Architecture:** 新增 `brushbot.stroke_templates`，复用图像预处理和几何比较。候选、模板、生成实例分别版本化；CLI 与自包含 HTML 共用核心。
+**Architecture:** 新增 `brushbot.planning.stroke_templates`，复用图像预处理和几何比较。候选、模板、生成实例分别版本化；CLI 与自包含 HTML 共用核心。
 
 **Tech Stack:** 现有 Python、NumPy、Pillow、Matplotlib；HTML/SVG 原生 JavaScript，不新增产品依赖。
 
@@ -32,7 +32,7 @@ status: archived
 
 ### Task 1: 数据契约与分段适配
 
-**Files:** `src/brushbot/stroke_templates/{__init__,schema,geometry}.py`; `tests/test_stroke_templates.py`。
+**Files:** `src/brushbot/planning/stroke_templates/{__init__,schema,geometry}.py`; `tests/test_stroke_templates.py`。
 
 **Interfaces:** `validate_annotation`, `build_template`, `validate_template`, `adapt_stroke`。模板以参考宽度为单位；生成结果保留阶段和基线。
 
@@ -42,7 +42,7 @@ status: archived
 
 ### Task 2: 图片标注与宽度
 
-**Files:** `src/brushbot/stroke_templates/{annotations,widths}.py`; `tests/test_stroke_template_annotations.py`。
+**Files:** `src/brushbot/planning/stroke_templates/{annotations,widths}.py`; `tests/test_stroke_template_annotations.py`。
 
 **Interfaces:** `prepare_annotation`, `reference_from_annotation` 消费 Task 1 契约；字库中线只生成未复核先验。
 
@@ -52,7 +52,7 @@ status: archived
 
 ### Task 3: 可修正报告、CLI 与发布
 
-**Files:** `src/brushbot/stroke_templates/{report,bundle}.py`; `scripts/stroke_templates.py`; `tests/test_stroke_template_cli.py`。
+**Files:** `src/brushbot/planning/stroke_templates/{report,bundle}.py`; `scripts/stroke_templates.py`; `tests/test_stroke_template_cli.py`。
 
 **Interfaces:** prepare/build/fit 子命令消费前两任务；产生可下载标注、模板、几何和 manifest。
 
@@ -62,7 +62,7 @@ status: archived
 
 ### Task 4: 示例、文档与最终验证
 
-**Files:** `src/brushbot/stroke_templates/examples.py`; 脚本 demo 子命令；07 主题指南和 README。
+**Files:** `src/brushbot/planning/stroke_templates/examples.py`; 脚本 demo 子命令；07 主题指南和 README。
 
 **Interfaces:** 字体夹具建立横/竖原型，保留简单字符作为候选测试；所有来源及非独立评价标注清楚。
 

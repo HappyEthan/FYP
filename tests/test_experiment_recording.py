@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from brushbot.experiments.recording import RunRecorder
-from brushbot.strokeplan import Stroke, StrokePlan
+from brushbot.planning.strokeplan import Stroke, StrokePlan
 
 
 def test_abort_keeps_rows_and_snapshots(tmp_path):

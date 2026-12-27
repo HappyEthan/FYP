@@ -18,7 +18,7 @@ import math
 import sys
 import time
 
-from brushbot.backends.vendor.CPS import CPSClient, RbtFSM
+from brushbot.control.backends.vendor.CPS import CPSClient, RbtFSM
 
 MAX_DISP_MM = 30.0     # 单次总位移上限
 MAX_SPEED = 50.0       # mm/s

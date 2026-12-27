@@ -13,7 +13,7 @@ DIRECTIONAL_SOURCE = ROOT/'tests/fixtures/plans/10_中字原地进笔_快速转�
 
 def inputs(tmp_path):
     from scripts.generate_strokeplan import generate
-    from brushbot.target_strokeplan import StrokePlan
+    from brushbot.planning.target_strokeplan import StrokePlan
     from brushbot.experiments.strokeplan_character import CHARACTER_ENTRY, tangent_rpy
     _, table, setup, _ = fixture(tmp_path)
     setup.update(max_xy_speed_mm_s=80., max_z_speed_mm_s=60., return_speed_mm_s=80.)
@@ -39,7 +39,7 @@ def test_tilt_tracks_xy_heading_without_forcing_only_ry():
 
 def test_directional_generation_compiles_all_four_strokes(tmp_path):
     from scripts.archive.brush2_202609.generate_directional_character_trial import generate
-    from brushbot.target_strokeplan import StrokePlan
+    from brushbot.planning.target_strokeplan import StrokePlan
     report = generate(tmp_path/'directional', source=DIRECTIONAL_SOURCE)
     plan = StrokePlan.load(tmp_path/'directional/character.npz')
     assert len(plan.strokes) == 4

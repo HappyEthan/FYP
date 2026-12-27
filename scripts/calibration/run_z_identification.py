@@ -26,7 +26,7 @@ from brushbot.experiments.z_identification import (
     DEPTH_DELTAS, IdentificationEngine, compile_identification, default_profile, default_sweep_profile,
 )
 from brushbot.monitor.sources import SerialSource
-from brushbot.platform_support import default_serial_port, runtime_temp_path
+from brushbot.core.platform_support import default_serial_port, runtime_temp_path
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -188,7 +188,7 @@ def hardware_session(setup, *, record_tcp):
         backend = None
         if record_tcp:
             from huayan_robot.vendor import CPSClient
-            from brushbot.backends.huayan import HuayanBackend
+            from brushbot.control.backends.huayan import HuayanBackend
             pose_client = CPSClient(ARM_IP)
             pose_client.tcp.settimeout(.5)
             backend = HuayanBackend(pose_client, servo_dt=.02)

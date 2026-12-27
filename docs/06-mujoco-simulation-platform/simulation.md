@@ -21,7 +21,7 @@ status: stable
 来源版本：`mujoco-usage.md`。
 
 > 本文是前期仿真的**完整手册**：所有命令、键位、
-> 场景构成、可调参数、原理、踩过的坑。代码在 `src/brushbot/tactile/mj_write.py`。
+> 场景构成、可调参数、原理、踩过的坑。代码在 `src/brushbot/simulation/tactile/mj_write.py`。
 > 独立触角（不带机械臂）的仿真命令见 `docs/06-mujoco-simulation-platform/simulation.md`。
 
 ---
@@ -44,7 +44,7 @@ mkdir -p data/makemeahanzi && curl -fsSL https://raw.githubusercontent.com/skish
 自检（几秒，无需显示器）：
 
 ```
-python -m brushbot.tactile.mj_write ik
+python -m brushbot.simulation.tactile.mj_write ik
 ```
 
 应打印 `组合模型 bodies=...` + 三行 `IK -> [...] : 残差 0.0000 m ✅`。
@@ -56,15 +56,15 @@ python -m brushbot.tactile.mj_write ik
 
 | 模式 | 命令 | 作用 | 需显示器 |
 |---|---|---|---|
-| **watch** ★ | `python -m brushbot.tactile.mj_write watch 永` | 实时窗口，写字 + 触角碰纸 + 交互 | ✅ |
-| write | `python -m brushbot.tactile.mj_write write 永 out.png` | 无窗口，出轨迹静图 | ❌ |
-| ik | `python -m brushbot.tactile.mj_write ik` | 模型 + IK 自检 | ❌ |
-| contact ⚠️ | `python -m brushbot.tactile.mj_write contact 永 out.png` | 接触→ΔB（**WIP，输出不可信**） | ❌ |
+| **watch** ★ | `python -m brushbot.simulation.tactile.mj_write watch 永` | 实时窗口，写字 + 触角碰纸 + 交互 | ✅ |
+| write | `python -m brushbot.simulation.tactile.mj_write write 永 out.png` | 无窗口，出轨迹静图 | ❌ |
+| ik | `python -m brushbot.simulation.tactile.mj_write ik` | 模型 + IK 自检 | ❌ |
+| contact ⚠️ | `python -m brushbot.simulation.tactile.mj_write contact 永 out.png` | 接触→ΔB（**WIP，输出不可信**） | ❌ |
 
 **多字**（窗口里按 `n` 逐个切换）：
 
 ```
-python -m brushbot.tactile.mj_write watch 永 書 王 龍
+python -m brushbot.simulation.tactile.mj_write watch 永 書 王 龍
 ```
 
 ---
@@ -126,7 +126,7 @@ python -m brushbot.tactile.mj_write watch 永 書 王 龍
 | `FLANGE_FACE` | 0.0545 | link6 原点 → 法兰端面（实测 link6 网格局部 z 范围） |
 | `ANT_N` / `ANT_SEG` | 8 / 0.003 | 触角段数 / 段长 → `ANT_LEN` = 0.024 |
 | `TOOL_LEN` | 0.0785 | link6 原点 → 触角尖 = `FLANGE_FACE + ANT_LEN` |
-| `PAPER_Z` | 0.20 | 抽象书写平面（与 `brushbot.config` 一致） |
+| `PAPER_Z` | 0.20 | 抽象书写平面（与 `brushbot.core.config` 一致） |
 
 ---
 
@@ -194,7 +194,7 @@ IK 在**独立的 `scratch` MjData** 上求解并从上一解暖启动，避免�
 ### 7. 代码 API
 
 ```python
-from brushbot.tactile.mj_write import build_model, ik, write, watch_write
+from brushbot.simulation.tactile.mj_write import build_model, ik, write, watch_write
 
 m = build_model()                       # → mujoco.MjModel（Elfin+触角+纸+桌+执行器）
 err, q = ik(m, d, target_pos, target_quat)   # 雅可比 DLS，只动 6 个臂关节；返回(残差 m, 关节角)
@@ -256,7 +256,7 @@ WIP；参数（磁化强度、刚度）是调的，**不是真机数值**。真�
 
 来源版本：`tactile-sim-usage.md`。
 
-> 纯仿真看"触角形变 + 模拟 ΔB 信号"。无需触角实体。代码在 `src/brushbot/tactile/`。
+> 纯仿真看"触角形变 + 模拟 ΔB 信号"。无需触角实体。代码在 `src/brushbot/simulation/tactile/`。
 > 方案见 `docs/06-mujoco-simulation-platform/archive/fem-design.md`；ΔB 控制见 `docs/04-robot-control/archive/z-control-design.md`。
 
 ---
@@ -278,7 +278,7 @@ conda activate brushbot
 打开 MuJoCo 窗口，触角循环下压→回弹而弯曲，控制台同步打印 ΔB。关窗退出。
 
 ```
-python -m brushbot.tactile.contact_sim watch
+python -m brushbot.simulation.tactile.contact_sim watch
 ```
 
 ---
@@ -287,7 +287,7 @@ python -m brushbot.tactile.contact_sim watch
 ### 2. 接触形变静图（触角被逐级压弯 + ΔB）
 
 ```
-python -m brushbot.tactile.contact_sim contact.png
+python -m brushbot.simulation.tactile.contact_sim contact.png
 ```
 
 生成 `contact.png`：左=触角被接触顶弯（压 0→21mm），右=ΔB 随压深。
@@ -298,7 +298,7 @@ python -m brushbot.tactile.contact_sim contact.png
 ### 3. 形变 + ΔB 动画 GIF（提按脉动 + 拖拽转圈）
 
 ```
-python -m brushbot.tactile.antenna_model anim antenna.gif
+python -m brushbot.simulation.tactile.antenna_model anim antenna.gif
 ```
 
 生成 `antenna.gif`：左=触角中线弯，中=ΔB 时序，右=(Bx,By) 矢量轨迹。
@@ -309,7 +309,7 @@ python -m brushbot.tactile.antenna_model anim antenna.gif
 ### 4. P0 静图（形变 → ΔB 结构：面内变、轴向平）
 
 ```
-python -m brushbot.tactile.antenna_model p0.png
+python -m brushbot.simulation.tactile.antenna_model p0.png
 ```
 
 ---
@@ -318,7 +318,7 @@ python -m brushbot.tactile.antenna_model p0.png
 ### 5. 压/拖可分性（喂 E4 判据）
 
 ```
-python -m brushbot.tactile.separability sep.png
+python -m brushbot.simulation.tactile.separability sep.png
 ```
 
 生成 `sep.png` + 控制台打印判据（投影法需 θ≥85° 才 <10% 误差）。

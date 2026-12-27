@@ -5,10 +5,10 @@ import numpy as np
 from PIL import Image,ImageDraw
 import pytest
 
-from brushbot.stroke_templates.bundle import fit_character,publish,write_json
-from brushbot.stroke_templates.composition import compose_character
-from brushbot.stroke_templates.geometry import build_template
-from brushbot.stroke_templates.schema import validate_annotation
+from brushbot.planning.stroke_templates.bundle import fit_character,publish,write_json
+from brushbot.planning.stroke_templates.composition import compose_character
+from brushbot.planning.stroke_templates.geometry import build_template
+from brushbot.planning.stroke_templates.schema import validate_annotation
 
 
 def geometry_for_mask(mask, *, tail_x=70):

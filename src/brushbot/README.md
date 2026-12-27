@@ -1,11 +1,36 @@
 # brushbot 源码入口
 
-本目录包含触觉毛笔机器人的数据处理、笔画计划、控制与采集代码。项目的完整研究路线见仓库根目录 `plan.md`；此处不把早期仿真阶段当作当前真机操作说明。
+本目录包含触觉毛笔机器人的公共基础、笔画计划、控制、实验、仿真和展示代码。
+完整研究路线见仓库根目录 [`plan.md`](../../plan.md)；各项目边界见
+[`docs/README.md`](../../docs/README.md)。
 
-- `experiments/`：梯子实验的轨迹、传感器接入与执行记录。
-- `monitor/`：磁信号观察、基线处理和录制。
-- `target_strokeplan.py`、`strokeplan_compile.py`、`feedforward.py`：当前目标计划、前馈配置和离线编译。
-- `backends/huayan.py`、`runtime.py`：机械臂接口与运行时基础。真机执行须按现场配置和专用入口操作。
-- `tactile/`：MuJoCo 接触仿真及平台无关的合成磁信号研究，不代表实测磁场或真机性能。
+## 包结构
 
-字形中线和轨迹算法位于 `calligraphy/` 与 `controller.py`；它们可用于不同执行链路，但不自行完成触觉反馈或前馈标定。当前工作以命令 TCP Z 与 `|ΔBxy|` 的重复对应关系为基础，再建立前馈表和可执行 StrokePlan。
+| 包 | 职责 |
+|---|---|
+| `core/` | 公共基础：配置、类型、滤波、平台辅助、进程间通信 |
+| `planning/` | StrokePlan V3 与 V2 兼容契约、编译、前馈、图像/字形几何、模板、XY 比较、书法路径 |
+| `control/` | 机械臂接口、运行时、Z 控制、夹爪、开环控制和厂商通信 |
+| `experiments/` | 实验引擎、采集、记录、服务、标定和数据分析 |
+| `simulation/` | 闭环仿真、MuJoCo 触觉模型和机器人模型资产 |
+| `monitor/` | 磁信号 Monitor 桌面应用 |
+| `pen_monitor/` | PenScope 分模块主实现 |
+| `exhibition/`、`exhibition_monitor/` | 展示服务与展示监控客户端 |
+| `legacy/` | 旧 V2 演示管线与旧示例；新入口不依赖它 |
+
+`planning/` 中 `target_strokeplan.py` 是当前 V3 目标契约，`strokeplan.py` 是仍被
+历史实验和兼容测试使用的 V2 契约。`simulation/tactile/` 的合成磁信号是模型结果，
+不能替代实测装配标定；`simulation/assets/elfin5/` 是机器人模型资产。
+
+## 使用
+
+在仓库根目录安装后，业务代码通过包路径导入，例如：
+
+```python
+from brushbot.planning.target_strokeplan import StrokePlan
+from brushbot.control.runtime import RealClock
+```
+
+桌面应用可用 `python -m brushbot.monitor`、`python -m brushbot.pen_monitor` 等入口。
+所有实验脚本入口的索引见 [`scripts/README.md`](../../scripts/README.md)，测试说明见
+[`tests/README.md`](../../tests/README.md)。

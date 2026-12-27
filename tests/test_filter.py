@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from brushbot.filter import ButterworthFilter, OneEuroFilter
+from brushbot.core.filter import ButterworthFilter, OneEuroFilter
 
 
 def run_scalar(filt, values):

@@ -7,7 +7,7 @@ import math
 import socket
 import threading
 
-from brushbot.local_ipc import bind_local_server, connect_local, remove_endpoint
+from brushbot.core.local_ipc import bind_local_server, connect_local, remove_endpoint
 
 
 class ExperimentIPCServer:

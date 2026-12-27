@@ -110,9 +110,9 @@ PYTHONPATH=src python3 scripts/compare_strokeplan_xy.py compare \
 
 ## 实现与验证
 
-- [`geometry.py`](../../src/brushbot/xy_comparison/geometry.py)：弧长采样、双向折线距离、有序误差及长度。
-- [`image_reference.py`](../../src/brushbot/xy_comparison/image_reference.py)：分割、细化、显式路径选择和冻结参照。
-- [`report.py`](../../src/brushbot/xy_comparison/report.py)：V3 输入校验、四联图及可携带报告。
+- [`geometry.py`](../../src/brushbot/planning/xy_comparison/geometry.py)：弧长采样、双向折线距离、有序误差及长度。
+- [`image_reference.py`](../../src/brushbot/planning/xy_comparison/image_reference.py)：分割、细化、显式路径选择和冻结参照。
+- [`report.py`](../../src/brushbot/planning/xy_comparison/report.py)：V3 输入校验、四联图及可携带报告。
 - `tests/test_xy_comparison.py`、`tests/test_xy_image_reference.py`、`tests/test_xy_comparison_cli.py`：已知偏移、反向、重复覆盖、分叉、透明背景、来源一致性和完整 CLI 等验证。
 
 ```bash

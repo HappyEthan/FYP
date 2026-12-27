@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image
 import pytest
 
-from brushbot.stroke_templates.bundle import build_bundle, fit_bundle, load_fitted_geometry, prepare_bundle
+from brushbot.planning.stroke_templates.bundle import build_bundle, fit_bundle, load_fitted_geometry, prepare_bundle
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -106,7 +106,7 @@ def test_bad_image_or_render_failure_leaves_no_published_bundle(tmp_path, monkey
     bad = dict(ann, source_sha256='a'*64)
     with pytest.raises(ValueError, match='source'):
         fit_bundle(bad, image, [], tmp_path/'bad')
-    from brushbot.stroke_templates import report
+    from brushbot.planning.stroke_templates import report
     def fail(*args, **kwargs):
         raise RuntimeError('render failure')
     monkeypatch.setattr(report, 'write_annotation_report', fail)
@@ -127,7 +127,7 @@ def test_protected_head_leaving_image_is_explicitly_flagged(tmp_path):
 
 def test_template_snapshot_cannot_copy_a_changed_reference_source(tmp_path, monkeypatch):
     image, _, ann = fixture(tmp_path)
-    from brushbot.stroke_templates import bundle
+    from brushbot.planning.stroke_templates import bundle
     original = bundle.reference_from_annotation
     def changed(*args):
         reference = original(*args)

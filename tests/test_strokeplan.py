@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from brushbot.strokeplan import FS, Stroke, StrokePlan
+from brushbot.planning.strokeplan import FS, Stroke, StrokePlan
 
 
 def _stroke(m=50, seed=0):
@@ -55,7 +55,7 @@ def test_waypoints_structure():
 
 def test_waypoints_origin_translation():
     """origin 帧变换 (审计 R3): 示范原始坐标平移到书写平面可达中心."""
-    from brushbot import config
+    from brushbot.core import config
     plan = _plan2()
     xy = np.array([(x, y) for x, y, _ in plan.to_waypoints(origin=(0.45, 0.0))])
     center = (xy.min(axis=0) + xy.max(axis=0)) / 2.0
@@ -112,7 +112,7 @@ def test_open_z_equivalence_lock_linear_calib():
 
     真实标定表转非线性时本断言必须失败 — 逼出"两臂前馈从哪来"的显式决策,
     而不是让分叉静默混进论文核心数字 (开/闭环差值)."""
-    from brushbot.z_control import calib_lookup_z
+    from brushbot.control.z_control import calib_lookup_z
     cal_z = np.array([0.0, 1.0, 2.0, 3.0, 4.0, 5.0])
     cal_db = np.array([0.0, 50.0, 100.0, 150.0, 200.0, 250.0])
     m = 100
@@ -140,8 +140,8 @@ def test_gd_series_structure():
 
 def test_waypoints_drive_openloop_controller():
     """OpenLoopController 可直接消费旧 V2 to_waypoints。"""
-    from brushbot.controller import OpenLoopController
-    from brushbot.types import State
+    from brushbot.control.controller import OpenLoopController
+    from brushbot.core.types import State
     ctrl = OpenLoopController(_plan2().to_waypoints(), speed=0.02,
                               fixed_ori=(0.0, 0.0, 0.0))
     for i in range(50):

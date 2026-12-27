@@ -12,8 +12,8 @@ import argparse
 import statistics
 import time
 
-from brushbot.backends.vendor.CPS import CPSClient
-from brushbot.runtime import RealClock
+from brushbot.control.backends.vendor.CPS import CPSClient
+from brushbot.control.runtime import RealClock
 
 
 def stats_ms(samples_s):

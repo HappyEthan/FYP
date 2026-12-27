@@ -35,7 +35,7 @@ from brushbot.experiments.config import (
 from brushbot.experiments.engine import ExperimentEngine
 from brushbot.experiments.recording import RunRecorder
 from brushbot.monitor.sources import SerialSource
-from brushbot.platform_support import adapter_root, default_serial_port
+from brushbot.core.platform_support import adapter_root, default_serial_port
 
 # 引擎的终态：走到这三个之一即不再推进。
 TERMINAL = {"END_WAIT", "ABORTED", "FAULT"}

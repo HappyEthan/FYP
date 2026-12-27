@@ -22,7 +22,7 @@ def fixture_plan_settings(monkeypatch):
 @pytest.mark.parametrize('worker_stopped', [False, True])
 def test_session_reuses_devices_and_closes_once(monkeypatch, tmp_path, record_tcp, interrupt, worker_stopped):
     from scripts.calibration import run_z_identification as runner
-    import brushbot.backends.huayan as huayan
+    import brushbot.control.backends.huayan as huayan
     from brushbot.experiments.adapter import _coord_to_vendor
     setup = json.loads(runner.SETTINGS.read_text())
     events, robots, sockets, samplers, trials = [], [], [], [], []

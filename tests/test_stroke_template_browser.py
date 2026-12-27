@@ -9,8 +9,8 @@ import numpy as np
 from PIL import Image
 import pytest
 
-from brushbot.stroke_templates.annotations import prepare_annotation
-from brushbot.stroke_templates.bundle import build_bundle, fit_bundle, load_fitted_geometry
+from brushbot.planning.stroke_templates.annotations import prepare_annotation
+from brushbot.planning.stroke_templates.bundle import build_bundle, fit_bundle, load_fitted_geometry
 
 
 def test_report_inserts_on_existing_path_and_exports_refittable_edits(tmp_path):

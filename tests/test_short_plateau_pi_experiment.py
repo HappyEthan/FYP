@@ -25,7 +25,7 @@ def generate_trial(tmp_path):
 def test_pi_records_state_only_during_measurement(tmp_path):
     from brushbot.experiments.fake import FakeArm, FakeClock, FakeMagneticSource
     from scripts.run_strokeplan_experiment import build_stack, run_recorded
-    from brushbot.target_strokeplan import StrokePlan
+    from brushbot.planning.target_strokeplan import StrokePlan
     generate_trial(tmp_path)
     root = tmp_path/'trial'
     plan = StrokePlan.load(root/'plateau_160_240_160.npz')
@@ -78,7 +78,7 @@ def test_batch_preview_is_offline_and_has_equal_total_limits(tmp_path, monkeypat
 
 
 def test_short_target_has_three_equal_platforms_and_preserves_xy(tmp_path):
-    from brushbot.target_strokeplan import StrokePlan
+    from brushbot.planning.target_strokeplan import StrokePlan
     from brushbot.experiments.strokeplan_execution import compile_recorded_plan
     generate_trial(tmp_path)
     root = tmp_path/'trial'

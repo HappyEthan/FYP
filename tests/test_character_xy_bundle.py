@@ -21,7 +21,7 @@ def fixture_image(tmp_path, *, dot=False):
 
 
 def test_bundle_roundtrip_and_numpy_csv_exports_share_coordinate_semantics(tmp_path):
-    from brushbot.character_xy import extract_character, load_geometry, sample_path
+    from brushbot.planning.character_xy import extract_character, load_geometry, sample_path
 
     source = fixture_image(tmp_path)
     output = tmp_path/'bundle'
@@ -52,7 +52,7 @@ def test_bundle_roundtrip_and_numpy_csv_exports_share_coordinate_semantics(tmp_p
 
 
 def test_point_only_bundle_has_explicit_nodes_and_empty_path_arrays(tmp_path):
-    from brushbot.character_xy import extract_character, load_geometry
+    from brushbot.planning.character_xy import extract_character, load_geometry
 
     output = tmp_path/'point'
     extract_character(fixture_image(tmp_path, dot=True), output)
@@ -67,7 +67,7 @@ def test_point_only_bundle_has_explicit_nodes_and_empty_path_arrays(tmp_path):
 
 @pytest.mark.parametrize('name', ['geometry.json', 'paths.csv', 'source_image.bin', 'report.html'])
 def test_loader_detects_corrupted_or_missing_bundle_files(tmp_path, name):
-    from brushbot.character_xy import extract_character, load_geometry
+    from brushbot.planning.character_xy import extract_character, load_geometry
 
     output = tmp_path/'bundle'
     extract_character(fixture_image(tmp_path), output)
@@ -77,8 +77,8 @@ def test_loader_detects_corrupted_or_missing_bundle_files(tmp_path, name):
 
 
 def test_existing_output_is_refused_and_failed_render_leaves_no_published_bundle(tmp_path, monkeypatch):
-    from brushbot.character_xy import extract_character
-    from brushbot.character_xy import preview
+    from brushbot.planning.character_xy import extract_character
+    from brushbot.planning.character_xy import preview
 
     source = fixture_image(tmp_path)
     existing = tmp_path/'existing'

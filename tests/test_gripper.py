@@ -1,6 +1,6 @@
 import pytest
 
-from brushbot.gripper import (
+from brushbot.control.gripper import (
     Gripper, GripperCommandError, GripperProtocolError, GripperTimeoutError,
 )
 

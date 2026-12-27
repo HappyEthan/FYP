@@ -4,7 +4,7 @@ import copy
 import numpy as np
 import pytest
 
-from brushbot.stroke_templates import adapt_stroke, build_template, validate_annotation, validate_template
+from brushbot.planning.stroke_templates import adapt_stroke, build_template, validate_annotation, validate_template
 
 
 def reference(**changes):

@@ -7,9 +7,9 @@ import argparse
 import math
 import sys
 
-from brushbot import config
-from brushbot.backends.vendor.CPS import CPSClient
-from brushbot.strokeplan import StrokePlan
+from brushbot.core import config
+from brushbot.control.backends.vendor.CPS import CPSClient
+from brushbot.planning.strokeplan import StrokePlan
 
 
 def build_servo_poses(plan, z_surface_mm=40.0, wait_z_mm=130.0, lift_mm=10.0):

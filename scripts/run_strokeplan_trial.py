@@ -79,9 +79,9 @@ RECORD_ACTUAL_TCP = None
 
 # 允许直接从仓库运行，无需手动设置 PYTHONPATH。
 sys.path.insert(0, str(ROOT / "src"))
-from brushbot.feedforward import require_execution_approval
+from brushbot.planning.feedforward import require_execution_approval
 from brushbot.experiments.strokeplan_execution import runtime_settings
-from brushbot.platform_support import default_serial_port
+from brushbot.core.platform_support import default_serial_port
 
 SERIAL_PORT = default_serial_port()
 

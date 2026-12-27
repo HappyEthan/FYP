@@ -30,7 +30,7 @@ status: archived
 
 **Goal:** 将新生成的目标笔画、实测前馈配置和执行编译分离，保留旧 V2 文件的读取能力。
 
-**Architecture:** 新目标格式使用独立模块 `brushbot.target_strokeplan`，其中公开类仍称 `Stroke` / `StrokePlan`，写入 `format_version=3`。原 `brushbot.strokeplan` 保留为 V2 兼容模块，不在同一个类里用可选 Z 混合两种契约。新生成入口只使用 V3；执行入口显式区分 V3 与旧版。
+**Architecture:** 新目标格式使用独立模块 `brushbot.planning.target_strokeplan`，其中公开类仍称 `Stroke` / `StrokePlan`，写入 `format_version=3`。原 `brushbot.planning.strokeplan` 保留为 V2 兼容模块，不在同一个类里用可选 Z 混合两种契约。新生成入口只使用 V3；执行入口显式区分 V3 与旧版。
 
 **Tech Stack:** Python、NumPy、pytest、现有 SI 机械臂适配层；不新增依赖。
 
@@ -58,7 +58,7 @@ status: archived
 
 ## 任务 1：增加无 Z 的版本化目标格式
 
-**Files:** 新建 `src/brushbot/target_strokeplan.py`、`tests/test_target_strokeplan.py`；原 V2 文件仅补充 legacy 说明，不更改数据行为。
+**Files:** 新建 `src/brushbot/planning/target_strokeplan.py`、`tests/test_target_strokeplan.py`；原 V2 文件仅补充 legacy 说明，不更改数据行为。
 
 **Interfaces:**
 
@@ -86,7 +86,7 @@ class StrokePlan:
 
 ```python
 def test_round_trip_has_no_z(tmp_path):
-    from brushbot.target_strokeplan import Stroke, StrokePlan
+    from brushbot.planning.target_strokeplan import Stroke, StrokePlan
     p = StrokePlan([Stroke(np.array([0., 1.]),
         np.array([[0., 0.], [.02, 0.]]),
         np.array([0., 2.]), np.array([30., 40.]))],
@@ -108,12 +108,12 @@ def test_round_trip_has_no_z(tmp_path):
 
 ## 任务 2：独立前馈配置与无数据依赖的目标生成
 
-**Files:** 新建 `src/brushbot/feedforward.py`、`scripts/calibration/build_feedforward_table.py`、`scripts/generate_strokeplan.py`；修改 `scripts/legacy/generate_measured_strokeplan.py` 和 `scripts/planning/generate_strokeplan_suite.py`；增加 `tests/test_feedforward.py` 与 `tests/test_generate_target_plan.py`。
+**Files:** 新建 `src/brushbot/planning/feedforward.py`、`scripts/calibration/build_feedforward_table.py`、`scripts/generate_strokeplan.py`；修改 `scripts/legacy/generate_measured_strokeplan.py` 和 `scripts/planning/generate_strokeplan_suite.py`；增加 `tests/test_feedforward.py` 与 `tests/test_generate_target_plan.py`。
 
 **Interfaces:**
 
 ```python
-# brushbot.feedforward
+# brushbot.planning.feedforward
 def validate_table(table: dict) -> None: ...
 def lookup_depth_m(table: dict, g_target: np.ndarray) -> np.ndarray: ...
 
@@ -146,7 +146,7 @@ def test_lookup_rejects_extrapolation(valid_table):
 
 ## 任务 3：执行器接入独立输入并保留离线安全边界
 
-**Files:** 修改 `scripts/run_feedforward_strokeplan.py`；新建 `src/brushbot/strokeplan_compile.py` 与 `tests/test_target_compilation.py`；保留原假机械臂测试。
+**Files:** 修改 `scripts/run_feedforward_strokeplan.py`；新建 `src/brushbot/planning/strokeplan_compile.py` 与 `tests/test_target_compilation.py`；保留原假机械臂测试。
 
 **Interfaces:**
 

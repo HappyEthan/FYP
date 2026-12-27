@@ -16,7 +16,7 @@ import numpy as np
 
 from brushbot.experiments.strokeplan_execution import compile_recorded_plan
 from brushbot.experiments.strokeplan_feedback import StrokePlanPFeedback
-from brushbot.target_strokeplan import StrokePlan
+from brushbot.planning.target_strokeplan import StrokePlan
 
 
 def replay_run(run_dir: Path):

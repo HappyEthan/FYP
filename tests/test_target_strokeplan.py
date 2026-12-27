@@ -4,7 +4,7 @@ import pytest
 
 
 def target():
-    from brushbot.target_strokeplan import Stroke, StrokePlan
+    from brushbot.planning.target_strokeplan import Stroke, StrokePlan
     return StrokePlan([Stroke(np.array([0., .5, .5, 1.]),
         np.array([[0., 0.], [.01, 0.], [.01, 0.], [.02, 0.]]),
         np.array([0., 1., 2., 3.]), np.array([30., 40., 40., 50.]))],

@@ -12,7 +12,7 @@ import sys
 
 import numpy as np
 
-from brushbot.target_strokeplan import FEATURE, Stroke, StrokePlan
+from brushbot.planning.target_strokeplan import FEATURE, Stroke, StrokePlan
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:

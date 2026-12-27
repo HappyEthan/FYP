@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from brushbot.z_control import ZController
+from brushbot.control.z_control import ZController
 
 
 # Shared calibration: 0–5 mm press → 0–250 µT |ΔB| (monotonic, linear-ish)
@@ -207,7 +207,7 @@ def test_reset_clears_rate_clamp_history():
 
 
 def test_calib_lookup_z_matches_controller_and_vectorizes():
-    from brushbot.z_control import calib_lookup_z
+    from brushbot.control.z_control import calib_lookup_z
     ctrl = ZController(_CALIB_Z, _CALIB_DB, dt=0.01)
     for g in (-10.0, 0.0, 75.0, 150.0, 999.0):
         assert calib_lookup_z(g, _CALIB_Z, _CALIB_DB) == pytest.approx(

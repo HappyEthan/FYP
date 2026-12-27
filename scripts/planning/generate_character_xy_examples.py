@@ -14,8 +14,8 @@ from matplotlib.patches import PathPatch
 import numpy as np
 from PIL import Image
 
-from brushbot.character_xy import extract_character
-from brushbot.vector_paths import vector_path
+from brushbot.planning.character_xy import extract_character
+from brushbot.planning.vector_paths import vector_path
 
 
 def generate(graphics_path, output_dir, characters='字中永人口', image_size=600):

@@ -1,6 +1,6 @@
-from brushbot.types import State, Command
-from brushbot.backends.fake import FakeBackend
-from brushbot.run import run
+from brushbot.core.types import State, Command
+from brushbot.control.backends.fake import FakeBackend
+from brushbot.control.run import run
 
 class GotoController:
     """两拍后停止，一直命令同一个目标位姿。"""

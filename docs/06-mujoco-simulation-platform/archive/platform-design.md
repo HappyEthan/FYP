@@ -32,7 +32,7 @@ status: archived
 <a id="source-1-1-背景"></a>
 ### 1. 背景
 
-- 当前 `src/brushbot/tactile/mj_write.py` 在 MuJoCo 里驱动 Elfin5 写字，但深度绑定
+- 当前 `src/brushbot/simulation/tactile/mj_write.py` 在 MuJoCo 里驱动 Elfin5 写字，但深度绑定
   `brushbot` 包（`config`/`OpenLoopController`/`calligraphy.hanzi`/触角/纸），依赖
   `matplotlib`、图形数据等一堆和“只想要机械臂仿真”无关的东西。
 - 别人只在 Mac 上想用**同一个机械臂**、跑**自己的控制算法**，不需要写字能力。
@@ -159,7 +159,7 @@ status: archived
 - Create: `~/elfin5-mujoco-ctrl/src/elfin/__init__.py`
 - Create: `~/elfin5-mujoco-ctrl/NOTICE.md`
 - Create: `~/elfin5-mujoco-ctrl/.gitignore`
-- Copy: `~/elfin5-mujoco-ctrl/src/elfin/assets/elfin5/` ← `~/FYP/src/brushbot/assets/elfin5/`（`elfin5.urdf` + `meshes/*.STL` 7 个 + `NOTICE.md`）
+- Copy: `~/elfin5-mujoco-ctrl/src/elfin/assets/elfin5/` ← `~/FYP/src/brushbot/simulation/assets/elfin5/`（`elfin5.urdf` + `meshes/*.STL` 7 个 + `NOTICE.md`）
 - Create: `~/elfin5-mujoco-ctrl/tests/__init__.py`
 
 **Interfaces:**
@@ -176,7 +176,7 @@ cd ~/elfin5-mujoco-ctrl && git init -b main
 - [ ] **Step 2: 拷入机械臂资产（URDF + 7 个 STL + 许可 NOTICE）**
 
 ```bash
-cp -r ~/FYP/src/brushbot/assets/elfin5 ~/elfin5-mujoco-ctrl/src/elfin/assets/elfin5
+cp -r ~/FYP/src/brushbot/simulation/assets/elfin5 ~/elfin5-mujoco-ctrl/src/elfin/assets/elfin5
 ls ~/elfin5-mujoco-ctrl/src/elfin/assets/elfin5/meshes   # 应列出 7 个 .STL
 ```
 

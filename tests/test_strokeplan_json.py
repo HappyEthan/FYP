@@ -96,7 +96,7 @@ def test_invalid_recipe_is_rejected_instead_of_silently_ignored(change, message)
 
 def test_export_freezes_recipe_and_round_trips_v3_without_overwriting(tmp_path):
     from scripts.generate_strokeplan_from_json import generate
-    from brushbot.target_strokeplan import StrokePlan
+    from brushbot.planning.target_strokeplan import StrokePlan
 
     recipe_path = tmp_path / "heng.json"
     original = line_recipe()
@@ -134,7 +134,7 @@ def test_invalid_later_recipe_creates_no_partial_output(tmp_path):
 
 def test_default_retiming_keeps_existing_zhong_behavior():
     from scripts.archive.brush2_202609.generate_directional_character_trial import directional_stroke
-    from brushbot.target_strokeplan import Stroke
+    from brushbot.planning.target_strokeplan import Stroke
 
     xy = np.column_stack([np.linspace(0., .1, 101), np.zeros(101)])
     source = Stroke(np.linspace(0., 1., 101), xy, np.linspace(0., 10., 101), np.full(101, 160.))

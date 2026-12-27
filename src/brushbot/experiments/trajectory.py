@@ -9,7 +9,7 @@ from typing import Iterable
 import numpy as np
 
 from brushbot.experiments.config import validate_experiment
-from brushbot.strokeplan import Stroke, StrokePlan
+from brushbot.planning.strokeplan import Stroke, StrokePlan
 
 
 def tcp_z_m(contact_z_mm: float, depth_mm: float) -> float:

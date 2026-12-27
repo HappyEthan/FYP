@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 import numpy as np
-from brushbot.target_strokeplan import Stroke, StrokePlan, FEATURE
+from brushbot.planning.target_strokeplan import Stroke, StrokePlan, FEATURE
 
 ROOT=Path(__file__).resolve().parents[1]
 OUTPUT=ROOT/'runs/plans/target_v3.npz'

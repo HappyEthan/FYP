@@ -11,9 +11,9 @@ import sys
 
 import numpy as np
 
-from brushbot.calligraphy.hanzi import load_medians, medians_to_strokes
-from brushbot.target_strokeplan import Stroke, StrokePlan, FEATURE
-from brushbot.strokeplan_compile import compile_target_plan
+from brushbot.planning.calligraphy.hanzi import load_medians, medians_to_strokes
+from brushbot.planning.target_strokeplan import Stroke, StrokePlan, FEATURE
+from brushbot.planning.strokeplan_compile import compile_target_plan
 from brushbot.experiments.strokeplan_entry import STATIONARY_ENTRY
 from brushbot.experiments.strokeplan_execution import compile_recorded_plan
 from brushbot.experiments.z_identification import _check_trajectory

@@ -11,7 +11,7 @@ from brushbot.experiments.strokeplan_character import tangent_rpy
 from brushbot.experiments.strokeplan_execution import StrokePlanExperimentEngine, runtime_settings
 from brushbot.experiments.trajectory import time_law
 from brushbot.experiments.z_identification import DT, _check_trajectory, _ease, _ticks
-from brushbot.strokeplan import Stroke, StrokePlan
+from brushbot.planning.strokeplan import Stroke, StrokePlan
 
 DIRECTIONS = {'right': (1., 0.), 'up': (0., 1.),
               'left': (-1., 0.), 'down': (0., -1.)}

@@ -6,9 +6,9 @@ import argparse
 import json
 from pathlib import Path
 
-from brushbot.stroke_templates.annotations import load_font_record
-from brushbot.stroke_templates.bundle import build_bundle, fit_bundle, prepare_bundle, read_json
-from brushbot.stroke_templates.catalog import DEFAULT_ROOT, write_catalog
+from brushbot.planning.stroke_templates.annotations import load_font_record
+from brushbot.planning.stroke_templates.bundle import build_bundle, fit_bundle, prepare_bundle, read_json
+from brushbot.planning.stroke_templates.catalog import DEFAULT_ROOT, write_catalog
 
 
 def main(argv=None):
@@ -47,7 +47,7 @@ def main(argv=None):
     yong.add_argument('--output-dir', type=Path, required=True)
     teaching = sub.add_parser('teaching', help='Rebuild provisional templates from disclosed teaching rules and cached illustrations')
     teaching.add_argument('--recipes', type=Path, help='Exported recipe collection JSON; default covers 28 basic types in 38 writing variants')
-    from brushbot.stroke_templates.teaching import DEFAULT_SOURCE_DIR
+    from brushbot.planning.stroke_templates.teaching import DEFAULT_SOURCE_DIR
     teaching.add_argument('--source-dir', type=Path, default=DEFAULT_SOURCE_DIR)
     teaching.add_argument('--output-dir', type=Path, required=True)
     guides = sub.add_parser('import-guides', help='Publish frozen teaching guide traces as templates')
@@ -106,23 +106,23 @@ def main(argv=None):
             result = fit_bundle(read_json(args.annotation), args.image, models, args.output_dir,
                                 image_width_mm=args.image_width_mm)
         elif args.command == 'yong':
-            from brushbot.stroke_templates.examples import generate_yong_example
+            from brushbot.planning.stroke_templates.examples import generate_yong_example
             result = generate_yong_example(args.graphics, args.output_dir, image_size=args.image_size)
         elif args.command == 'teaching':
-            from brushbot.stroke_templates.teaching import generate_library
-            from brushbot.stroke_templates.teaching_recipes import default_config
+            from brushbot.planning.stroke_templates.teaching import generate_library
+            from brushbot.planning.stroke_templates.teaching_recipes import default_config
             result = generate_library(read_json(args.recipes) if args.recipes else default_config(),args.source_dir,args.output_dir)
         elif args.command == 'import-guides':
-            from brushbot.stroke_templates.guide_templates import import_guides
+            from brushbot.planning.stroke_templates.guide_templates import import_guides
             result = import_guides(args.review_dir, args.output_dir)
         elif args.command == 'trace-guides':
-            from brushbot.stroke_templates.guide_tracing import trace_guides
+            from brushbot.planning.stroke_templates.guide_tracing import trace_guides
             result = trace_guides(read_json(args.specs), args.source_dir, args.output_dir)
         elif args.command == 'compose':
-            from brushbot.stroke_templates.composition import compose_character
+            from brushbot.planning.stroke_templates.composition import compose_character
             result = compose_character(read_json(args.recipe), args.recipe.parent, args.output_dir)
         else:
-            from brushbot.stroke_templates.examples import generate_examples
+            from brushbot.planning.stroke_templates.examples import generate_examples
             result = generate_examples(args.graphics, args.output_dir, image_size=args.image_size)
         if catalog_root is not None:
             try:

@@ -6,10 +6,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from brushbot.stroke_templates.bundle import load_fitted_geometry, read_json, write_json
-from brushbot.stroke_templates.examples import generate_yong_example
-from brushbot.stroke_templates.schema import validate_annotation
-from brushbot.stroke_templates.teaching import generate_library
+from brushbot.planning.stroke_templates.bundle import load_fitted_geometry, read_json, write_json
+from brushbot.planning.stroke_templates.examples import generate_yong_example
+from brushbot.planning.stroke_templates.schema import validate_annotation
+from brushbot.planning.stroke_templates.teaching import generate_library
 from tests.test_stroke_template_catalog import catalog_data
 from tests.test_stroke_template_cli import command
 from tests.test_teaching_stroke_library import source_fixture
@@ -95,7 +95,7 @@ def test_explicit_reference_ink_constraint_rejects_in_canvas_but_misaligned_path
 
 
 def test_rebuilding_an_old_character_cannot_promote_its_template_snapshots_over_newer_library_models(tmp_path):
-    from brushbot.stroke_templates.catalog import collect_catalog
+    from brushbot.planning.stroke_templates.catalog import collect_catalog
     root, path, recipe, _ = composition_fixture(tmp_path)
     config = read_json(root/'strokes/teaching/recipes.json')
     config['strokes'] = [s for s in config['strokes'] if s['id']=='dian_right']

@@ -1,11 +1,11 @@
 """Curated character browsing must order real compositions and retain old examples."""
 from pathlib import Path
 
-from brushbot.stroke_templates.annotations import load_font_record,prepare_annotation
-from brushbot.stroke_templates.bundle import build_bundle,fit_bundle,read_json,write_json
-from brushbot.stroke_templates.composition import compose_character
-from brushbot.stroke_templates.examples import _render_font
-from brushbot.stroke_templates.schema import validate_annotation
+from brushbot.planning.stroke_templates.annotations import load_font_record,prepare_annotation
+from brushbot.planning.stroke_templates.bundle import build_bundle,fit_bundle,read_json,write_json
+from brushbot.planning.stroke_templates.composition import compose_character
+from brushbot.planning.stroke_templates.examples import _render_font
+from brushbot.planning.stroke_templates.schema import validate_annotation
 from tests.quick_browser_helper import browser_page
 from tests.test_stroke_template_cli import command,fixture
 from tests.test_template_character_composition import composition_fixture

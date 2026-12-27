@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from brushbot.strokeplan import Stroke, StrokePlan
+from brushbot.planning.strokeplan import Stroke, StrokePlan
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RUNS = [

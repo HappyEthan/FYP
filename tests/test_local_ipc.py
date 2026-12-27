@@ -2,7 +2,7 @@ import threading
 import time
 from pathlib import Path
 
-from brushbot import local_ipc
+from brushbot.core import local_ipc
 from brushbot.monitor.control import MonitorControlServer, send_command
 
 

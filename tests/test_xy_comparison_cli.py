@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 import pytest
 
-from brushbot.target_strokeplan import FEATURE, Stroke, StrokePlan
+from brushbot.planning.target_strokeplan import FEATURE, Stroke, StrokePlan
 
 ROOT = Path(__file__).resolve().parents[1]
 

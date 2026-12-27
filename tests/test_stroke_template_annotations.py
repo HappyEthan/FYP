@@ -6,8 +6,8 @@ import numpy as np
 from PIL import Image
 import pytest
 
-from brushbot.stroke_templates.annotations import prepare_annotation, reference_from_annotation
-from brushbot.stroke_templates.widths import measure_widths
+from brushbot.planning.stroke_templates.annotations import prepare_annotation, reference_from_annotation
+from brushbot.planning.stroke_templates.widths import measure_widths
 
 
 def image(tmp_path):
@@ -79,7 +79,7 @@ def test_all_three_phases_keep_observed_width_profiles(tmp_path):
     assert set(ref['phase_width_measurements']) == {'entry', 'body', 'exit'}
     for phase in ref['phase_width_measurements'].values():
         assert phase['width_px'] == pytest.approx(10., abs=.6)
-    from brushbot.stroke_templates import build_template
+    from brushbot.planning.stroke_templates import build_template
     template = build_template([ref], stroke_type='heng')
     assert template['prototype']['descriptors'][0]['mean_width_reference_width'] == pytest.approx(1.)
     assert len(template['prototype']['width_profiles']['exit']['samples']) == 65
@@ -119,7 +119,7 @@ def test_hand_edits_rebind_reference_identity_and_preserve_original_input(tmp_pa
 def test_source_changing_during_preparation_is_rejected(tmp_path, monkeypatch):
     path = image(tmp_path)
     ann = annotation(path)
-    from brushbot.stroke_templates import annotations
+    from brushbot.planning.stroke_templates import annotations
     original = annotations.prepare_image
     def changed(*args, **kwargs):
         im = Image.open(path).copy(); im.putpixel((0, 0), 0); im.save(path)

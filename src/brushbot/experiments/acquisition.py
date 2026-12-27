@@ -9,7 +9,7 @@ from typing import Callable
 
 import numpy as np
 
-from brushbot.filter import ButterworthFilter, EMA, OneEuroFilter
+from brushbot.core.filter import ButterworthFilter, EMA, OneEuroFilter
 
 
 def _make_filter(config: dict):

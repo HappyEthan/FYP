@@ -5,7 +5,7 @@ import re
 import pytest
 from urllib.parse import unquote
 
-from brushbot.stroke_templates.bundle import build_bundle, fit_bundle, prepare_bundle
+from brushbot.planning.stroke_templates.bundle import build_bundle, fit_bundle, prepare_bundle
 from tests.test_stroke_template_cli import command, fixture
 
 
@@ -27,9 +27,9 @@ def test_invalid_character_order_cannot_replace_the_existing_catalog(tmp_path,or
 
 
 def test_practice_order_keeps_latest_unlisted_character_before_its_partial_draft(tmp_path):
-    from brushbot.stroke_templates.annotations import load_font_record,prepare_annotation
-    from brushbot.stroke_templates.bundle import write_json
-    from brushbot.stroke_templates.examples import _render_font
+    from brushbot.planning.stroke_templates.annotations import load_font_record,prepare_annotation
+    from brushbot.planning.stroke_templates.bundle import write_json
+    from brushbot.planning.stroke_templates.examples import _render_font
 
     root=tmp_path/'library';image=tmp_path/'two.png'
     record=load_font_record('二',Path(__file__).resolve().parents[1]/'data/makemeahanzi/graphics.txt')
@@ -140,7 +140,7 @@ def test_catalog_does_not_read_symlinked_artifacts_outside_the_library(tmp_path)
 
 def test_catalog_refresh_supports_the_python_310_hashlib_api(tmp_path, monkeypatch):
     import hashlib
-    from brushbot.stroke_templates.catalog import write_catalog
+    from brushbot.planning.stroke_templates.catalog import write_catalog
     image, _, annotation = fixture(tmp_path)
     root = tmp_path/'library'
     build_bundle([(annotation, image, 's01')], root/'strokes/heng', style_id='test_style')
@@ -150,7 +150,7 @@ def test_catalog_refresh_supports_the_python_310_hashlib_api(tmp_path, monkeypat
 
 
 def test_simple_common_types_sort_before_complex_strokes_while_latest_versions_win(tmp_path):
-    from brushbot.stroke_templates.catalog import collect_catalog
+    from brushbot.planning.stroke_templates.catalog import collect_catalog
     image, _, annotation = fixture(tmp_path)
     root = tmp_path/'library'
     order = [('heng','long'), ('heng','short'), ('shu','standard'), ('pie','standard'),

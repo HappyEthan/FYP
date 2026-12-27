@@ -3,8 +3,8 @@ from pathlib import Path
 import shlex
 import time
 
-from brushbot.stroke_templates.bundle import build_bundle, fit_bundle, read_json
-from brushbot.stroke_templates.examples import generate_yong_example
+from brushbot.planning.stroke_templates.bundle import build_bundle, fit_bundle, read_json
+from brushbot.planning.stroke_templates.examples import generate_yong_example
 from tests.quick_browser_helper import browser_page
 from tests.test_stroke_template_cli import command
 

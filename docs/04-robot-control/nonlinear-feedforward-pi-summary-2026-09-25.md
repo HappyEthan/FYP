@@ -131,10 +131,10 @@ z_cmd = contact_z − d_cmd
 
 | 部分 | 当前实现 |
 |---|---|
-| 表校验与反查 | [feedforward.py](../../src/brushbot/feedforward.py)：严格单调、上下文校验、范围内插值，拒绝外推 |
+| 表校验与反查 | [feedforward.py](../../src/brushbot/planning/feedforward.py)：严格单调、上下文校验、范围内插值，拒绝外推 |
 | P 与综合反馈约束 | [strokeplan_feedback.py](../../src/brushbot/experiments/strokeplan_feedback.py) |
 | 当前慢 PI 与条件积分 | [strokeplan_pi_feedback.py](../../src/brushbot/experiments/strokeplan_pi_feedback.py) |
-| 标定尺度与基础控制器 | [z_control.py](../../src/brushbot/z_control.py)；其历史默认参数不代表当前真机配置 |
+| 标定尺度与基础控制器 | [z_control.py](../../src/brushbot/control/z_control.py)；其历史默认参数不代表当前真机配置 |
 | 困难目标 FF/P 入口 | [run_strokeplan_trial.py](../../scripts/run_strokeplan_trial.py)，`EXPERIMENT="nonlinear"` |
 | 短平台 P/PI 入口 | [run_strokeplan_trial.py](../../scripts/run_strokeplan_trial.py)，`EXPERIMENT="short_plateau"` |
 | Ki 扫描入口 | [run_strokeplan_trial.py](../../scripts/run_strokeplan_trial.py)，`EXPERIMENT="ki_scan"`，修改 `KI_STEP` |

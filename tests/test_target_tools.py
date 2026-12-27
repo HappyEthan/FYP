@@ -66,7 +66,7 @@ def test_v3_cli_requires_independent_inputs_and_blocks_candidate_execute(tmp_pat
 
 
 def test_suite_produces_only_v3_targets(tmp_path):
-    from brushbot.target_strokeplan import StrokePlan
+    from brushbot.planning.target_strokeplan import StrokePlan
     out=tmp_path/'suite'
     r=cli('generate_strokeplan_suite.py','--output-dir',out)
     assert r.returncode==0,r.stderr

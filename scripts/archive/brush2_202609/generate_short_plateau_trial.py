@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from brushbot.target_strokeplan import Stroke, StrokePlan, FEATURE
+from brushbot.planning.target_strokeplan import Stroke, StrokePlan, FEATURE
 from brushbot.experiments.strokeplan_execution import compile_recorded_plan
 
 ROOT = Path(__file__).resolve().parents[3]

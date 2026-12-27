@@ -8,8 +8,8 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
-from brushbot.xy_comparison.image_reference import extract_reference
-from brushbot.xy_comparison.report import compare_plans
+from brushbot.planning.xy_comparison.image_reference import extract_reference
+from brushbot.planning.xy_comparison.report import compare_plans
 
 
 def _candidate(value):

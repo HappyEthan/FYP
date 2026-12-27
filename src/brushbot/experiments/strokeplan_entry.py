@@ -4,8 +4,8 @@ from __future__ import annotations
 import math
 import numpy as np
 
-from brushbot.feedforward import lookup_depth_m, validate_context
-from brushbot.strokeplan_compile import compile_target_plan, sample_stroke
+from brushbot.planning.feedforward import lookup_depth_m, validate_context
+from brushbot.planning.strokeplan_compile import compile_target_plan, sample_stroke
 from brushbot.experiments.trajectory import time_law
 
 DT = .02

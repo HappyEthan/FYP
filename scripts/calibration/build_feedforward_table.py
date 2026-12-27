@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 import numpy as np
-from brushbot.feedforward import CONTEXT_KEYS, validate_table
+from brushbot.planning.feedforward import CONTEXT_KEYS, validate_table
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:

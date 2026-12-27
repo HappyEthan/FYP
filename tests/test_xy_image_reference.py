@@ -17,7 +17,7 @@ def line_image(tmp_path, *, transparent=False):
 
 
 def test_reference_pixel_mapping_preserves_explicit_scale_rotation_and_direction(tmp_path):
-    from brushbot.xy_comparison.image_reference import extract_reference, load_reference
+    from brushbot.planning.xy_comparison.image_reference import extract_reference, load_reference
 
     source = line_image(tmp_path)
     report = extract_reference(source, tmp_path/'ref', mm_per_pixel=.5,
@@ -31,7 +31,7 @@ def test_reference_pixel_mapping_preserves_explicit_scale_rotation_and_direction
 
 
 def test_transparent_background_is_white_and_reverse_is_explicit(tmp_path):
-    from brushbot.xy_comparison.image_reference import extract_reference, load_reference
+    from brushbot.planning.xy_comparison.image_reference import extract_reference, load_reference
 
     source = line_image(tmp_path, transparent=True)
     extract_reference(source, tmp_path/'ref', mm_per_pixel=1, origin_px=(0, 0), reverse=True)
@@ -42,7 +42,7 @@ def test_transparent_background_is_white_and_reverse_is_explicit(tmp_path):
 
 @pytest.mark.parametrize('value', [0, 255])
 def test_constant_images_fail_before_output_is_created(tmp_path, value):
-    from brushbot.xy_comparison.image_reference import extract_reference
+    from brushbot.planning.xy_comparison.image_reference import extract_reference
 
     image = tmp_path/'empty.png'
     Image.new('L', (20, 20), value).save(image)
@@ -52,7 +52,7 @@ def test_constant_images_fail_before_output_is_created(tmp_path, value):
 
 
 def test_multiple_strokes_produce_diagnostics_instead_of_a_silent_largest_component(tmp_path):
-    from brushbot.xy_comparison.image_reference import extract_reference, load_reference
+    from brushbot.planning.xy_comparison.image_reference import extract_reference, load_reference
 
     image = Image.new('L', (41, 21), 255)
     draw = ImageDraw.Draw(image)
@@ -70,7 +70,7 @@ def test_multiple_strokes_produce_diagnostics_instead_of_a_silent_largest_compon
 
 
 def test_branched_skeleton_requires_annotation_and_reports_omitted_branches(tmp_path):
-    from brushbot.xy_comparison.image_reference import extract_reference, load_reference
+    from brushbot.planning.xy_comparison.image_reference import extract_reference, load_reference
 
     image = Image.new('L', (41, 41), 255)
     draw = ImageDraw.Draw(image)
@@ -89,7 +89,7 @@ def test_branched_skeleton_requires_annotation_and_reports_omitted_branches(tmp_
 
 
 def test_dust_is_counted_and_does_not_move_the_reference(tmp_path):
-    from brushbot.xy_comparison.image_reference import extract_reference, load_reference
+    from brushbot.planning.xy_comparison.image_reference import extract_reference, load_reference
 
     source = line_image(tmp_path)
     image = Image.open(source)
@@ -102,7 +102,7 @@ def test_dust_is_counted_and_does_not_move_the_reference(tmp_path):
 
 
 def test_reference_snapshots_are_checked_and_original_can_be_removed(tmp_path):
-    from brushbot.xy_comparison.image_reference import extract_reference, load_reference
+    from brushbot.planning.xy_comparison.image_reference import extract_reference, load_reference
 
     source = line_image(tmp_path)
     extract_reference(source, tmp_path/'ref', mm_per_pixel=1)
@@ -114,7 +114,7 @@ def test_reference_snapshots_are_checked_and_original_can_be_removed(tmp_path):
 
 
 def test_invalid_geometry_options_and_distant_anchors_are_rejected(tmp_path):
-    from brushbot.xy_comparison.image_reference import extract_reference
+    from brushbot.planning.xy_comparison.image_reference import extract_reference
 
     source = line_image(tmp_path)
     for options in [dict(mm_per_pixel=0), dict(mm_per_pixel=float('nan')),
@@ -127,7 +127,7 @@ def test_invalid_geometry_options_and_distant_anchors_are_rejected(tmp_path):
 
 @pytest.mark.parametrize('change', ['scale', 'nonfinite_origin', 'source_hash', 'image_hash', 'image_size'])
 def test_reference_metadata_cannot_contradict_frozen_pixels_and_coordinates(tmp_path, change):
-    from brushbot.xy_comparison.image_reference import extract_reference, load_reference
+    from brushbot.planning.xy_comparison.image_reference import extract_reference, load_reference
 
     source = line_image(tmp_path)
     extract_reference(source, tmp_path/'ref', mm_per_pixel=1)
@@ -149,7 +149,7 @@ def test_reference_metadata_cannot_contradict_frozen_pixels_and_coordinates(tmp_
 
 
 def test_pixel_staircase_simplification_has_a_bounded_geometric_tolerance():
-    from brushbot.xy_comparison.image_reference import simplify_path
+    from brushbot.planning.xy_comparison.image_reference import simplify_path
 
     points = [(5, 35)]
     for x in range(6, 36):
@@ -161,7 +161,7 @@ def test_pixel_staircase_simplification_has_a_bounded_geometric_tolerance():
 
 
 def test_reference_simplification_is_recorded_and_raw_route_is_frozen(tmp_path):
-    from brushbot.xy_comparison.image_reference import extract_reference, load_reference
+    from brushbot.planning.xy_comparison.image_reference import extract_reference, load_reference
 
     source = line_image(tmp_path)
     report = extract_reference(source, tmp_path/'simplified', mm_per_pixel=1, origin_px=(0, 0))

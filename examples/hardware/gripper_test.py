@@ -4,8 +4,8 @@
 import argparse
 import sys
 
-from brushbot.backends.vendor.CPS import CPSClient
-from brushbot.gripper import Gripper, GripperError
+from brushbot.control.backends.vendor.CPS import CPSClient
+from brushbot.control.gripper import Gripper, GripperError
 
 
 def main() -> None:

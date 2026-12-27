@@ -39,7 +39,7 @@ MuJoCo 进程 (contact_sim / mj_write watch)          监控进程
 - `B = scale · ΔB_model + B0_nominal`，`B0_nominal = (270, 710, -5500) µT`（与合成源同一惯例）。监控端连接后 1 s 自动取基线，B0 被扣掉，ΔB 显示自然归零。
 - 默认地址 `127.0.0.1:9870`（本机回环；发布端目标与接收端 bind 均默认回环，不暴露内网）。
 
-## 3. 发布端（`src/brushbot/tactile/udp_pub.py`，新建）
+## 3. 发布端（`src/brushbot/simulation/tactile/udp_pub.py`，新建）
 
 无 GUI、无 MuJoCo 依赖（纯 socket + numpy 格式化），可单测：
 
@@ -86,7 +86,7 @@ class UdpSource:
 
 **手动验收**（用户本机，追加到 docs/01-monitor-filter/archive/monitor-history.md 清单）：
 ```
-□ 终端A: python -m brushbot.tactile.contact_sim watch --udp; 终端B: 监控连 UDP → 触角按压时窗口 ΔB 对应起伏, 状态栏 ~100 Hz
+□ 终端A: python -m brushbot.simulation.tactile.contact_sim watch --udp; 终端B: 监控连 UDP → 触角按压时窗口 ΔB 对应起伏, 状态栏 ~100 Hz
 □ 监控端取基线后 ΔB 归零; 滤波各档正常工作
 □ mj_write watch --udp: 写字过程窗口有对应波形(数值不可信已知)
 □ 关掉监控仿真不受影响; 关掉仿真监控显示测速掉零不崩

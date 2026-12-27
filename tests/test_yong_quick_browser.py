@@ -7,8 +7,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from tests.quick_browser_helper import browser_page
-from brushbot.stroke_templates.bundle import fit_bundle, load_fitted_geometry, read_json
-from brushbot.stroke_templates.examples import generate_yong_example
+from brushbot.planning.stroke_templates.bundle import fit_bundle, load_fitted_geometry, read_json
+from brushbot.planning.stroke_templates.examples import generate_yong_example
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,7 +86,7 @@ def test_selected_stroke_wins_at_a_crossing(tmp_path):
 
 
 def test_advanced_yong_edits_keep_named_features_on_the_same_points(tmp_path):
-    from brushbot.stroke_templates.schema import validate_annotation
+    from brushbot.planning.stroke_templates.schema import validate_annotation
     generate_yong_example(ROOT/'data/makemeahanzi/graphics.txt', tmp_path/'yong', image_size=300)
     with browser_page(tmp_path/'browser', tmp_path/'yong/fit/report.html') as (cdp, js, downloads):
         js("document.getElementById('selection').value='1';document.getElementById('selection').dispatchEvent(new Event('change'))")

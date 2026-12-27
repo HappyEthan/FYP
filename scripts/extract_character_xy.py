@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from brushbot.character_xy import extract_character
+from brushbot.planning.character_xy import extract_character
 
 
 def main(argv=None):

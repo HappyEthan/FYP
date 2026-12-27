@@ -18,7 +18,7 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-"brushbot.stroke_templates" = ["teaching_assets.json"]
+"brushbot.planning.stroke_templates" = ["teaching_assets.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

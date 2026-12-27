@@ -1,7 +1,7 @@
 """无 GUI 核心: 环形缓冲 + 基线 + 派生量. 禁止 import 任何 GUI 库."""
 import numpy as np
 
-from brushbot.filter import EMA   # noqa: F401  归属修正(R7): 正典在 filter.py, 此处 re-export 兼容旧 import
+from brushbot.core.filter import EMA   # noqa: F401  归属修正(R7): 正典在 filter.py, 此处 re-export 兼容旧 import
 
 
 class RingBuffer:

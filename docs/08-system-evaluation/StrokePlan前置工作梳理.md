@@ -69,7 +69,7 @@ status: active
 
 当前不要求先补齐所有方向、速度和加载历史。测试后可以限定表的可用范围；若结果不能支持使用，则处理暴露出的具体问题，再决定是否需要补充针对性数据。没有预先要求扩大采集总量。
 
-brush2 校准与公共表已接入[专用 A/B 入口](../../scripts/calibration/run_feedforward_calibration_validation.py)，+X/+Y、两个工作点、每条件两笔的 8 笔已于 10 月 8 日完成并分析。该入口不等于通用 StrokePlan 已接入；校准目标契约和旧配方迁移仍未完成。依据：[方向模型实施边界](实验清单.md#directional-calibration)、[当前通用前馈接口](../../src/brushbot/feedforward.py)。
+brush2 校准与公共表已接入[专用 A/B 入口](../../scripts/calibration/run_feedforward_calibration_validation.py)，+X/+Y、两个工作点、每条件两笔的 8 笔已于 10 月 8 日完成并分析。该入口不等于通用 StrokePlan 已接入；校准目标契约和旧配方迁移仍未完成。依据：[方向模型实施边界](实验清单.md#directional-calibration)、[当前通用前馈接口](../../src/brushbot/planning/feedforward.py)。
 
 ## 4. 测试前馈后的准备与目标：参考笔画及特征研究
 

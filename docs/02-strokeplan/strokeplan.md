@@ -13,7 +13,7 @@ XY 中心线只规定经过哪里；接触、速度和姿态不同仍可形成�
 
 ## 当前数据契约
 
-实际文件为 `.npz`，由 [`target_strokeplan.py`](../../src/brushbot/target_strokeplan.py) 校验与读写，`format_version=3`。每个文件至少有一条 `Stroke`；每条至少两个样点。
+实际文件为 `.npz`，由 [`target_strokeplan.py`](../../src/brushbot/planning/target_strokeplan.py) 校验与读写，`format_version=3`。每个文件至少有一条 `Stroke`；每条至少两个样点。
 
 | 层级 | 字段 | 现行含义与约束 |
 |---|---|---|
@@ -65,7 +65,7 @@ StrokePlan（XY、时间、磁目标、可选姿态）
   → 机器人执行 / ExecutionLog（命令、实测、图像、状态）
 ```
 
-当前[`strokeplan_compile.py`](../../src/brushbot/strokeplan_compile.py)以 20 ms 为执行周期，先按 `t` 插值 XY 与 `g_target`，再查独立前馈表。纸面坐标当前仅做 XY 平移。编译器只接收 +X 直线和与现场固定姿态相同的姿态序列，并检查速度、加速度、单步、深度和工作空间；通用曲线和动态姿态尚未支持。[前馈预览入口](../../scripts/run_feedforward_strokeplan.py)默认离线。
+当前[`strokeplan_compile.py`](../../src/brushbot/planning/strokeplan_compile.py)以 20 ms 为执行周期，先按 `t` 插值 XY 与 `g_target`，再查独立前馈表。纸面坐标当前仅做 XY 平移。编译器只接收 +X 直线和与现场固定姿态相同的姿态序列，并检查速度、加速度、单步、深度和工作空间；通用曲线和动态姿态尚未支持。[前馈预览入口](../../scripts/run_feedforward_strokeplan.py)默认离线。
 
 另有[单笔录制实验入口](../../scripts/run_strokeplan_experiment.py)，通过[`strokeplan_execution.py`](../../src/brushbot/experiments/strokeplan_execution.py)把现行目标编译为实验引擎可用的派生轨迹，支持前馈与 P 反馈两种模式，并记录输入快照和磁信号。这个派生轨迹内部复用旧类，但**不是原始 StrokePlan 契约**。每次调用目前限一笔；真机运行还要满足输入批准和现场确认。编译、离线回放和真实书写分别提供不同证据，不能互相代替。
 
@@ -93,9 +93,9 @@ StrokePlan（XY、时间、磁目标、可选姿态）
 
 | 用途 | 入口 |
 |---|---|
-| 目标契约 | [`src/brushbot/target_strokeplan.py`](../../src/brushbot/target_strokeplan.py) |
+| 目标契约 | [`src/brushbot/planning/target_strokeplan.py`](../../src/brushbot/planning/target_strokeplan.py) |
 | 合成目标 | [`scripts/generate_strokeplan.py`](../../scripts/generate_strokeplan.py)、[`scripts/planning/generate_strokeplan_suite.py`](../../scripts/planning/generate_strokeplan_suite.py) |
-| 前馈与编译 | [`src/brushbot/feedforward.py`](../../src/brushbot/feedforward.py)、[`src/brushbot/strokeplan_compile.py`](../../src/brushbot/strokeplan_compile.py) |
+| 前馈与编译 | [`src/brushbot/planning/feedforward.py`](../../src/brushbot/planning/feedforward.py)、[`src/brushbot/planning/strokeplan_compile.py`](../../src/brushbot/planning/strokeplan_compile.py) |
 | 录制执行与 P 反馈 | [`scripts/run_strokeplan_experiment.py`](../../scripts/run_strokeplan_experiment.py)、[`src/brushbot/experiments/strokeplan_execution.py`](../../src/brushbot/experiments/strokeplan_execution.py)、[`src/brushbot/experiments/strokeplan_feedback.py`](../../src/brushbot/experiments/strokeplan_feedback.py) |
 | 目标契约测试 | [`tests/test_target_strokeplan.py`](../../tests/test_target_strokeplan.py) |
 

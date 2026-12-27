@@ -12,7 +12,7 @@ import numpy as np
 
 from brushbot.experiments.strokeplan_execution import StrokePlanExperimentEngine, runtime_settings
 from brushbot.experiments.trajectory import time_law
-from brushbot.strokeplan import Stroke, StrokePlan
+from brushbot.planning.strokeplan import Stroke, StrokePlan
 
 DT = .02
 DEPTH_DELTAS = {5.: .6, 7.5: .5, 10.: .4, 12.5: .3, 15.: .25}

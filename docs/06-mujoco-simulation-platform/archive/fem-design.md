@@ -7,7 +7,7 @@ status: archived
 
 > 历史方案评估：SOFA FEM 路线未落地；当前保留的仿真实现是 MuJoCo 接触与解析梁磁学。本文件不作为现行实现说明。
 
-> **结果（事后注，2026-07-31）**：实际落地走的是本文 §5 的回退路线（MuJoCo + 解析梁，见 src/brushbot/tactile/ 与 docs/06-mujoco-simulation-platform/simulation.md），完整 SOFA FEM 路线未采纳。本文保留作方案评估记录。
+> **结果（事后注，2026-07-31）**：实际落地走的是本文 §5 的回退路线（MuJoCo + 解析梁，见 src/brushbot/simulation/tactile/ 与 docs/06-mujoco-simulation-platform/simulation.md），完整 SOFA FEM 路线未采纳。本文保留作方案评估记录。
 
 > **目标（边界明确）**：一个**纯仿真演示**——触角在 FEM 里被压/拖而**弯曲**，同时**模拟的三轴 ΔB 信号同步变化**并可视化。**不牵扯控制环、不追求与真机数值一致。**
 > 定位：给"物理地生成合成触觉信号"这个方向打样；产物可作 B2 的合成 ΔB 源雏形、也直接支撑 ΔB 标定研究。

@@ -1,7 +1,7 @@
 from types import SimpleNamespace
 import numpy as np
 import pytest
-from brushbot.strokeplan import Stroke, StrokePlan
+from brushbot.planning.strokeplan import Stroke, StrokePlan
 from scripts.run_feedforward_strokeplan import compile_plan, execute
 from scripts.legacy.generate_measured_strokeplan import generate
 

@@ -11,7 +11,7 @@
 import argparse
 import time
 
-from brushbot.backends.vendor.CPS import CPSClient, RbtFSM
+from brushbot.control.backends.vendor.CPS import CPSClient, RbtFSM
 
 
 def fsm_name(code: str) -> str:

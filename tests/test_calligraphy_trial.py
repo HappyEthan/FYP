@@ -31,7 +31,7 @@ def test_zhong_preserves_stroke_order_shape_and_target_only_provenance():
 
 def test_trial_exports_same_paper_coordinates_for_each_independent_stroke(tmp_path):
     from scripts.archive.brush2_202609.generate_calligraphy_trial import generate
-    from brushbot.target_strokeplan import StrokePlan
+    from brushbot.planning.target_strokeplan import StrokePlan
     import json
     folder = tmp_path/'trial'
     result = generate(folder, source_dir=CALLIGRAPHY_SOURCE)

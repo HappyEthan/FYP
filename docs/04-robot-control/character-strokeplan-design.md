@@ -279,13 +279,13 @@ PI 只在各 `measure_XX` 阶段启用。非书写阶段清零积分，修正量
 
 | 组件 | 代码 |
 |---|---|
-| 字形中线读取与尺度映射 | [`calligraphy/hanzi.py`](../../src/brushbot/calligraphy/hanzi.py) |
-| V3 数据校验与读写 | [`target_strokeplan.py`](../../src/brushbot/target_strokeplan.py) |
+| 字形中线读取与尺度映射 | [`calligraphy/hanzi.py`](../../src/brushbot/planning/calligraphy/hanzi.py) |
+| V3 数据校验与读写 | [`target_strokeplan.py`](../../src/brushbot/planning/target_strokeplan.py) |
 | 模板几何、转角平滑与磁目标配方 | [`generate_calligraphy_trial.py`](../../scripts/archive/brush2_202609/generate_calligraphy_trial.py) |
 | 方向平滑、姿态与时间规划 | [`generate_directional_character_trial.py`](../../scripts/archive/brush2_202609/generate_directional_character_trial.py) |
 | 整字阶段编译与旋转补偿 | [`strokeplan_character.py`](../../src/brushbot/experiments/strokeplan_character.py) |
 | 多笔目标、反馈阶段与引擎适配 | [`strokeplan_execution.py`](../../src/brushbot/experiments/strokeplan_execution.py) |
-| 前馈查表与上下文检查 | [`feedforward.py`](../../src/brushbot/feedforward.py) |
+| 前馈查表与上下文检查 | [`feedforward.py`](../../src/brushbot/planning/feedforward.py) |
 | 受限 PI 与运动包络 | [`strokeplan_pi_feedback.py`](../../src/brushbot/experiments/strokeplan_pi_feedback.py)、[`strokeplan_feedback.py`](../../src/brushbot/experiments/strokeplan_feedback.py) |
 | 当前字符试验执行入口 | [`run_strokeplan_trial.py`](../../scripts/run_strokeplan_trial.py)，`EXPERIMENT="calligraphy"`，`STROKE=None` 为整字 |
 

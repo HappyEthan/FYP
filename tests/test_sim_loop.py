@@ -3,12 +3,12 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from brushbot.filter import OneEuroFilter
+from brushbot.core.filter import OneEuroFilter
 from brushbot.monitor.core import EMA
-from brushbot.sim_loop import (FS, Plant, V0NoiseSource, diverged, freeze_jump,
+from brushbot.simulation.sim_loop import (FS, Plant, V0NoiseSource, diverged, freeze_jump,
                                load_deltab_csv, osc_index, press_from_v0, rms_pct,
                                run_loop, synth_press)
-from brushbot.z_control import ZController
+from brushbot.control.z_control import ZController
 
 ROOT = Path(__file__).resolve().parents[1]
 IDLE_CSVS = sorted(p for p in (ROOT / "delta_b_v0_20260724").glob("*.csv")

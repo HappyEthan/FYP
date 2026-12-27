@@ -57,7 +57,7 @@ V2 概念与离线示范处理设计。
 ### 2. 已定案的设计决定
 
 1. **输入格式**：示范 CSV = 监控格式超集 `t_us,t_s,dBx_uT,dBy_uT,dBz_uT,x_m,y_m`（100 Hz）。录制协议约定首尾各 ≥0.5 s 悬空段。真示范到位前用合成生成器产同格式数据开发测试。
-2. **StrokePlan = 轻量 dataclass + 导出方法**（`src/brushbot/strokeplan.py`），架构契约就此落地。
+2. **StrokePlan = 轻量 dataclass + 导出方法**（`src/brushbot/planning/strokeplan.py`），架构契约就此落地。
 3. **验收 = 端到端仿真**：合成示范 → 管线 → 两臂在 sim_loop Plant 上对比（§6 四问）。
 4. **模块组织 = 方案 A**：`demo_pipeline.py`（纯函数流水线）与 `strokeplan.py`（数据契约）独立于 `sim_loop.py`（仿真 harness），管线 import `sim_loop.fft_lowpass` 复用。
 5. **单位纪律（显式立规）**：计算核心一律 SI（米）；带单位后缀的字段（`calib_z_mm`、`dBx_uT`）允许非 SI，在边界一次性换算；展示层随意。理由：MuJoCo 与轨迹链路使用 SI；米↔毫米在边界转换。**不做毫米化迁移**（2026-07-31 历史裁决）。
@@ -67,7 +67,7 @@ V2 概念与离线示范处理设计。
 ### 3. 组件设计
 
 <a id="source-2-31-srcbrushbotstrokeplanpy新建"></a>
-#### 3.1 `src/brushbot/strokeplan.py`（新建）
+#### 3.1 `src/brushbot/planning/strokeplan.py`（新建）
 
 ```python
 @dataclass
@@ -92,7 +92,7 @@ class StrokePlan:
 - `save(path)` / `load(path)`：npz 往返无损（meta 以 JSON 字符串存入 npz）。
 
 <a id="source-2-32-srcbrushbotdemopipelinepy新建纯函数"></a>
-#### 3.2 `src/brushbot/demo_pipeline.py`（新建，纯函数）
+#### 3.2 `src/brushbot/legacy/demo_pipeline.py`（新建，纯函数）
 
 ```python
 load_demo(csv_path) -> {"t": (N,), "xy": (N,2), "dB": (N,3)}
@@ -181,9 +181,9 @@ build_plan(demo, calib_z_mm, calib_abs_dB, fc=3.0, M=200, sigma=None) -> StrokeP
 
 | 文件 | 动作 |
 |---|---|
-| `src/brushbot/strokeplan.py` | **新建** |
-| `src/brushbot/demo_pipeline.py` | **新建** |
-| `src/brushbot/z_control.py` | 小改：提取 `calib_lookup_z` 公开函数，ZController 委托 |
+| `src/brushbot/planning/strokeplan.py` | **新建** |
+| `src/brushbot/legacy/demo_pipeline.py` | **新建** |
+| `src/brushbot/control/z_control.py` | 小改：提取 `calib_lookup_z` 公开函数，ZController 委托 |
 | `scripts/synth_demo.py` / `scripts/demo_target_pipeline.py` | **新建** |
 | `tests/test_strokeplan.py` / `tests/test_demo_pipeline.py` | **新建** |
 | `pyproject.toml` | 不变（零新依赖） |

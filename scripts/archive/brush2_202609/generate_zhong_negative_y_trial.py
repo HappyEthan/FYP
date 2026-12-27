@@ -11,7 +11,7 @@ import shutil
 
 import numpy as np
 
-from brushbot.target_strokeplan import StrokePlan
+from brushbot.planning.target_strokeplan import StrokePlan
 from brushbot.experiments.strokeplan_execution import compile_recorded_plan
 from brushbot.experiments.z_identification import _check_trajectory
 

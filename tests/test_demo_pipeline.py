@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from brushbot.demo_pipeline import (DEMO_COLS, estimate_sigma, load_demo,
+from brushbot.legacy.demo_pipeline import (DEMO_COLS, estimate_sigma, load_demo,
                                     segment_strokes, build_plan, reparam_arclength)
-from brushbot.strokeplan import StrokePlan
+from brushbot.planning.strokeplan import StrokePlan
 
 FS = 100.0
 

@@ -8,9 +8,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 import pytest
 
-from brushbot.stroke_templates.bundle import read_json, write_json
-from brushbot.stroke_templates.geometry import adapt_stroke
-from brushbot.stroke_templates.schema import validate_template
+from brushbot.planning.stroke_templates.bundle import read_json, write_json
+from brushbot.planning.stroke_templates.geometry import adapt_stroke
+from brushbot.planning.stroke_templates.schema import validate_template
 from tests.test_stroke_template_cli import command
 
 
@@ -105,7 +105,7 @@ def test_guide_models_cannot_silently_mismatch_their_image_coordinates(tmp_path)
     source = review_fixture(tmp_path); output = tmp_path/'output'
     result = command('import-guides', '--review-dir', source, '--output-dir', output)
     assert result.returncode == 0, result.stderr
-    from brushbot.stroke_templates.schema import identity
+    from brushbot.planning.stroke_templates.schema import identity
     model = read_json(output/'templates/heng_long/template.json')
     changed = copy.deepcopy(model)
     changed['references'][0]['xy_px'][0][0] += 3

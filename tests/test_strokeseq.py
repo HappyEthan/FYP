@@ -1,5 +1,5 @@
-from brushbot.calligraphy.strokeseq import process
-from brushbot.calligraphy.calibration import func_brush
+from brushbot.planning.calligraphy.strokeseq import process
+from brushbot.planning.calligraphy.calibration import func_brush
 
 def test_process_scales_xy_by_alpha():
     seq = [(0, 0.5, 0.5, 0.001)]     # 延续点

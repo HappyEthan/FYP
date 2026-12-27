@@ -28,14 +28,14 @@ import sys
 import time
 
 import brushbot
-from brushbot import config
-from brushbot.backends.huayan import HuayanBackend
-from brushbot.backends.vendor.CPS import CPSClient, RbtFSM
-from brushbot.calligraphy.hanzi import (
+from brushbot.core import config
+from brushbot.control.backends.huayan import HuayanBackend
+from brushbot.control.backends.vendor.CPS import CPSClient, RbtFSM
+from brushbot.planning.calligraphy.hanzi import (
     load_medians, medians_to_strokes, strokes_to_waypoints)
-from brushbot.controller import OpenLoopController
-from brushbot.runtime import RealClock
-from brushbot.types import Command, State
+from brushbot.control.controller import OpenLoopController
+from brushbot.control.runtime import RealClock
+from brushbot.core.types import Command, State
 
 # 字形数据路径独立于已移除的仿真写字入口。
 _REPO = os.path.dirname(os.path.dirname(os.path.dirname(

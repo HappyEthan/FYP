@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from brushbot.platform_support import (
+from brushbot.core.platform_support import (
     adapter_root,
     default_serial_port,
     runtime_temp_path,

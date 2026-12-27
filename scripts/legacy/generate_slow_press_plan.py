@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from brushbot.strokeplan import Stroke, StrokePlan
+from brushbot.planning.strokeplan import Stroke, StrokePlan
 
 
 DEFAULT_CSV = Path("recordings/2026-09-10_18-18-48_367374.csv")

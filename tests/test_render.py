@@ -1,5 +1,5 @@
 import os
-from brushbot.calligraphy.render import render_trace
+from brushbot.planning.calligraphy.render import render_trace
 
 def test_render_square_creates_png(tmp_path):
     out = str(tmp_path / "sq.png")

@@ -24,7 +24,7 @@ def table():
 
 
 def test_lookup_and_no_extrapolation():
-    from brushbot.feedforward import lookup_depth_m
+    from brushbot.planning.feedforward import lookup_depth_m
     assert lookup_depth_m(table(),np.array([30.,50.])).tolist() == pytest.approx([.0075,.0105])
     for g in ([19.],[81.],[float('nan')]):
         with pytest.raises(ValueError):
@@ -34,7 +34,7 @@ def test_lookup_and_no_extrapolation():
 @pytest.mark.parametrize('field,value', [('amplitude_uT',[20,20,80]),
     ('depth_mm',[5,4,12]),('depth_mm',[5,float('nan'),12]),('approved','false')])
 def test_invalid_table(field,value):
-    from brushbot.feedforward import validate_table
+    from brushbot.planning.feedforward import validate_table
     t=table(); t[field]=value
     with pytest.raises(ValueError): validate_table(t)
 
@@ -54,7 +54,7 @@ def test_synthetic_generation_is_independent(tmp_path,monkeypatch):
 
 def test_compilation_uses_independent_tables_without_mutating_plan():
     from scripts.generate_strokeplan import generate
-    from brushbot.strokeplan_compile import compile_target_plan
+    from brushbot.planning.strokeplan_compile import compile_target_plan
     p=generate(targets_uT=[30.]); before=copy.deepcopy(p)
     a,ph=compile_target_plan(p,table(),settings())
     other=table(); other['depth_mm']=[6.,11.,13.]
@@ -68,8 +68,8 @@ def test_compilation_uses_independent_tables_without_mutating_plan():
 
 
 def test_time_interpolate_then_lookup():
-    from brushbot.target_strokeplan import Stroke,StrokePlan
-    from brushbot.strokeplan_compile import sample_stroke
+    from brushbot.planning.target_strokeplan import Stroke,StrokePlan
+    from brushbot.planning.strokeplan_compile import sample_stroke
     st=Stroke(np.array([0.,1.]),np.array([[0.,0.],[.01,0.]]),
               np.array([0.,1.]),np.array([20.,80.]))
     ts,xy,g,depth=sample_stroke(st,table(),.02)
@@ -80,8 +80,8 @@ def test_time_interpolate_then_lookup():
 
 
 def test_pause_is_preserved_on_time_grid():
-    from brushbot.target_strokeplan import Stroke
-    from brushbot.strokeplan_compile import sample_stroke
+    from brushbot.planning.target_strokeplan import Stroke
+    from brushbot.planning.strokeplan_compile import sample_stroke
     st=Stroke(np.array([0.,.5,.5,1.]),np.array([[0.,0.],[.01,0.],[.01,0.],[.02,0.]]),
               np.array([0.,1.,2.,3.]),np.array([30.,30.,30.,30.]))
     ts,xy,g,depth=sample_stroke(st,table(),.02)
@@ -90,8 +90,8 @@ def test_pause_is_preserved_on_time_grid():
 
 
 def test_non_grid_endpoint_is_held_not_time_scaled():
-    from brushbot.target_strokeplan import Stroke
-    from brushbot.strokeplan_compile import sample_stroke
+    from brushbot.planning.target_strokeplan import Stroke
+    from brushbot.planning.strokeplan_compile import sample_stroke
     st=Stroke(np.array([0.,1.]),np.array([[0.,0.],[.01,0.]]),
               np.array([0.,1.01]),np.array([30.,30.]))
     ts,xy,_,_=sample_stroke(st,table(),.02)
@@ -101,8 +101,8 @@ def test_non_grid_endpoint_is_held_not_time_scaled():
 
 
 def test_exact_grid_endpoint_does_not_gain_a_tick_from_float_roundoff():
-    from brushbot.target_strokeplan import Stroke
-    from brushbot.strokeplan_compile import sample_stroke
+    from brushbot.planning.target_strokeplan import Stroke
+    from brushbot.planning.strokeplan_compile import sample_stroke
     st = Stroke(np.array([0., 1.]), np.array([[0., 0.], [.01, 0.]]),
                 np.array([0., 510 * .04]), np.array([30., 30.]))
     ts, _, _, _ = sample_stroke(st, table(), .02)
@@ -113,7 +113,7 @@ def test_exact_grid_endpoint_does_not_gain_a_tick_from_float_roundoff():
 @pytest.mark.parametrize('mutation',['orientation','filter','mount','outside','direction','workspace','speed'])
 def test_compile_rejects_incompatible_or_unsafe_inputs(mutation):
     from scripts.generate_strokeplan import generate
-    from brushbot.strokeplan_compile import compile_target_plan
+    from brushbot.planning.strokeplan_compile import compile_target_plan
     p=generate(targets_uT=[30.]); s=settings()
     if mutation=='orientation': s['vertical_rpy_rad']=[0,0,0]
     if mutation=='filter': s['filter']['alpha']=.1
@@ -126,7 +126,7 @@ def test_compile_rejects_incompatible_or_unsafe_inputs(mutation):
 
 
 def test_candidate_execution_gate():
-    from brushbot.feedforward import require_execution_approval
+    from brushbot.planning.feedforward import require_execution_approval
     t=table(); s=settings()
     with pytest.raises(ValueError): require_execution_approval(t,s)
     t['approved']=True

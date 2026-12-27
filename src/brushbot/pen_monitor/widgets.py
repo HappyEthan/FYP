@@ -2,7 +2,7 @@
 from functools import lru_cache
 import math
 import numpy as np
-from brushbot.tactile.antenna_model import bent_centerline
+from brushbot.simulation.tactile.antenna_model import bent_centerline
 from PySide6.QtCore import Qt, QLineF, QPointF, QRectF
 from PySide6.QtGui import QColor, QFont, QPainter, QPen, QPolygonF
 from PySide6.QtWidgets import QWidget

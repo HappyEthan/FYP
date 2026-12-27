@@ -10,8 +10,8 @@ import sys
 
 import numpy as np
 
-from brushbot.target_strokeplan import Stroke, StrokePlan
-from brushbot.feedforward import lookup_depth_m
+from brushbot.planning.target_strokeplan import Stroke, StrokePlan
+from brushbot.planning.feedforward import lookup_depth_m
 from brushbot.experiments.strokeplan_execution import compile_recorded_plan
 from brushbot.experiments.z_identification import _check_trajectory
 

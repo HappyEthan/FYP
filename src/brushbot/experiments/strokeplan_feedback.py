@@ -10,7 +10,7 @@ import math
 
 import numpy as np
 
-from brushbot.z_control import ZController
+from brushbot.control.z_control import ZController
 
 
 KP_FIRST_TRIAL = 0.05

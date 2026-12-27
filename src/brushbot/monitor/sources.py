@@ -7,7 +7,7 @@ import numpy as np
 import json
 import os
 
-from brushbot.platform_support import default_serial_port
+from brushbot.core.platform_support import default_serial_port
 
 Sample = tuple  # (t_s, Bx, By, Bz)
 
