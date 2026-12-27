@@ -1,0 +1,5 @@
+# Desktop monitor only. No robot simulator or Arduino toolchain required.
+numpy>=1.25,<3
+pyqtgraph>=0.14,<0.15
+PySide6-Essentials>=6.8,<7
+pyserial==3.5
