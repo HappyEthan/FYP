@@ -17,13 +17,13 @@ FIXTURE_SETTINGS = ROOT/'tests/fixtures/plans/12_中字朝负Y_正X为右/settin
 
 @pytest.fixture(autouse=True)
 def fixture_plan_settings(monkeypatch):
-    from scripts import run_four_direction_sweep
+    from scripts.calibration import run_four_direction_sweep
     monkeypatch.setattr(run_four_direction_sweep, 'SETTINGS', FIXTURE_SETTINGS, raising=False)
 
 
 @pytest.fixture
 def cli_session(monkeypatch):
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     events = []
     session = object()
     @contextmanager
@@ -112,7 +112,7 @@ def test_rejects_non_airborne_wait_and_baseline_height(wait_z):
 
 
 def build(tmp_path, direction='up'):
-    from scripts.run_four_direction_sweep import build_stack
+    from scripts.calibration.run_four_direction_sweep import build_stack
     from brushbot.experiments.four_direction_sweep import default_profile
     s = setup()
     clock = FakeClock()
@@ -172,7 +172,7 @@ def test_failure_during_contact_lifts_without_rotating(tmp_path, failure):
 
 
 def test_cli_previews_all_directions_and_adjustments_without_hardware_or_runs(tmp_path):
-    run = subprocess.run([sys.executable, str(ROOT/'scripts/run_four_direction_sweep.py'),
+    run = subprocess.run([sys.executable, str(ROOT/'scripts/calibration/run_four_direction_sweep.py'),
                           '--settings', str(FIXTURE_SETTINGS),
                           '--dry-run', '--kind', 'sweep', '--speed-mm-s', '5', '--travel-mm', '60',
                           '--start-z-mm', '34', '--end-z-mm', '27',
@@ -186,7 +186,7 @@ def test_cli_previews_all_directions_and_adjustments_without_hardware_or_runs(tm
 
 
 def test_batch_stops_after_failed_direction_and_prechecks_all(monkeypatch, tmp_path, cli_session):
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     calls = []
     def execute(profile, *args, **kwargs):
         calls.append(profile['direction'])
@@ -202,7 +202,7 @@ def test_batch_stops_after_failed_direction_and_prechecks_all(monkeypatch, tmp_p
 
 
 def test_default_batch_is_direction_speed_condition_cross_product(monkeypatch, tmp_path, cli_session):
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     from brushbot.experiments.four_direction_sweep import compile_sweep
     trials = []
     def execute(p, s, *args, **kwargs):
@@ -230,7 +230,7 @@ def test_default_batch_is_direction_speed_condition_cross_product(monkeypatch, t
 
 
 def test_positioning_lifts_before_xy_and_orientation_changes():
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     arm = FakeArm((-.37, .5, .029, 0., -.26, 0.))
     s = setup()
     s.update(origin_x_mm=-150., origin_y_mm=350.)
@@ -251,7 +251,7 @@ def test_positioning_lifts_before_xy_and_orientation_changes():
     ((float('nan'), .5, .13, 0., 0., 0.), 33),
 ])
 def test_invalid_position_or_state_does_not_move(pose, fsm):
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     arm = FakeArm(pose, fsm=fsm)
     with pytest.raises((RuntimeError, ValueError)):
         runner.position_at_wait(arm, setup(), sleep=lambda _: None)
@@ -259,7 +259,7 @@ def test_invalid_position_or_state_does_not_move(pose, fsm):
 
 
 def test_positioning_timeout_stops_arm_without_next_waypoint():
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     class StuckArm(FakeArm):
         def push_pose(self, pose):
             previous = self.pose
@@ -277,7 +277,7 @@ def test_positioning_timeout_stops_arm_without_next_waypoint():
 
 
 def test_twelve_pause_every_four_and_finish_at_endpoints(monkeypatch, tmp_path, cli_session):
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     from brushbot.experiments.four_direction_sweep import compile_sweep
     trials, prompts = [], []
     def execute(p, s, *args, **kwargs):
@@ -307,7 +307,7 @@ def test_twelve_pause_every_four_and_finish_at_endpoints(monkeypatch, tmp_path, 
 
 
 def test_fast_entry_matches_character_policy_and_keeps_slow_near_paper():
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     from brushbot.experiments.four_direction_sweep import compile_sweep
     s = json.loads((ROOT/'tests/fixtures/plans/12_中字朝负Y_正X为右/settings.json').read_text())
     s['workspace_min_mm'][1] = 100.
@@ -326,7 +326,7 @@ def test_fast_entry_matches_character_policy_and_keeps_slow_near_paper():
 
 
 def test_constant_height_no_return_run_keeps_direction_baseline(tmp_path):
-    from scripts.run_four_direction_sweep import build_stack
+    from scripts.calibration.run_four_direction_sweep import build_stack
     from scripts.run_strokeplan_experiment import run_recorded
     from brushbot.experiments.four_direction_sweep import default_profile
     s = setup()
@@ -351,7 +351,7 @@ def test_constant_height_no_return_run_keeps_direction_baseline(tmp_path):
 
 @pytest.mark.parametrize('error_mm', [.01, .6])
 def test_positioning_uses_pose_tolerance_for_measured_workspace_boundary(error_mm):
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     class MeasurementErrorArm(FakeArm):
         def read_state(self):
             state = super().read_state()
@@ -371,7 +371,7 @@ def test_positioning_uses_pose_tolerance_for_measured_workspace_boundary(error_m
 
 
 def test_positioning_attempt_is_saved_before_moving_and_on_failure(tmp_path):
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     path = tmp_path/'positioning.json'
     class FailingArm(FakeArm):
         def push_pose(self, pose):
@@ -390,7 +390,7 @@ def test_positioning_attempt_is_saved_before_moving_and_on_failure(tmp_path):
 
 
 def test_positioning_obeys_character_linear_and_angular_limits():
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     s = json.loads((ROOT/'tests/fixtures/plans/12_中字朝负Y_正X为右/settings.json').read_text())
     s['workspace_min_mm'][1], s['workspace_max_mm'][1] = 300., 700.
     s.update(origin_x_mm=-150., origin_y_mm=450.)
@@ -412,7 +412,7 @@ def test_positioning_obeys_character_linear_and_angular_limits():
 
 @pytest.mark.parametrize('completed', [0, 1, 4, 8])
 def test_cancel_before_trial_never_starts_next_trial(monkeypatch, tmp_path, cli_session, completed):
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     calls = []
     monkeypatch.setattr(runner, 'execute_hardware', lambda p, *a, **kw: calls.append(p) or 0)
     answers = iter([''] * completed + ['stop'])
@@ -423,7 +423,7 @@ def test_cancel_before_trial_never_starts_next_trial(monkeypatch, tmp_path, cli_
 
 
 def test_positioning_late_tick_stops_before_sending_command():
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     clock = FakeClock()
     arm = FakeArm((-.37, .5, .13, 0., 0., 0.))
     with pytest.raises(RuntimeError, match='tick lateness'):
@@ -434,7 +434,7 @@ def test_positioning_late_tick_stops_before_sending_command():
 
 
 def test_positioning_does_not_burst_commands_after_a_short_transport_stall():
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     clock = FakeClock()
     starts = []
 
@@ -455,7 +455,7 @@ def test_positioning_does_not_burst_commands_after_a_short_transport_stall():
 
 
 def test_positioning_timeout_record_identifies_the_late_tick(tmp_path):
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     clock = FakeClock()
     arm = FakeArm((-.2, .45, .13, *setup()['vertical_rpy_rad']))
     s = setup()
@@ -474,7 +474,7 @@ def test_positioning_timeout_record_identifies_the_late_tick(tmp_path):
 
 
 def test_positioning_can_continue_after_delay_above_the_selected_height():
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     clock = FakeClock()
     arm = FakeArm((-.2, .45, .13, *setup()['vertical_rpy_rad']))
     original = arm.push_pose
@@ -499,7 +499,7 @@ def test_positioning_can_continue_after_delay_above_the_selected_height():
 
 def test_clear_serial_backlog_after_positioning_before_baseline(monkeypatch, tmp_path):
     from functools import partial
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     from brushbot.experiments.four_direction_sweep import default_profile
     clock = FakeClock()
     arm = FakeArm((-.37, .5, .13, 0., .26, 0.), clock=clock)
@@ -520,7 +520,7 @@ def test_clear_serial_backlog_after_positioning_before_baseline(monkeypatch, tmp
 
 
 def test_failed_sensor_reboot_records_failure_before_any_robot_motion(tmp_path):
-    from scripts.run_four_direction_sweep import build_stack, EXPERIMENT_FOLDER
+    from scripts.calibration.run_four_direction_sweep import build_stack, EXPERIMENT_FOLDER
     from brushbot.experiments.four_direction_sweep import default_profile
     clock = FakeClock()
     arm = FakeArm((-.2, .5, .13, *setup()['vertical_rpy_rad']), clock=clock)
@@ -539,7 +539,7 @@ def test_failed_sensor_reboot_records_failure_before_any_robot_motion(tmp_path):
 
 
 def test_successful_sensor_reboot_is_saved_with_each_trial_baselines(tmp_path):
-    from scripts.run_four_direction_sweep import build_stack
+    from scripts.calibration.run_four_direction_sweep import build_stack
     from scripts.run_strokeplan_experiment import run_recorded
     from brushbot.experiments.four_direction_sweep import default_profile
     clock = FakeClock()
@@ -561,7 +561,7 @@ def test_successful_sensor_reboot_is_saved_with_each_trial_baselines(tmp_path):
 
 
 def test_cli_enables_sensor_reboot_for_every_trial_by_default(monkeypatch, tmp_path, cli_session):
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     seen = []
     def execute(profile, *args, **kwargs):
         seen.append(kwargs['stack_factory'].keywords['reboot_sensor'])
@@ -638,7 +638,7 @@ def test_bz_variation_is_recorded_but_does_not_gate_xy_baseline(tmp_path):
 
 
 def test_resume_second_trial_keeps_indices_and_wetting_boundaries(monkeypatch, tmp_path, cli_session):
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     trials, prompts = [], []
     def execute(p, s, *args, **kwargs):
         trials.append((p['direction'], p['speed_mm_s'], kwargs['stack_factory'].keywords['trial_index']))
@@ -654,7 +654,7 @@ def test_resume_second_trial_keeps_indices_and_wetting_boundaries(monkeypatch, t
 
 
 def test_connection_reset_stops_batch_without_replaying_trial(monkeypatch, tmp_path, cli_session):
-    from scripts import run_four_direction_sweep as runner
+    from scripts.calibration import run_four_direction_sweep as runner
     calls = []
     def execute(p, *args, **kwargs):
         calls.append(p['direction'])

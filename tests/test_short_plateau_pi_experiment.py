@@ -10,7 +10,7 @@ from tests.test_strokeplan_pi_feedback import profile
 
 
 def generate_trial(tmp_path):
-    from scripts.generate_short_plateau_trial import generate
+    from scripts.archive.brush2_202609.generate_short_plateau_trial import generate
     source = tmp_path/'source'
     source.mkdir()
     _, table, setup, entry = fixture(source)

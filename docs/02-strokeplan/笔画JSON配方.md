@@ -95,6 +95,6 @@ PYTHONPATH=src:. python3 scripts/generate_strokeplan_from_json.py \
 ## 实现入口
 
 - [JSON 生成器](../../scripts/generate_strokeplan_from_json.py)：字段校验、路径生成、V3 保存和预览。
-- [中字基础生成](../../scripts/generate_calligraphy_trial.py)：圆滑连接与五次磁目标插值。
-- [中字方向姿态规划](../../scripts/generate_directional_character_trial.py)：复用的切线倾斜和时间规划；原默认参数保留。
+- [中字基础生成](../../scripts/archive/brush2_202609/generate_calligraphy_trial.py)：圆滑连接与五次磁目标插值。
+- [中字方向姿态规划](../../scripts/archive/brush2_202609/generate_directional_character_trial.py)：复用的切线倾斜和时间规划；原默认参数保留。
 - [V3 契约](strokeplan.md)：目标数据与执行设置、标定和实测记录的边界。

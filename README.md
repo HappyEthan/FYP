@@ -7,7 +7,7 @@
 **拿到笔后先看 [Windows / macOS 安装与第一次试笔](src/brushbot/pen_monitor/README.md)。** 已有配套固件时无需重刷。将 SW1 拨到 USB，用数据线连接，确认三个传感器正常后悬空归零。连接默认 100 Hz，只做预览，按 **开始采集** 才保存数据。
 
 - [桌面端源码](src/brushbot/pen_monitor/)提供三轴曲线、笔锋罗盘、IMU 整笔姿态和纸面挤压预览。换电脑时按指南重新做三姿态标定，地磁补偿参数保存在本机。
-- [长条板 USB 固件](firmware/pen_strip_teammate/README.md)包含 ESP32-S3 引脚、编译烧录步骤和 21 列数据格式。使用这套固件时，桌面端只需要 [PenScope 依赖](requirements-penscope.txt)。
+- [长条板 USB 固件](firmware/pen_strip_teammate/README.md)包含 ESP32-S3 引脚、编译烧录步骤和 21 列数据格式。使用这套固件时，桌面端只需要 [PenScope 依赖](apps/penscope/requirements.txt)。
 - [离线测试](tests/test_pen_monitor.py)覆盖数据解析、校准、断流、记录和显示。个人采集数据、设备标定和应用构建产物留在本机。
 
 ## 当前笔杆板 · 2026-11-05

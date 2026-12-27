@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 from brushbot.strokeplan import Stroke, StrokePlan
 from scripts.run_feedforward_strokeplan import compile_plan, execute
-from scripts.generate_measured_strokeplan import generate
+from scripts.legacy.generate_measured_strokeplan import generate
 
 
 def plan_fixture():

@@ -10,7 +10,7 @@ from brushbot.monitor.recorder import Recorder
 
 
 def _load_analyze_module():
-    path = pathlib.Path(__file__).resolve().parents[1] / "scripts" / "analyze_deltab.py"
+    path = pathlib.Path(__file__).resolve().parents[1] / "scripts" / "analysis" / "analyze_deltab.py"
     spec = importlib.util.spec_from_file_location("analyze_deltab", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

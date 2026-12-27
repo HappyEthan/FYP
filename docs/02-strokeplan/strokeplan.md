@@ -34,7 +34,7 @@ XY 中心线只规定经过哪里；接触、速度和姿态不同仍可形成�
 
 生成过程先确定笔画顺序和每笔 XY 曲线，再设置时间 `t` 与目标 `g_target`，计算与 XY 一致的 `s`，最后写入来源、坐标系和磁特征定义并校验。计划采样率无需等于机器人控制频率；XY 不变而时间前进可以表达停顿。
 
-目前可用[合成单笔生成器](../../scripts/generate_strokeplan.py)、[四种目标轮廓生成器](../../scripts/generate_strokeplan_suite.py)及[JSON 参考笔画生成器](../../scripts/generate_strokeplan_from_json.py)。JSON 配方支持横、竖、撇、捺、横折的独立调试，编辑方法见[笔画 JSON 配方](笔画JSON配方.md)。它们输出离线目标，不代表示教测量或真机跟踪。从图像、模板、示教录音或 Transformer 生成同一契约，需分别说明笔画分解、时间/磁目标来源、坐标和滤波定义；只有 XY 的输入不能冒充实测磁目标。
+目前可用[合成单笔生成器](../../scripts/generate_strokeplan.py)、[四种目标轮廓生成器](../../scripts/planning/generate_strokeplan_suite.py)及[JSON 参考笔画生成器](../../scripts/generate_strokeplan_from_json.py)。JSON 配方支持横、竖、撇、捺、横折的独立调试，编辑方法见[笔画 JSON 配方](笔画JSON配方.md)。它们输出离线目标，不代表示教测量或真机跟踪。从图像、模板、示教录音或 Transformer 生成同一契约，需分别说明笔画分解、时间/磁目标来源、坐标和滤波定义；只有 XY 的输入不能冒充实测磁目标。
 
 ### 从不同来源生成计划
 
@@ -94,7 +94,7 @@ StrokePlan（XY、时间、磁目标、可选姿态）
 | 用途 | 入口 |
 |---|---|
 | 目标契约 | [`src/brushbot/target_strokeplan.py`](../../src/brushbot/target_strokeplan.py) |
-| 合成目标 | [`scripts/generate_strokeplan.py`](../../scripts/generate_strokeplan.py)、[`scripts/generate_strokeplan_suite.py`](../../scripts/generate_strokeplan_suite.py) |
+| 合成目标 | [`scripts/generate_strokeplan.py`](../../scripts/generate_strokeplan.py)、[`scripts/planning/generate_strokeplan_suite.py`](../../scripts/planning/generate_strokeplan_suite.py) |
 | 前馈与编译 | [`src/brushbot/feedforward.py`](../../src/brushbot/feedforward.py)、[`src/brushbot/strokeplan_compile.py`](../../src/brushbot/strokeplan_compile.py) |
 | 录制执行与 P 反馈 | [`scripts/run_strokeplan_experiment.py`](../../scripts/run_strokeplan_experiment.py)、[`src/brushbot/experiments/strokeplan_execution.py`](../../src/brushbot/experiments/strokeplan_execution.py)、[`src/brushbot/experiments/strokeplan_feedback.py`](../../src/brushbot/experiments/strokeplan_feedback.py) |
 | 目标契约测试 | [`tests/test_target_strokeplan.py`](../../tests/test_target_strokeplan.py) |

@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "scripts" / "organize_runs.py"
+SCRIPT = ROOT / "scripts" / "operations" / "organize_runs.py"
 
 
 def _write_json(path, value):

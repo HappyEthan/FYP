@@ -29,18 +29,14 @@ from brushbot.monitor.sources import SerialSource
 from brushbot.platform_support import default_serial_port, runtime_temp_path
 from brushbot.target_strokeplan import StrokePlan
 
-if __package__:
-    from .run_ladder_experiment import (
-        ADAPTER_ROOT, DatedLadderRecorder, LiveStatusPanel, MonotonicClock,
-        TERMINAL, _pace, _read_named_coordinate, _report, _vendor_coord_to_si,
-    )
-else:
-    from run_ladder_experiment import (
-        ADAPTER_ROOT, DatedLadderRecorder, LiveStatusPanel, MonotonicClock,
-        TERMINAL, _pace, _read_named_coordinate, _report, _vendor_coord_to_si,
-    )
-
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.calibration.run_ladder_experiment import (
+    ADAPTER_ROOT, DatedLadderRecorder, LiveStatusPanel, MonotonicClock,
+    TERMINAL, _pace, _read_named_coordinate, _report, _vendor_coord_to_si,
+)
 
 
 class StrokePlanRecorder(DatedLadderRecorder):
@@ -85,10 +81,7 @@ def build_stack(*, plan, table, setup, artifacts, label, root, arm, source, cloc
     if auto_position:
         # Import after the entry module is initialized: the sweep driver also
         # imports run_recorded through run_z_identification.
-        if __package__:
-            from .run_four_direction_sweep import position_at_wait
-        else:
-            from run_four_direction_sweep import position_at_wait
+        from scripts.calibration.run_four_direction_sweep import position_at_wait
         date = datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y-%m-%d')
         path = Path(root)/date/'positioning'/f'strokeplan_{uuid.uuid4().hex}.json'
         print('自动回等待位：先竖直抬笔，再高位移动并对齐姿态。定位记录:', path)

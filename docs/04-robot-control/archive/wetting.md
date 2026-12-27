@@ -32,7 +32,7 @@ status: archived
 | `experiments/config.py` | 校验 wetting 字段、频率、有限坐标、非负时长和高度关系 |
 | `experiments/trajectory.py` | 编译 wet_* 相位、自动 baseline 标记和测量访问关系；验证杯区移动和末次边界 |
 | `experiments/engine.py` | 消费自动标记一次、关联有效 baseline，同时保留旧手动暂停 |
-| `scripts/run_ladder_experiment.py` | 将现场常量组装为配置 |
+| `scripts/calibration/run_ladder_experiment.py` | 将现场常量组装为配置 |
 | 相关 ladder/engine/runner 测试 | 假设备验证到达 END_WAIT、相位/记录完整、无人工输入和旧流程兼容 |
 
 原实施计划四项任务均记录为完成。这里保留的是当时的软件实施结论；现场效果取决于实际运行记录。原逐步测试命令与任务清单可从本轮备份恢复。

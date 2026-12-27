@@ -140,7 +140,7 @@ attachment_key = (geometry["geometry_id"], path_id, 0.5)
 使用仓库已有 `data/makemeahanzi/graphics.txt`，把每个字的全部轮廓渲染为一张图片，再交给通用提取核心；提取不读取字库中心线或笔顺：
 
 ```bash
-PYTHONPATH=src:. python scripts/generate_character_xy_examples.py \
+PYTHONPATH=src:. python scripts/planning/generate_character_xy_examples.py \
   --characters 字中永人口 \
   --output-dir outputs/character_xy/my_examples_v1
 ```

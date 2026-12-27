@@ -6,7 +6,7 @@ status: archived
 # Transformer 示教-复刻系统 设计（2026-08-24）
 
 > 一句话：人类用触觉毛笔手写一个字（传感器录时序 + 收笔后照一张相），一支 transformer 把"触觉切分的笔画 × 照片的真实几何"融合成 StrokePlan（每笔折线 + 长宽位 + 按压曲线），Elfin5 用现成的 z 轴触觉闭环复刻。目标是**忠实复刻这一次的手写**，不是泛化新字。
-> 代码基线：`src/brushbot/`（StrokePlan `strokeplan.py`、Z 闭环 `z_control.py`、开环写字 `examples/write_air.py` + `calligraphy/hanzi.py`）。
+> 代码基线：`src/brushbot/`（StrokePlan `strokeplan.py`、Z 闭环 `z_control.py`、开环写字 `examples/legacy/write_air.py` + `calligraphy/hanzi.py`）。
 
 ---
 

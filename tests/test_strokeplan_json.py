@@ -133,7 +133,7 @@ def test_invalid_later_recipe_creates_no_partial_output(tmp_path):
 
 
 def test_default_retiming_keeps_existing_zhong_behavior():
-    from scripts.generate_directional_character_trial import directional_stroke
+    from scripts.archive.brush2_202609.generate_directional_character_trial import directional_stroke
     from brushbot.target_strokeplan import Stroke
 
     xy = np.column_stack([np.linspace(0., .1, 101), np.zeros(101)])

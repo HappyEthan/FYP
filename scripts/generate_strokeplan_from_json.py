@@ -8,12 +8,18 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 
 import numpy as np
 
 from brushbot.target_strokeplan import FEATURE, Stroke, StrokePlan
-from scripts.generate_calligraphy_trial import contact_profile, rounded_polyline
-from scripts.generate_directional_character_trial import directional_stroke
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.archive.brush2_202609.generate_calligraphy_trial import contact_profile, rounded_polyline
+from scripts.archive.brush2_202609.generate_directional_character_trial import directional_stroke
 
 
 def _fields(value, required, optional=(), *, label):

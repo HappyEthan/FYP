@@ -75,7 +75,9 @@ def _process_exists(pid) -> bool:
 class RunRecorder:
     """Write three append-only streams and atomically finalize a run manifest."""
 
-    def __init__(self, root: str, snapshots: dict, *, queue_size: int = 4096,
+    # Keep the writer queue bounded but give fast synthetic clocks and short
+    # storage stalls enough headroom to avoid spurious overflow faults.
+    def __init__(self, root: str, snapshots: dict, *, queue_size: int = 65536,
                  started_at: datetime | None = None):
         if isinstance(queue_size, bool) or not isinstance(queue_size, int) or queue_size < 1:
             raise ValueError("queue_size must be a positive integer")

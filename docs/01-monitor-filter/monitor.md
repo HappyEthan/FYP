@@ -57,7 +57,7 @@ JSON 保存创建时间、有效性、信号源、基线、样本数、质量统
 
 ## 分析与回放
 
-窗口中选择 CSV 与同名 JSON 即可回放。`scripts/analyze_deltab.py` 和 `scripts/make_replay.py` 主要沿用旧 V0 数据集的动作标签与分析口径；当前 `recordings/` 不写动作标签，不能把这些脚本的动作对照图当作现行实验结论。旧 V0 数据和历史分析仍可用于理解裸态噪声，不能代表装机环境。同步目录中的旧版 monitor 操作说明只作历史参考。
+窗口中选择 CSV 与同名 JSON 即可回放。`scripts/analysis/analyze_deltab.py` 和 `scripts/analysis/make_replay.py` 主要沿用旧 V0 数据集的动作标签与分析口径；当前 `recordings/` 不写动作标签，不能把这些脚本的动作对照图当作现行实验结论。旧 V0 数据和历史分析仍可用于理解裸态噪声，不能代表装机环境。同步目录中的旧版 monitor 操作说明只作历史参考。
 
 ## 安全边界与后续工作
 

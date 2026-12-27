@@ -214,8 +214,8 @@ def main():
     sys.path.insert(0, str(adapter_root()))
     from huayan_robot import HuayanRobot
     # This module import has no hardware side effects.
-    sys.path.insert(0,str(ROOT/'scripts'))
-    from run_ladder_experiment import _read_named_coordinate, _vendor_coord_to_si
+    sys.path.insert(0, str(ROOT))
+    from scripts.calibration.run_ladder_experiment import _read_named_coordinate, _vendor_coord_to_si
     from brushbot.experiments.adapter import ElfinExperimentArm, RobotResourceLock
     lock = RobotResourceLock(runtime_temp_path('brushbot-feedforward.lock'), ROBOT_IP)
     lock.acquire()

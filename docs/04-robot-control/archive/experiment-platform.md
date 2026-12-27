@@ -222,7 +222,7 @@ python -m pip install -e '.[test]'
 monitor 服务仍运行且实验与另一返回均未处于活动状态时，可从另一终端执行受限返回客户端。六个目标参数全部必填：
 
 ```bash
-python scripts/return_experiment_start.py \
+python scripts/operations/return_experiment_start.py \
   --socket /path/to/experiment.sock \
   --x-mm 100 --y-mm 200 --z-mm 60 \
   --rx-deg 0 --ry-deg 0 --rz-deg 0

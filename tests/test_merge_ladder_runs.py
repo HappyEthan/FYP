@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _load_script():
-    path = ROOT / "scripts" / "merge_ladder_runs.py"
+    path = ROOT / "scripts" / "analysis" / "merge_ladder_runs.py"
     spec = importlib.util.spec_from_file_location("merge_ladder_runs", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

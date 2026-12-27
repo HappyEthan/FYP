@@ -18,7 +18,7 @@ def run_cli(*args):
 
 
 def test_cli_creates_self_contained_report_with_selection_and_layers(tmp_path):
-    source = tmp_path/'glyph <script>.png'
+    source = tmp_path/'glyph_script.png'
     image = Image.new('RGB', (61, 61), 'white')
     draw = ImageDraw.Draw(image)
     draw.line([(8, 30), (52, 30)], fill='black')

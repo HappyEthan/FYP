@@ -108,7 +108,7 @@ def test_round_trip_has_no_z(tmp_path):
 
 ## 任务 2：独立前馈配置与无数据依赖的目标生成
 
-**Files:** 新建 `src/brushbot/feedforward.py`、`scripts/build_feedforward_table.py`、`scripts/generate_strokeplan.py`；修改 `scripts/generate_measured_strokeplan.py` 和 `scripts/generate_strokeplan_suite.py`；增加 `tests/test_feedforward.py` 与 `tests/test_generate_target_plan.py`。
+**Files:** 新建 `src/brushbot/feedforward.py`、`scripts/calibration/build_feedforward_table.py`、`scripts/generate_strokeplan.py`；修改 `scripts/legacy/generate_measured_strokeplan.py` 和 `scripts/planning/generate_strokeplan_suite.py`；增加 `tests/test_feedforward.py` 与 `tests/test_generate_target_plan.py`。
 
 **Interfaces:**
 
@@ -117,7 +117,7 @@ def test_round_trip_has_no_z(tmp_path):
 def validate_table(table: dict) -> None: ...
 def lookup_depth_m(table: dict, g_target: np.ndarray) -> np.ndarray: ...
 
-# scripts.build_feedforward_table
+# scripts.calibration.build_feedforward_table
 def build(run_dirs) -> tuple[dict, dict]:
     """Return independent candidate table and suggested execution settings."""
 

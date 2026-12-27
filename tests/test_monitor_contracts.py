@@ -19,8 +19,8 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 
 
 def _load_analyzer():
-    """按路径加载 scripts/analyze_deltab.py(它不是包的一部分)."""
-    p = REPO / "scripts" / "analyze_deltab.py"
+    """按路径加载 scripts/analysis/analyze_deltab.py(它不是包的一部分)."""
+    p = REPO / "scripts" / "analysis" / "analyze_deltab.py"
     spec = importlib.util.spec_from_file_location("analyze_deltab", p)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)

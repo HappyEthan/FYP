@@ -18,7 +18,7 @@ FIXTURE_SETTINGS = ROOT / 'tests/fixtures/plans/ry15_rz0_suite_60_200_v1/setting
 
 @pytest.fixture(autouse=True)
 def fixture_plan_settings(monkeypatch):
-    from scripts import run_z_identification
+    from scripts.calibration import run_z_identification
     monkeypatch.setattr(run_z_identification, 'SETTINGS', FIXTURE_SETTINGS, raising=False)
 
 
@@ -108,7 +108,7 @@ def test_sweep_geometry_duration_and_independent_airborne_return(mode, duration)
 
 @pytest.mark.parametrize('mode', ['sweep-down', 'sweep-cycle'])
 def test_sweep_cli_previews_without_devices_or_output(tmp_path, mode):
-    run = subprocess.run([sys.executable, str(ROOT/'scripts/run_z_identification.py'),
+    run = subprocess.run([sys.executable, str(ROOT/'scripts/calibration/run_z_identification.py'),
                           '--settings', str(FIXTURE_SETTINGS),
                           '--mode', mode, '--dry-run', '--run-root', str(tmp_path/'runs')],
                          env=dict(os.environ, PYTHONPATH=str(ROOT/'src')),
@@ -125,7 +125,7 @@ def test_sweep_cli_previews_without_devices_or_output(tmp_path, mode):
 ])
 def test_cli_custom_delta_reaches_compiled_and_snapshotted_local_excitation(
         tmp_path, monkeypatch, depth, delta, limits):
-    from scripts import run_z_identification as runner
+    from scripts.calibration import run_z_identification as runner
     original = runner.compile_identification
     compiled = []
     def capture(profile, settings):
@@ -147,7 +147,7 @@ def test_cli_custom_delta_reaches_compiled_and_snapshotted_local_excitation(
     ['--depth-mm', '5', '--delta-mm', '2'],
 ])
 def test_cli_rejects_delta_for_sweep_or_outside_depth_bounds(tmp_path, flags):
-    run = subprocess.run([sys.executable, str(ROOT/'scripts/run_z_identification.py'),
+    run = subprocess.run([sys.executable, str(ROOT/'scripts/calibration/run_z_identification.py'),
                           '--settings', str(FIXTURE_SETTINGS),
                           *flags, '--dry-run', '--run-root', str(tmp_path/'runs')],
                          env=dict(os.environ, PYTHONPATH=str(ROOT/'src')),
@@ -159,9 +159,9 @@ def test_cli_rejects_delta_for_sweep_or_outside_depth_bounds(tmp_path, flags):
 
 @pytest.mark.parametrize('mode', ['sweep-down', 'sweep-cycle'])
 def test_sweep_recording_and_analysis_preserve_directions_without_fitting_delay(tmp_path, mode):
-    from scripts.run_z_identification import build_stack
+    from scripts.calibration.run_z_identification import build_stack
     from scripts.run_strokeplan_experiment import run_recorded
-    from scripts.analyze_z_identification import analyze
+    from scripts.analysis.analyze_z_identification import analyze
     from brushbot.experiments.z_identification import default_sweep_profile
     clock = FakeClock()
     arm = FakeArm((-.37, .5, .13, *setup()['vertical_rpy_rad']), clock=clock)
@@ -218,7 +218,7 @@ def test_rejects_infeasible_plan_without_clipping(change, message):
 
 
 def build(tmp_path):
-    from scripts.run_z_identification import build_stack
+    from scripts.calibration.run_z_identification import build_stack
     from brushbot.experiments.z_identification import default_profile
     clock = FakeClock()
     arm = FakeArm((-.37, .5, .13, *setup()['vertical_rpy_rad']), clock=clock)
@@ -281,7 +281,7 @@ def test_sensor_or_operator_failure_preserves_run_and_lifts_without_rotating(tmp
 
 
 def test_cli_preview_and_declined_run_have_no_run_directory(tmp_path):
-    script = ROOT/'scripts/run_z_identification.py'
+    script = ROOT/'scripts/calibration/run_z_identification.py'
     env = dict(os.environ, PYTHONPATH=str(ROOT/'src'))
     cmd = [sys.executable, str(script), '--settings', str(FIXTURE_SETTINGS),
            '--depth-mm', '7.5', '--run-root', str(tmp_path/'runs')]
@@ -312,7 +312,7 @@ def test_startup_failure_does_not_move_or_rotate(tmp_path, failure):
 
 def test_analysis_exports_quality_flags_and_preserves_raw_input(tmp_path):
     from scripts.run_strokeplan_experiment import run_recorded
-    from scripts.analyze_z_identification import analyze
+    from scripts.analysis.analyze_z_identification import analyze
     engine, hub, arm, source, clock = build(tmp_path/'raw_runs')
     result = run_recorded(engine, hub, clock=clock)
     folder = Path(result['run_dir'])

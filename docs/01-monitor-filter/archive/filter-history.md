@@ -87,7 +87,7 @@ class OneEuroFilter:
   同时 IIR 状态被 NaN 污染将永久失效，必须隔离。下一个有效样本从上次有效状态无缝续接。
 
 <a id="source-1-4-对比脚本scriptscomparefilterspy新建"></a>
-### 4. 对比脚本（`scripts/compare_filters.py`，新建）
+### 4. 对比脚本（`scripts/analysis/compare_filters.py`，新建）
 
 一等交付物。输入任意 ΔB CSV（列格式 `t_us,t_s,dBx_uT,dBy_uT,dBz_uT`），输出对比矩阵、图表、markdown 报告。
 
@@ -102,7 +102,7 @@ class OneEuroFilter:
 | 群延迟 / 阶跃到 ±5% 时间 (ms) | 解析 + 仿真 | 纳入 30 ms 延迟预算核算 |
 | 动态跟踪 RMS 误差 (µT) | line/circle | 滤波输出 vs FFT 零相位参考的滞后误差 |
 
-**CLI**：`python scripts/compare_filters.py <csv...> --out docs/01-monitor-filter/filter-comparison.md`
+**CLI**：`python scripts/analysis/compare_filters.py <csv...> --out docs/01-monitor-filter/filter-comparison.md`
 默认跑 `delta_b_v0_20260724/` 全部五条数据。装配态数据到位后同一条命令重跑即完成重新选型。
 
 <a id="source-1-5-报告docs01-monitor-filterfilter-comparisonmd脚本生成"></a>
@@ -339,7 +339,7 @@ python -c "import sys; sys.path.insert(0,'src'); import numpy as np; from brushb
 一条命令跑全套（18 个配置 × 4 指标 + 两张图 + 报告）：
 
 ```bash
-python scripts/compare_filters.py && xdg-open docs/assets/filter-pareto.png
+python scripts/analysis/compare_filters.py && xdg-open docs/assets/filter-pareto.png
 ```
 
 四个指标分别回答什么：
@@ -635,7 +635,7 @@ tests/
 
 > 原记录采用单行命令；执行前须核对当前文件与环境。
 
-> **口径说明**：本文档验收的是**孤立滤波指标**管线（`scripts/compare_filters.py` 的 σ/相位/群延迟/settle 排行），不直接决定真机控制环的滤波配置。
+> **口径说明**：本文档验收的是**孤立滤波指标**管线（`scripts/analysis/compare_filters.py` 的 σ/相位/群延迟/settle 排行），不直接决定真机控制环的滤波配置。
 
 <a id="source-4-1-跑测试20-个新增测试--全量回归"></a>
 ### 1. 跑测试（20 个新增测试 + 全量回归）
@@ -656,7 +656,7 @@ cd /home/ethan/FYP && python -m pytest
 ### 2. 重新生成对比报告（核心成果）
 
 ```bash
-cd /home/ethan/FYP && python scripts/compare_filters.py
+cd /home/ethan/FYP && python scripts/analysis/compare_filters.py
 ```
 
 预期：终端打印 14 行配置指标（EMA / 4 个 Butterworth / 9 个 OneEuro 的 |σ|、fftΔ%、3Hz 相位、群延迟、settle、动态 RMS）+ 最后一行 `推荐: OneEuro mc=0.5 b=0.03`（孤立指标口径，非控制环最终选型——见文档开头口径说明）；同时重写 `docs/01-monitor-filter/filter-comparison.md` 和 `docs/assets/filter-comparison.png`。
@@ -687,7 +687,7 @@ cd /home/ethan/FYP && python -c "import sys; sys.path[:0]=['src','scripts']; fro
 ### 5. 验证回退警告（本次评审加的防呆）
 
 ```bash
-cd /home/ethan/FYP && python scripts/compare_filters.py delta_b_v0_20260724/20260724_142504_idle_r01.csv --out /tmp/filter-idleonly.md
+cd /home/ethan/FYP && python scripts/analysis/compare_filters.py delta_b_v0_20260724/20260724_142504_idle_r01.csv --out /tmp/filter-idleonly.md
 ```
 
 预期：终端出现 `警告: ...` （只有 idle、没有动态数据时，明确告知推荐仅按 σ 排序、选型门槛未生效），报告推荐段同样标注。
@@ -696,7 +696,7 @@ cd /home/ethan/FYP && python scripts/compare_filters.py delta_b_v0_20260724/2026
 ### 6. 装配态数据到位后（未来重跑）
 
 ```bash
-cd /home/ethan/FYP && python scripts/compare_filters.py <装配态csv路径...> --out docs/01-monitor-filter/filter-comparison.md
+cd /home/ethan/FYP && python scripts/analysis/compare_filters.py <装配态csv路径...> --out docs/01-monitor-filter/filter-comparison.md
 ```
 
 同一条命令、新数据，即完成重新选型。注意：`step_settle_ms` 已改用 10 µT 代表性阶跃幅值（原 deferred 项已完成），推荐已翻转为 OneEuro——此说明仅提醒装配态数据仍需重跑同一命令验证。

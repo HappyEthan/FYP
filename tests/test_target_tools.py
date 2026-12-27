@@ -11,15 +11,21 @@ from tests.test_target_feedforward import settings, table
 ROOT=Path(__file__).resolve().parents[1]
 
 
+SCRIPTS = {
+    'generate_strokeplan_suite.py': ROOT/'scripts/planning/generate_strokeplan_suite.py',
+}
+
+
 def cli(script,*args):
-    return subprocess.run([sys.executable,str(ROOT/'scripts'/script),*map(str,args)],
+    path = SCRIPTS.get(script, ROOT/'scripts'/script)
+    return subprocess.run([sys.executable,str(path),*map(str,args)],
         cwd=ROOT,env=dict(os.environ,PYTHONPATH=str(ROOT/'src'),
                           MPLCONFIGDIR=str(Path(tempfile.gettempdir()) / 'fyp-mpl')),
         capture_output=True,text=True)
 
 
 def test_builder_equal_weights_and_separate_settings(tmp_path):
-    from scripts.build_feedforward_table import build
+    from scripts.calibration.build_feedforward_table import build
     folders=[]
     for run,offset in [('a',0),('b',10)]:
         folder=tmp_path/run; folder.mkdir(); folders.append(folder)

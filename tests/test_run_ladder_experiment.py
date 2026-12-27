@@ -1,4 +1,4 @@
-"""`scripts/run_ladder_experiment.py` 的装配与驱动逻辑。
+"""`scripts/calibration/run_ladder_experiment.py` 的装配与驱动逻辑。
 
 脚本本身要连真机，但拼装和节拍推进是纯逻辑，这里用合成装置驱动，不碰硬件。
 """
@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _load_script():
-    path = ROOT / "scripts" / "run_ladder_experiment.py"
+    path = ROOT / "scripts" / "calibration" / "run_ladder_experiment.py"
     spec = importlib.util.spec_from_file_location("run_ladder_experiment", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

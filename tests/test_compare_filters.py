@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "analysis"))
 
 from compare_filters import (build_configs, dynamic_rms, ema_freq_response,
                              f3db, fft_lowpass, group_delay_ms, phase_lag_deg,

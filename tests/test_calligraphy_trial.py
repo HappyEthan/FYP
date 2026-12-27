@@ -1,9 +1,14 @@
+from pathlib import Path
+
 import numpy as np
 import pytest
 
+ROOT = Path(__file__).resolve().parents[1]
+CALLIGRAPHY_SOURCE = ROOT/'tests/fixtures/plans/08_短平台160到240回160_P与PI'
+
 
 def test_zhong_preserves_stroke_order_shape_and_target_only_provenance():
-    from scripts.generate_calligraphy_trial import generate_target
+    from scripts.archive.brush2_202609.generate_calligraphy_trial import generate_target
     plan = generate_target(size_mm=160.)
     plan.validate()
     assert len(plan.strokes) == 4
@@ -25,11 +30,11 @@ def test_zhong_preserves_stroke_order_shape_and_target_only_provenance():
 
 
 def test_trial_exports_same_paper_coordinates_for_each_independent_stroke(tmp_path):
-    from scripts.generate_calligraphy_trial import generate
+    from scripts.archive.brush2_202609.generate_calligraphy_trial import generate
     from brushbot.target_strokeplan import StrokePlan
     import json
     folder = tmp_path/'trial'
-    result = generate(folder)
+    result = generate(folder, source_dir=CALLIGRAPHY_SOURCE)
     full = StrokePlan.load(folder/'character.npz')
     for i, st in enumerate(full.strokes, 1):
         part = StrokePlan.load(folder/f'stroke_{i:02}.npz')
@@ -38,14 +43,14 @@ def test_trial_exports_same_paper_coordinates_for_each_independent_stroke(tmp_pa
     assert len(result['strokes']) == 4
     assert json.loads((folder/'entry_profile.json').read_text())['mode'] == 'stationary'
     with pytest.raises(FileExistsError):
-        generate(folder)
+        generate(folder, source_dir=CALLIGRAPHY_SOURCE)
 
 
 def test_zhong_runner_defaults_to_offline_pi_for_selected_stroke(tmp_path, monkeypatch, capsys):
-    from scripts.generate_calligraphy_trial import generate
+    from scripts.archive.brush2_202609.generate_calligraphy_trial import generate
     from scripts import run_strokeplan_trial as runner
     folder = tmp_path/'trial'
-    generate(folder)
+    generate(folder, source_dir=CALLIGRAPHY_SOURCE)
     monkeypatch.setattr(runner,'EXPERIMENT','calligraphy')
     monkeypatch.setattr(runner,'TRIAL',folder)
     monkeypatch.setattr(runner,'STROKE',4)
@@ -55,10 +60,10 @@ def test_zhong_runner_defaults_to_offline_pi_for_selected_stroke(tmp_path, monke
 
 
 def test_omitting_stroke_preflights_all_four_without_confirmation(tmp_path, monkeypatch, capsys):
-    from scripts.generate_calligraphy_trial import generate
+    from scripts.archive.brush2_202609.generate_calligraphy_trial import generate
     from scripts.run_strokeplan_trial import main
     folder = tmp_path/'trial'
-    generate(folder)
+    generate(folder, source_dir=CALLIGRAPHY_SOURCE)
     monkeypatch.setattr('builtins.input', lambda _: pytest.fail('offline must not prompt'))
     assert main(['--experiment', 'calligraphy', '--trial-dir', str(folder), '--dry-run']) == 0
     output = capsys.readouterr().out
@@ -73,10 +78,10 @@ def test_omitting_stroke_preflights_all_four_without_confirmation(tmp_path, monk
 def test_character_confirmation_order_and_stop_on_failure(tmp_path, monkeypatch, answer, failure, expected):
     import json
     from pathlib import Path
-    from scripts.generate_calligraphy_trial import generate
+    from scripts.archive.brush2_202609.generate_calligraphy_trial import generate
     from scripts import run_strokeplan_trial as runner
     folder = tmp_path/'trial'
-    generate(folder)
+    generate(folder, source_dir=CALLIGRAPHY_SOURCE)
     table_path = folder/'feedforward.json'
     table = json.loads(table_path.read_text())
     table.update(approved=True, transient_approved=True)
@@ -105,10 +110,10 @@ def test_character_confirmation_order_and_stop_on_failure(tmp_path, monkeypatch,
 
 
 def test_invalid_last_stroke_blocks_whole_character_before_confirmation(tmp_path, monkeypatch):
-    from scripts.generate_calligraphy_trial import generate
+    from scripts.archive.brush2_202609.generate_calligraphy_trial import generate
     from scripts.run_strokeplan_trial import main
     folder = tmp_path/'trial'
-    generate(folder)
+    generate(folder, source_dir=CALLIGRAPHY_SOURCE)
     (folder/'stroke_04.npz').write_bytes(b'invalid')
     monkeypatch.setattr('builtins.input', lambda _: pytest.fail('all strokes must preflight first'))
     with pytest.raises(SystemExit):
@@ -117,10 +122,10 @@ def test_invalid_last_stroke_blocks_whole_character_before_confirmation(tmp_path
 
 @pytest.mark.parametrize('stroke',[0,5])
 def test_edited_character_stroke_rejects_invalid_selection(tmp_path,monkeypatch,capsys,stroke):
-    from scripts.generate_calligraphy_trial import generate
+    from scripts.archive.brush2_202609.generate_calligraphy_trial import generate
     from scripts import run_strokeplan_trial as runner
     folder=tmp_path/'trial'
-    generate(folder)
+    generate(folder, source_dir=CALLIGRAPHY_SOURCE)
     monkeypatch.setattr(runner,'EXPERIMENT','calligraphy')
     monkeypatch.setattr(runner,'TRIAL',folder)
     monkeypatch.setattr(runner,'STROKE',stroke)

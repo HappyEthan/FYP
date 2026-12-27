@@ -55,7 +55,7 @@ def auto_position_stack(tmp_path, monkeypatch, *, pose=(-.18, .52, .05, 0., -.26
                         fsm=33):
     from functools import partial
     from scripts import run_strokeplan_experiment as runner
-    from scripts import run_four_direction_sweep as positioning
+    from scripts.calibration import run_four_direction_sweep as positioning
 
     plan, calibration, setup, artifacts = inputs(tmp_path)
     clock = FakeClock()
@@ -465,7 +465,7 @@ def test_p_mode_workspace_violation_aborts_before_unsafe_push(tmp_path):
 
 def test_shadow_replay_uses_recorded_ema_and_checks_every_timeline_tick(tmp_path):
     from scripts.run_strokeplan_experiment import run_recorded
-    from scripts.shadow_replay_strokeplan_feedback import replay_run
+    from scripts.analysis.shadow_replay_strokeplan_feedback import replay_run
     engine, hub, arm, source, clock, _ = stack(tmp_path)
     result = run_recorded(engine, hub, clock=clock, sleep=lambda _: None)
     summary, rows = replay_run(Path(result['run_dir']))
@@ -484,7 +484,7 @@ def test_shadow_replay_uses_recorded_ema_and_checks_every_timeline_tick(tmp_path
 
 def test_shadow_replay_rejects_feedback_source_run(tmp_path):
     from scripts.run_strokeplan_experiment import run_recorded
-    from scripts.shadow_replay_strokeplan_feedback import replay_run
+    from scripts.analysis.shadow_replay_strokeplan_feedback import replay_run
     engine, hub, arm, source, clock, _ = stack(tmp_path, control_mode='p')
     result = run_recorded(engine, hub, clock=clock, sleep=lambda _: None)
     assert result['state'] == 'END_WAIT'

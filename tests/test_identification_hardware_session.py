@@ -7,12 +7,21 @@ from types import ModuleType, SimpleNamespace
 
 import pytest
 
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURE_SETTINGS = ROOT/'tests/fixtures/plans/ry15_rz0_suite_60_200_v1/settings.json'
+
+
+@pytest.fixture(autouse=True)
+def fixture_plan_settings(monkeypatch):
+    from scripts.calibration import run_z_identification as runner
+    monkeypatch.setattr(runner, 'SETTINGS', FIXTURE_SETTINGS, raising=False)
+
 
 @pytest.mark.parametrize('record_tcp', [False, True])
 @pytest.mark.parametrize('interrupt', [False, True])
 @pytest.mark.parametrize('worker_stopped', [False, True])
 def test_session_reuses_devices_and_closes_once(monkeypatch, tmp_path, record_tcp, interrupt, worker_stopped):
-    from scripts import run_z_identification as runner
+    from scripts.calibration import run_z_identification as runner
     import brushbot.backends.huayan as huayan
     from brushbot.experiments.adapter import _coord_to_vendor
     setup = json.loads(runner.SETTINGS.read_text())

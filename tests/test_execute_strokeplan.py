@@ -3,7 +3,7 @@ import math
 import numpy as np
 
 from brushbot.strokeplan import Stroke, StrokePlan
-from scripts.execute_strokeplan import build_servo_poses, execute_plan
+from scripts.legacy.execute_strokeplan import build_servo_poses, execute_plan
 
 
 class FakeCPS:

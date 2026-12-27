@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from scripts.record_hanzi_openloop import (
+from scripts.legacy.record_hanzi_openloop import (
     WORK_Z_MM,
     SAFE_X_MM,
     SAFE_Y_MM,

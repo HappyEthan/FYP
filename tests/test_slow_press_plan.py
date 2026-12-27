@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from brushbot.strokeplan import StrokePlan
-from scripts.generate_slow_press_plan import build_slow_press_plan
+from scripts.legacy.generate_slow_press_plan import build_slow_press_plan
 
 
 def test_build_slow_press_plan_uses_experiment_signal_and_geometry(tmp_path):

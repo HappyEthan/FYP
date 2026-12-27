@@ -5,7 +5,7 @@ status: active
 
 # 开环写字说明
 
-开环写字从汉字中线生成 XY 路径，按固定下笔高度和固定笔杆姿态执行，不读取磁触觉反馈。它是几何与机械臂运动的基线，不是现行 StrokePlan 文件执行入口。主要代码是[`examples/write_air.py`](../../examples/write_air.py)、[`hanzi.py`](../../src/brushbot/calligraphy/hanzi.py)、[`controller.py`](../../src/brushbot/controller.py)和[`huayan.py`](../../src/brushbot/backends/huayan.py)。
+开环写字从汉字中线生成 XY 路径，按固定下笔高度和固定笔杆姿态执行，不读取磁触觉反馈。它是几何与机械臂运动的基线，不是现行 StrokePlan 文件执行入口。主要代码是[`examples/legacy/write_air.py`](../../examples/legacy/write_air.py)、[`hanzi.py`](../../src/brushbot/calligraphy/hanzi.py)、[`controller.py`](../../src/brushbot/controller.py)和[`huayan.py`](../../src/brushbot/backends/huayan.py)。
 
 ## 数据到动作
 
@@ -21,7 +21,7 @@ status: active
 使用已配置项目依赖的环境，从仓库根目录先做无硬件预览：
 
 ```bash
-python examples/write_air.py --char 永 --z-work WORK_Z_MM --z-max CONTACT_Z_MM --z-min LOWER_Z_MM --dry-run
+python examples/legacy/write_air.py --char 永 --z-work WORK_Z_MM --z-max CONTACT_Z_MM --z-min LOWER_Z_MM --dry-run
 ```
 
 命令中的大写名称须替换为本次现场测得的数字。这三个 Z 值必须来自**本次**毛笔、装配、TCP 与纸面现场确认，满足 `z_min < z_work < z_max`；不能照搬旧文档的数值。`--hover-clearance` 默认 10 mm，抬笔高度是 `z_max + hover-clearance`。`--speed` 默认 18 mm/s，代码限制最大 60 mm/s；`--size` 与 `--gap` 同时给出或同时省略。可用 `--x0`、`--y0`、`--yaw` 和 `--x-min/--x-max` 指定布局及 X 限制。预览会打印笔数、路点、范围、总弧长和预计时长。
@@ -32,6 +32,6 @@ python examples/write_air.py --char 永 --z-work WORK_Z_MM --z-max CONTACT_Z_MM 
 
 - 脚本检查布局 X 边界，并在每拍把**命令** Z 钳到 `[z_min, hover]`。这不证明实际 TCP 严格处在该带内，也不检查整条路径的碰撞净空。
 - 起始 `MoveL` 用位姿收敛判定到位；超时或拒绝运动会中止。伺服期间要留意示教器状态与节拍迟到；异常处理以实际脚本为准，不能假设任何异常都会自动抬笔。
-- 旧的[`record_hanzi_openloop.py`](../../scripts/record_hanzi_openloop.py) 是另一条固定“永”字、带 Monitor 录制的实验入口：它有脚本内的 Z、姿态、等待位和 XY 范围，先 `--dry-run` 核对，不能与 `write_air.py` 参数混用。
+- 旧的[`record_hanzi_openloop.py`](../../scripts/legacy/record_hanzi_openloop.py) 是另一条固定“永”字、带 Monitor 录制的实验入口：它有脚本内的 Z、姿态、等待位和 XY 范围，先 `--dry-run` 核对，不能与 `write_air.py` 参数混用。
 
 需要沿笔画变化的磁目标和前馈/反馈 Z 时，使用[StrokePlan 执行](strokeplan-execution.md)及其独立配置。

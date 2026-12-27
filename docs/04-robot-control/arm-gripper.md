@@ -17,7 +17,7 @@ status: active
 
 | 操作 | 入口与行为 |
 |---|---|
-| 查看运动 API 和 20 ms 伺服使用方式 | [`examples/write_air.py`](../../examples/write_air.py) 使用 `MoveL` 到起点，再通过 `HuayanBackend` 流式下发 `PushServoP`；详见[开环写字](openloop.md)。 |
+| 查看运动 API 和 20 ms 伺服使用方式 | [`examples/legacy/write_air.py`](../../examples/legacy/write_air.py) 使用 `MoveL` 到起点，再通过 `HuayanBackend` 流式下发 `PushServoP`；详见[开环写字](openloop.md)。 |
 | 返回代码预设等待位姿 | [`scripts/return_to_origin.py`](../../scripts/return_to_origin.py) 读取当前位置、核对预设工作空间、打印当前与目标位姿，人工按 Enter 后执行一次直线 `MoveL`。默认目标和连接参数定义在脚本顶部；移动前须核对整条直线路径。 |
 | 运行带记录的笔画实验 | [`scripts/run_strokeplan_experiment.py`](../../scripts/run_strokeplan_experiment.py) 在离线编译后，按批准状态与人工 `RUN` 进入单笔执行；详见[StrokePlan 执行](strokeplan-execution.md)。 |
 
@@ -25,14 +25,14 @@ status: active
 
 ## 夹爪操作
 
-DH AG-160-95 夹爪由华沿控制柜的 HYGripper 插件控制，电脑不直接连接 RS485。开口宽度单位 mm，`0` 为全闭、`95` 为全开。先用[`gripper_probe.py`](../../examples/gripper_probe.py) 只读连接/状态，再用[`clamp_brush.py`](../../scripts/clamp_brush.py) 夹到指定开口；这两个动作的用途不同：
+DH AG-160-95 夹爪由华沿控制柜的 HYGripper 插件控制，电脑不直接连接 RS485。开口宽度单位 mm，`0` 为全闭、`95` 为全开。先用[`gripper_probe.py`](../../examples/diagnostics/gripper_probe.py) 只读连接/状态，再用[`clamp_brush.py`](../../scripts/clamp_brush.py) 夹到指定开口；这两个动作的用途不同：
 
 ```bash
-python examples/gripper_probe.py --once
+python examples/diagnostics/gripper_probe.py --once
 python scripts/clamp_brush.py --width-mm 14
 ```
 
-`clamp_brush.py` 默认 IP 为 `192.168.0.10`、夹爪 ID 为 1，默认目标开口 14 mm；它读连接状态、等待人工 Enter、移动夹爪并等到位，**不移动机械臂，也不自动松爪**。14 mm 只是当前脚本默认值，换笔时应核对实际夹持宽度和力度。若需完整开合验收，可运行[`examples/gripper_test.py`](../../examples/gripper_test.py)：它会依次全闭、全开、到 10 mm，须先清空指间区域并输入 `yes`。
+`clamp_brush.py` 默认 IP 为 `192.168.0.10`、夹爪 ID 为 1，默认目标开口 14 mm；它读连接状态、等待人工 Enter、移动夹爪并等到位，**不移动机械臂，也不自动松爪**。14 mm 只是当前脚本默认值，换笔时应核对实际夹持宽度和力度。若需完整开合验收，可运行[`examples/hardware/gripper_test.py`](../../examples/hardware/gripper_test.py)：它会依次全闭、全开、到 10 mm，须先清空指间区域并输入 `yes`。
 
 底层[`Gripper`](../../src/brushbot/gripper.py) 提供 `open()`、`close()`、`move_to_width(mm)`、`move_rel(delta_mm)`、`read()`、`stop()`、`clear_fault()` 和 `wait_done()`。移动命令非阻塞；要确认到位须读取状态或 `wait_done()`。速度范围为整数 1–100，力为整数 20–100，宽度 0–95 mm。出现 `60002` 时先核对供电、RS485 线序与示教器 HYGripper 插件连接参数。
 

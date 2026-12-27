@@ -2,7 +2,7 @@
 
 ## Windows 三维监测
 
-按下方说明安装依赖后，运行 `python scripts/pen_monitor_app.py` 即可在 Windows 进入三维界面。默认使用模拟数据，无需接笔，也不会占用串口或写入采集文件。打开打包版 EXE 的效果相同。添加 `--classic` 可切回 0.18.4 版界面。其他平台默认保持原界面，用 `--demo` 可打开新版模拟界面。
+按下方说明安装依赖后，运行 `python apps/penscope/launchers/pen_monitor_app.py` 即可在 Windows 进入三维界面。默认使用模拟数据，无需接笔，也不会占用串口或写入采集文件。打开打包版 EXE 的效果相同。添加 `--classic` 可切回 0.18.4 版界面。其他平台默认保持原界面，用 `--demo` 可打开新版模拟界面。
 
 | 操作 | 用法 |
 |---|---|
@@ -34,7 +34,7 @@ git sparse-checkout set src/brushbot/pen_monitor src/brushbot/tactile firmware/p
 
 ```powershell
 py -3.13 -m venv .venv-pen-monitor
-.\.venv-pen-monitor\Scripts\python.exe -m pip install -r requirements-penscope.txt
+.\.venv-pen-monitor\Scripts\python.exe -m pip install -r apps/penscope/requirements.txt
 .\.venv-pen-monitor\Scripts\python.exe scripts\pen_monitor_app.py
 ```
 
@@ -42,11 +42,11 @@ py -3.13 -m venv .venv-pen-monitor
 
 ```sh
 python3.13 -m venv .venv-pen-monitor
-.venv-pen-monitor/bin/python -m pip install -r requirements-penscope.txt
-.venv-pen-monitor/bin/python scripts/pen_monitor_app.py
+.venv-pen-monitor/bin/python -m pip install -r apps/penscope/requirements.txt
+.venv-pen-monitor/bin/python apps/penscope/launchers/pen_monitor_app.py
 ```
 
-以后只需在仓库根目录运行最后一行。macOS 也可以双击 [启动笔杆监控.command](../../../启动笔杆监控.command)。此安装不需要机器人仿真依赖、Arduino IDE 或预先打包的应用。
+以后只需在仓库根目录运行最后一行。macOS 也可以双击 [apps/penscope/launchers/启动笔杆监控.command](../../../apps/penscope/launchers/启动笔杆监控.command)。此安装不需要机器人仿真依赖、Arduino IDE 或预先打包的应用。
 
 ## 第一次试笔
 
@@ -122,4 +122,4 @@ python3.13 -m venv .venv-pen-monitor
 .venv-pen-monitor/bin/python -m pytest -q -o pythonpath=src tests/test_pen_monitor.py
 ```
 
-Windows 将两行开头换成 `.\.venv-pen-monitor\Scripts\python.exe`。macOS 如需本机应用，安装 `pyinstaller` 后执行 `sh scripts/build_pen_monitor_app.sh`，输出到 `output/pen_monitor/PenScope.app`。该构建未做 Apple 开发者签名和公证。
+Windows 将两行开头换成 `.\.venv-pen-monitor\Scripts\python.exe`。macOS 如需本机应用，安装 `pyinstaller` 后执行 `sh apps/penscope/launchers/build_pen_monitor_app.sh`，输出到 `output/pen_monitor/PenScope.app`。该构建未做 Apple 开发者签名和公证。

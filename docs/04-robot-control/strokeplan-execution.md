@@ -7,7 +7,7 @@ status: active
 
 非线性前馈表、受限 PI 的现行控制律及 2026-09-25 实验结论见[完整设计与实验总结](nonlinear-feedforward-pi-summary-2026-09-25.md)。六个实验启动包装已合并为 [`run_strokeplan_trial.py`](../../scripts/run_strokeplan_trial.py)，在脚本前部选择实验并编辑参数；单笔 P 模式仍限定 `ki=0`。
 
-本说明使用现行格式版本 3 的[StrokePlan 目标契约](../02-strokeplan/strokeplan.md)。目标文件保存 XY、逐点时间和 `g_target`；执行器另读前馈表和现场设置，按时间插值目标后查表生成 Z 命令。`compiled_plan.npz` 与执行日志是派生产物，不是原始 StrokePlan。旧格式脚本[`execute_strokeplan.py`](../../scripts/execute_strokeplan.py)读取内嵌 Z 的历史文件，不应作为现行目标的执行入口。
+本说明使用现行格式版本 3 的[StrokePlan 目标契约](../02-strokeplan/strokeplan.md)。目标文件保存 XY、逐点时间和 `g_target`；执行器另读前馈表和现场设置，按时间插值目标后查表生成 Z 命令。`compiled_plan.npz` 与执行日志是派生产物，不是原始 StrokePlan。旧格式脚本[`execute_strokeplan.py`](../../scripts/legacy/execute_strokeplan.py)读取内嵌 Z 的历史文件，不应作为现行目标的执行入口。
 
 ## 当前执行范围
 

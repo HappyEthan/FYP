@@ -7,6 +7,9 @@ import pytest
 
 from tests.test_strokeplan_rotational_entry import fixture
 
+ROOT = Path(__file__).resolve().parents[1]
+DIRECTIONAL_SOURCE = ROOT/'tests/fixtures/plans/10_中字原地进笔_快速转场'
+
 
 def inputs(tmp_path):
     from scripts.generate_strokeplan import generate
@@ -35,9 +38,9 @@ def test_tilt_tracks_xy_heading_without_forcing_only_ry():
 
 
 def test_directional_generation_compiles_all_four_strokes(tmp_path):
-    from scripts.generate_directional_character_trial import generate
+    from scripts.archive.brush2_202609.generate_directional_character_trial import generate
     from brushbot.target_strokeplan import StrokePlan
-    report = generate(tmp_path/'directional')
+    report = generate(tmp_path/'directional', source=DIRECTIONAL_SOURCE)
     plan = StrokePlan.load(tmp_path/'directional/character.npz')
     assert len(plan.strokes) == 4
     assert all(st.orientation is not None for st in plan.strokes)

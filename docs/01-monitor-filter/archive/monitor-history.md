@@ -221,7 +221,7 @@ class Source(Protocol):
 
 `标记START/STOP` 按钮写入 `action_window_s`（对应 V0 的人工标记）。
 
-**收尾自检**：停止录制后立即用 `scripts/analyze_deltab.py` 的加载器回读刚写的文件对，
+**收尾自检**：停止录制后立即用 `scripts/analysis/analyze_deltab.py` 的加载器回读刚写的文件对，
 读取失败则在状态栏报警——避免录完才发现格式损坏。
 
 ---
@@ -375,7 +375,7 @@ FILTERS = {  # label -> 构造函数(每次切换/连接时新建); None = 原�
 □ OneEuro 档：静止段明显比 EMA 稳，快速动作跟手
 □ XY 圆有 3 s 拖尾轨迹，重放/seek 后拖尾清空重来
 □ 回放模式出现进度条，拖动跳转正确、时间标签正确；串口模式无进度条
-□ 录制一段后用 scripts/analyze_deltab.py 验证 CSV 是原始 ΔB（与滤波选择无关）
+□ 录制一段后用 scripts/analysis/analyze_deltab.py 验证 CSV 是原始 ΔB（与滤波选择无关）
 □ 状态栏接触判定行为与改造前一致
 ```
 
@@ -641,7 +641,7 @@ python -m brushbot.monitor
 输出到 `recordings/`，格式与 `delta_b_v0_20260724/` 一致，可直接被分析脚本消费：
 
 ```
-python scripts/analyze_deltab.py recordings out.png
+python scripts/analysis/analyze_deltab.py recordings out.png
 ```
 
 <a id="source-5-排错"></a>

@@ -15,8 +15,8 @@ FIXTURE_SETTINGS = ROOT/'tests/fixtures/plans/12_中字朝负Y_正X为右/settin
 
 @pytest.fixture(autouse=True)
 def fixture_plan_settings(monkeypatch):
-    from scripts import run_four_direction_sweep
-    from scripts import run_contact_entry_test
+    from scripts.calibration import run_four_direction_sweep
+    from scripts.calibration import run_contact_entry_test
     monkeypatch.setattr(run_four_direction_sweep, 'SETTINGS', FIXTURE_SETTINGS, raising=False)
     monkeypatch.setattr(run_contact_entry_test, 'SETTINGS', FIXTURE_SETTINGS, raising=False)
 
@@ -37,7 +37,7 @@ def settings():
 @pytest.mark.parametrize('start,duration', [(32., 4.), (34., 6.), (36., 8.)])
 def test_coupled_rotation_reaches_workpoint_before_sliding(direction, unit, rpy, start, duration):
     from brushbot.experiments.contact_entry_test import compile_contact_test
-    from scripts.run_contact_entry_test import PROFILE
+    from scripts.calibration.run_contact_entry_test import PROFILE
     p = dict(PROFILE, direction=direction, rotate_s=duration)
     c = compile_contact_test(p, settings(), dict(rotate_start_z_mm=start, preload_speed_mm_s=2.))
     poses, phases = c['pose_m_rad'], c['phase']
@@ -89,14 +89,14 @@ def test_coupled_rotation_reaches_workpoint_before_sliding(direction, unit, rpy,
 ])
 def test_rejects_invalid_or_infeasible_contact_path(options, profile):
     from brushbot.experiments.contact_entry_test import compile_contact_test
-    from scripts.run_contact_entry_test import PROFILE
+    from scripts.calibration.run_contact_entry_test import PROFILE
     with pytest.raises(ValueError):
         compile_contact_test(dict(PROFILE, **profile), settings(),
                              {'rotate_start_z_mm':32., 'preload_speed_mm_s':2., **options})
 
 
 def test_height_matrix_keeps_conditions_and_repeats_in_reverse_order():
-    from scripts.run_contact_entry_test import prepare_trials
+    from scripts.calibration.run_contact_entry_test import prepare_trials
     trials = prepare_trials(settings(), suite='heights', repeats=2)
     assert [(t['entry']['rotate_start_z_mm'], t['profile']['rotate_s'], t['repeat']) for t in trials] == [
         (32., 6., 1), (34., 6., 1), (36., 6., 1),
@@ -108,7 +108,7 @@ def test_height_matrix_keeps_conditions_and_repeats_in_reverse_order():
 
 
 def test_dry_run_exports_reviewable_plan_without_runs_or_devices(tmp_path):
-    from scripts.run_contact_entry_test import main
+    from scripts.calibration.run_contact_entry_test import main
     root, preview = tmp_path/'runs', tmp_path/'preview'
     assert main(['--suite','single','--run-root',str(root),'--preview-dir',str(preview)]) == 0
     assert not root.exists()
@@ -121,7 +121,7 @@ def test_dry_run_exports_reviewable_plan_without_runs_or_devices(tmp_path):
 
 
 def test_completed_fake_run_records_vectors_and_metrics(tmp_path):
-    from scripts.run_contact_entry_test import build_stack, prepare_trials
+    from scripts.calibration.run_contact_entry_test import build_stack, prepare_trials
     trial = prepare_trials(settings(), suite='single', repeats=1)[0]
     clock = FakeClock()
     arm = FakeArm((-.15, .45, .07, *trial['setup']['vertical_rpy_rad']), clock=clock)
@@ -150,7 +150,7 @@ def test_completed_fake_run_records_vectors_and_metrics(tmp_path):
 
 
 def test_servo_restart_latency_is_excluded_from_contact_timeline(tmp_path):
-    from scripts.run_contact_entry_test import build_stack, prepare_trials
+    from scripts.calibration.run_contact_entry_test import build_stack, prepare_trials
     from scripts.run_strokeplan_experiment import run_recorded
     trial = prepare_trials(settings())[0]
     clock = FakeClock()
@@ -174,7 +174,7 @@ def test_servo_restart_latency_is_excluded_from_contact_timeline(tmp_path):
 
 @pytest.mark.parametrize('preparation_s', [0., .002])
 def test_recorded_contact_driver_does_not_catch_up_in_a_command_burst(tmp_path, preparation_s):
-    from scripts.run_contact_entry_test import build_stack, prepare_trials
+    from scripts.calibration.run_contact_entry_test import build_stack, prepare_trials
     from scripts.run_strokeplan_experiment import run_recorded
     trial = prepare_trials(settings())[0]
     virtual = FakeClock()
@@ -217,7 +217,7 @@ def test_recorded_contact_driver_does_not_catch_up_in_a_command_burst(tmp_path, 
 
 
 def test_contact_continues_after_160_ms_stall_above_z20(tmp_path):
-    from scripts.run_contact_entry_test import build_stack, prepare_trials
+    from scripts.calibration.run_contact_entry_test import build_stack, prepare_trials
     from scripts.run_strokeplan_experiment import run_recorded
     trial = prepare_trials(settings())[0]
     virtual = FakeClock()
@@ -284,7 +284,7 @@ def test_repeat_summary_uses_completed_runs_with_identical_parameters_only():
 
 
 def test_invalid_execution_settings_fail_before_prompt_or_run_creation(tmp_path,monkeypatch):
-    from scripts.run_contact_entry_test import main
+    from scripts.calibration.run_contact_entry_test import main
     def unexpected_prompt(*args):
         raise AssertionError('invalid motion must not reach confirmation')
     monkeypatch.setattr('builtins.input',unexpected_prompt)
@@ -296,7 +296,7 @@ def test_invalid_execution_settings_fail_before_prompt_or_run_creation(tmp_path,
 
 @pytest.mark.parametrize('raise_after_run',[False,True])
 def test_operator_abort_stops_batch_and_preserves_failed_trial(tmp_path,monkeypatch,raise_after_run):
-    from scripts import run_contact_entry_test as runner
+    from scripts.calibration import run_contact_entry_test as runner
     @contextmanager
     def session(*args,**kwargs):
         yield object()
@@ -334,7 +334,7 @@ def test_operator_abort_stops_batch_and_preserves_failed_trial(tmp_path,monkeypa
 
 
 def test_deadline_failure_stops_batch_with_actionable_diagnostic(tmp_path, monkeypatch, capsys):
-    from scripts import run_contact_entry_test as runner
+    from scripts.calibration import run_contact_entry_test as runner
     from scripts.run_strokeplan_experiment import run_recorded
 
     @contextmanager
@@ -381,7 +381,7 @@ def test_deadline_failure_stops_batch_with_actionable_diagnostic(tmp_path, monke
 
 
 def test_offline_analysis_skips_failed_run_with_missing_metrics(tmp_path):
-    from scripts.run_contact_entry_test import main
+    from scripts.calibration.run_contact_entry_test import main
     from brushbot.experiments.contact_entry_test import ENTRY_POLICY
     folder = tmp_path/'failed_run'
     folder.mkdir()
@@ -396,7 +396,7 @@ def test_offline_analysis_skips_failed_run_with_missing_metrics(tmp_path):
 
 @pytest.mark.parametrize('direction', ['up', 'right', 'down', 'left'])
 def test_manual_entry_parameters_reach_requested_angle_height_and_offset(direction):
-    from scripts.run_contact_entry_test import prepare_trials
+    from scripts.calibration.run_contact_entry_test import prepare_trials
     from brushbot.experiments.contact_entry_test import compile_contact_test
     from brushbot.experiments.four_direction_sweep import DIRECTIONS
 
@@ -424,7 +424,7 @@ def test_manual_entry_parameters_reach_requested_angle_height_and_offset(directi
 
 
 def test_config_parameters_apply_and_explicit_cli_values_take_precedence(tmp_path):
-    from scripts.run_contact_entry_test import main
+    from scripts.calibration.run_contact_entry_test import main
     config = tmp_path/'candidate.json'
     config.write_text(json.dumps(dict(version=1, name='short trial', parameters=dict(
         entry_tilt_deg=20., rotate_start_z_mm=34., rotate_s=2.,
@@ -451,7 +451,7 @@ def test_config_parameters_apply_and_explicit_cli_values_take_precedence(tmp_pat
     {'rotate_s': None}, {'repeats': 1.5}, {'direction': []},
 ])
 def test_bad_parameter_config_is_rejected_before_hardware_prompt(tmp_path, monkeypatch, parameters):
-    from scripts.run_contact_entry_test import main
+    from scripts.calibration.run_contact_entry_test import main
     config = tmp_path/'bad.json'
     config.write_text(json.dumps(dict(version=1, parameters=parameters)))
     def unexpected_prompt(*args):
@@ -464,7 +464,7 @@ def test_bad_parameter_config_is_rejected_before_hardware_prompt(tmp_path, monke
 
 
 def test_legacy_contact_batch_can_still_be_analyzed(tmp_path):
-    from scripts.run_contact_entry_test import main
+    from scripts.calibration.run_contact_entry_test import main
     batch = tmp_path/'legacy.json'
     batch.write_text(json.dumps(dict(batch_id='legacy',
         entry_policy='preload30_then_rotate_and_press_v1', records=[])))
