@@ -10,10 +10,19 @@ import pytest
 from brushbot.experiments.fake import FakeArm, FakeClock, FakeMagneticSource
 
 ROOT = Path(__file__).resolve().parents[1]
+FIXTURE_SETTINGS = ROOT/'tests/fixtures/plans/12_中字朝负Y_正X为右/settings.json'
+
+
+@pytest.fixture(autouse=True)
+def fixture_plan_settings(monkeypatch):
+    from scripts import run_four_direction_sweep
+    from scripts import run_contact_entry_test
+    monkeypatch.setattr(run_four_direction_sweep, 'SETTINGS', FIXTURE_SETTINGS, raising=False)
+    monkeypatch.setattr(run_contact_entry_test, 'SETTINGS', FIXTURE_SETTINGS, raising=False)
 
 
 def settings():
-    s = json.loads((ROOT/'runs/brush2/plans/12_中字朝负Y_正X为右/settings.json').read_text())
+    s = json.loads((ROOT/'tests/fixtures/plans/12_中字朝负Y_正X为右/settings.json').read_text())
     s.update(origin_x_mm=-150., origin_y_mm=450., wait_z_mm=70.,
              baseline_window_s=.04, baseline_timeout_s=.2, baseline_min_samples=3,
              baseline_max_std_uT=[.1]*3, baseline_max_drift_uT_s=.1)

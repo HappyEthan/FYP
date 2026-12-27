@@ -325,12 +325,13 @@ def test_cli_preview_has_no_hardware_or_run_side_effects_and_blocks_candidates(t
 
 def test_p_limits_wrapper_preview_identifies_separate_experiment(tmp_path):
     root = Path(__file__).resolve().parents[1]
-    plan = (root/'runs/brush2/plans/ry15_rz0_suite_60_200_v1'
+    plan = (root/'tests/fixtures/plans/ry15_rz0_suite_60_200_v1'
             /'04_smooth_levels_wide_transitions.npz')
     env = dict(os.environ, PYTHONPATH=str(root/'src'))
     result = subprocess.run(
         [sys.executable, str(root/'scripts/run_strokeplan_trial.py'),
-         '--experiment', 'strokeplan_p', str(plan), '--dry-run'],
+         '--experiment', 'strokeplan_p', '--trial-dir', str(plan.parent),
+         str(plan), '--dry-run'],
         env=env, capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     assert ('实验标签: strokeplan_p_limits_04_smooth_levels_wide_transitions'

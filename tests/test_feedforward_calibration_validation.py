@@ -11,6 +11,16 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+PLAN_FIXTURES = ROOT / 'tests/fixtures/plans'
+SETTINGS = PLAN_FIXTURES / '12_中字朝负Y_正X为右/settings.json'
+CALIBRATION = PLAN_FIXTURES / 'feedforward_calibration_handoff_v2'
+
+
+@pytest.fixture(autouse=True)
+def fixture_plan_defaults(monkeypatch):
+    from scripts import run_feedforward_calibration_validation as runner
+    monkeypatch.setattr(runner, 'SETTINGS', SETTINGS, raising=False)
+    monkeypatch.setattr(runner, 'PACKAGE', CALIBRATION, raising=False)
 
 
 def implementation():
@@ -86,7 +96,7 @@ def test_nonmonotone_curves_and_mismatched_reference_are_rejected():
 
 def frozen():
     m = implementation()
-    p = ROOT/'runs/brush2/plans/feedforward_calibration_handoff_v2'
+    p = CALIBRATION
     return m.load_calibration(p/'directional_calibration.json', p/'common_reference.json')
 
 
@@ -103,7 +113,7 @@ def test_source_hash_mismatch_is_rejected(tmp_path):
 
 def test_eight_trials_lookup_common_table_and_return_to_shared_wait():
     m = implementation()
-    from scripts.run_feedforward_calibration_validation import prepare_trials, SETTINGS
+    from scripts.run_feedforward_calibration_validation import prepare_trials
     trials = prepare_trials(json.loads(SETTINGS.read_text()), frozen())
     assert len(trials) == 8
     assert {(t['direction'], t['command_z_mm'], t['repeat']) for t in trials} == {
@@ -121,7 +131,11 @@ def test_eight_trials_lookup_common_table_and_return_to_shared_wait():
 def test_default_cli_is_dry_run_and_writes_only_explicit_preview(tmp_path):
     implementation()
     script = ROOT/'scripts/run_feedforward_calibration_validation.py'
-    result = subprocess.run([sys.executable, str(script), '--run-root', str(tmp_path/'runs'),
+    result = subprocess.run([sys.executable, str(script),
+                             '--settings', str(SETTINGS),
+                             '--model', str(CALIBRATION/'directional_calibration.json'),
+                             '--reference', str(CALIBRATION/'common_reference.json'),
+                             '--run-root', str(tmp_path/'runs'),
                              '--preview-dir', str(tmp_path/'preview')],
                             env=dict(os.environ, PYTHONPATH=str(ROOT/'src')),
                             text=True, capture_output=True)
@@ -147,7 +161,7 @@ def test_summary_keeps_invalid_coverage_and_equal_stroke_records():
 
 def build_engine(tmp_path, trial_index=0):
     m = implementation()
-    from scripts.run_feedforward_calibration_validation import build_stack, prepare_trials, SETTINGS
+    from scripts.run_feedforward_calibration_validation import build_stack, prepare_trials
     from scripts.run_strokeplan_experiment import run_recorded
     from brushbot.experiments.fake import FakeArm, FakeClock, FakeMagneticSource
     settings = json.loads(SETTINGS.read_text())
@@ -252,7 +266,7 @@ def test_contact_disconnect_still_uses_recorded_abort_lift(tmp_path):
 
 
 def test_filter_change_is_rejected_before_path_execution():
-    from scripts.run_feedforward_calibration_validation import prepare_trials, SETTINGS
+    from scripts.run_feedforward_calibration_validation import prepare_trials
     settings = json.loads(SETTINGS.read_text())
     settings['filter']['alpha'] = .1
     with pytest.raises(ValueError, match='EMA'):
@@ -264,7 +278,7 @@ def test_execute_selected_suffix_records_real_engine_and_batch(tmp_path, monkeyp
     from scripts import run_feedforward_calibration_validation as runner
     from scripts.run_strokeplan_experiment import run_recorded
     from brushbot.experiments.fake import FakeArm, FakeClock, FakeMagneticSource
-    settings = json.loads(runner.SETTINGS.read_text())
+    settings = json.loads(SETTINGS.read_text())
     settings.update(baseline_window_s=.04, baseline_timeout_s=.2, baseline_min_samples=3,
                     baseline_max_std_uT=[.1]*3, baseline_max_drift_uT_s=.1)
     setting_path = tmp_path/'settings.json'

@@ -13,10 +13,17 @@ import pytest
 from brushbot.experiments.fake import FakeArm, FakeClock, FakeMagneticSource
 
 ROOT = Path(__file__).resolve().parents[1]
+FIXTURE_SETTINGS = ROOT / 'tests/fixtures/plans/ry15_rz0_suite_60_200_v1/settings.json'
+
+
+@pytest.fixture(autouse=True)
+def fixture_plan_settings(monkeypatch):
+    from scripts import run_z_identification
+    monkeypatch.setattr(run_z_identification, 'SETTINGS', FIXTURE_SETTINGS, raising=False)
 
 
 def setup():
-    data = json.loads((ROOT / 'runs/brush2/plans/ry15_rz0_suite_60_200_v1/settings.json').read_text())
+    data = json.loads((ROOT / 'tests/fixtures/plans/ry15_rz0_suite_60_200_v1/settings.json').read_text())
     data.update(origin_x_mm=-370., baseline_window_s=.04, baseline_timeout_s=.2,
                 baseline_min_samples=3, baseline_max_std_uT=[.1]*3,
                 baseline_max_drift_uT_s=.1, vertical_rpy_rad=[0., np.deg2rad(15), 0.])
@@ -102,6 +109,7 @@ def test_sweep_geometry_duration_and_independent_airborne_return(mode, duration)
 @pytest.mark.parametrize('mode', ['sweep-down', 'sweep-cycle'])
 def test_sweep_cli_previews_without_devices_or_output(tmp_path, mode):
     run = subprocess.run([sys.executable, str(ROOT/'scripts/run_z_identification.py'),
+                          '--settings', str(FIXTURE_SETTINGS),
                           '--mode', mode, '--dry-run', '--run-root', str(tmp_path/'runs')],
                          env=dict(os.environ, PYTHONPATH=str(ROOT/'src')),
                          text=True, capture_output=True)
@@ -140,6 +148,7 @@ def test_cli_custom_delta_reaches_compiled_and_snapshotted_local_excitation(
 ])
 def test_cli_rejects_delta_for_sweep_or_outside_depth_bounds(tmp_path, flags):
     run = subprocess.run([sys.executable, str(ROOT/'scripts/run_z_identification.py'),
+                          '--settings', str(FIXTURE_SETTINGS),
                           *flags, '--dry-run', '--run-root', str(tmp_path/'runs')],
                          env=dict(os.environ, PYTHONPATH=str(ROOT/'src')),
                          text=True, capture_output=True)
@@ -274,7 +283,8 @@ def test_sensor_or_operator_failure_preserves_run_and_lifts_without_rotating(tmp
 def test_cli_preview_and_declined_run_have_no_run_directory(tmp_path):
     script = ROOT/'scripts/run_z_identification.py'
     env = dict(os.environ, PYTHONPATH=str(ROOT/'src'))
-    cmd = [sys.executable, str(script), '--depth-mm', '7.5', '--run-root', str(tmp_path/'runs')]
+    cmd = [sys.executable, str(script), '--settings', str(FIXTURE_SETTINGS),
+           '--depth-mm', '7.5', '--run-root', str(tmp_path/'runs')]
     for flags, stdin in [(['--dry-run'], None), ([], 'NO\n')]:
         run = subprocess.run(cmd+flags, env=env, input=stdin, text=True, capture_output=True)
         assert run.returncode == 0, run.stderr

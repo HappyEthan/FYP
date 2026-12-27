@@ -12,6 +12,13 @@ import pytest
 from brushbot.experiments.fake import FakeArm, FakeClock, FakeMagneticSource
 
 ROOT = Path(__file__).resolve().parents[1]
+FIXTURE_SETTINGS = ROOT/'tests/fixtures/plans/12_中字朝负Y_正X为右/settings.json'
+
+
+@pytest.fixture(autouse=True)
+def fixture_plan_settings(monkeypatch):
+    from scripts import run_four_direction_sweep
+    monkeypatch.setattr(run_four_direction_sweep, 'SETTINGS', FIXTURE_SETTINGS, raising=False)
 
 
 @pytest.fixture
@@ -31,7 +38,7 @@ def cli_session(monkeypatch):
 
 
 def setup():
-    s = json.loads((ROOT/'runs/brush2/plans/ry15_rz0_suite_60_200_v1/settings.json').read_text())
+    s = json.loads((ROOT/'tests/fixtures/plans/ry15_rz0_suite_60_200_v1/settings.json').read_text())
     s['workspace_min_mm'][1] = 200.
     s.update(baseline_window_s=.04, baseline_timeout_s=.2, baseline_min_samples=3,
              baseline_max_std_uT=[.1]*3, baseline_max_drift_uT_s=.1)
@@ -166,6 +173,7 @@ def test_failure_during_contact_lifts_without_rotating(tmp_path, failure):
 
 def test_cli_previews_all_directions_and_adjustments_without_hardware_or_runs(tmp_path):
     run = subprocess.run([sys.executable, str(ROOT/'scripts/run_four_direction_sweep.py'),
+                          '--settings', str(FIXTURE_SETTINGS),
                           '--dry-run', '--kind', 'sweep', '--speed-mm-s', '5', '--travel-mm', '60',
                           '--start-z-mm', '34', '--end-z-mm', '27',
                           '--run-root', str(tmp_path/'runs')],
@@ -301,7 +309,7 @@ def test_twelve_pause_every_four_and_finish_at_endpoints(monkeypatch, tmp_path, 
 def test_fast_entry_matches_character_policy_and_keeps_slow_near_paper():
     from scripts import run_four_direction_sweep as runner
     from brushbot.experiments.four_direction_sweep import compile_sweep
-    s = json.loads(runner.SETTINGS.read_text())
+    s = json.loads((ROOT/'tests/fixtures/plans/12_中字朝负Y_正X为右/settings.json').read_text())
     s['workspace_min_mm'][1] = 100.
     s.update(origin_x_mm=-150., origin_y_mm=400.)
     c = compile_sweep(runner.PROFILE, s)
@@ -383,7 +391,7 @@ def test_positioning_attempt_is_saved_before_moving_and_on_failure(tmp_path):
 
 def test_positioning_obeys_character_linear_and_angular_limits():
     from scripts import run_four_direction_sweep as runner
-    s = json.loads(runner.SETTINGS.read_text())
+    s = json.loads((ROOT/'tests/fixtures/plans/12_中字朝负Y_正X为右/settings.json').read_text())
     s['workspace_min_mm'][1], s['workspace_max_mm'][1] = 300., 700.
     s.update(origin_x_mm=-150., origin_y_mm=450.)
     clock = FakeClock()
