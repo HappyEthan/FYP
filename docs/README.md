@@ -66,3 +66,12 @@ F2 和 F3 是两条独立验证任务：过程表征解释整笔内部的预定�
 ## Git 跟踪边界
 
 Git 仅跟踪本页和八个项目目录。`docs/其他/`、`docs/assets/`、`docs/tmp/` 不上传。现行做法应核对近期计划、对应项目文档和实际代码；同一主题不另存副本。
+
+## 代码与入口导航
+
+- [仓库结构总览](../README.md#仓库结构)
+- [brushbot 源码包](../src/brushbot/README.md)
+- [脚本分类与常用入口](../scripts/README.md)
+- [测试分类](../tests/README.md)
+- [PenScope 单文件版与启动器](../apps/penscope/README.md)
+- [固件目录](../firmware/README.md)与[硬件目录](../hardware/README.md)

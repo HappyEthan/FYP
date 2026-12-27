@@ -64,9 +64,9 @@ def main():
     for i,(name,title,plan,report) in enumerate(prepared):
         plan.save(args.output_dir / f'{name}.npz')
         (args.output_dir / f'{name}.json').write_text(
-            json.dumps(dict(metadata=plan.meta, target_check=report),ensure_ascii=False,indent=2)+'\n')
+            json.dumps(dict(metadata=plan.meta, target_check=report),ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
         st=plan.strokes[0]
-        with (args.output_dir / f'{name}_targets.csv').open('w',newline='') as f:
+        with (args.output_dir / f'{name}_targets.csv').open('w', encoding='utf-8',newline='') as f:
             writer = csv.writer(f)
             writer.writerow(['t_s','s','x_mm','y_mm','g_target_uT'])
             for t,s,xy,g in zip(st.t,st.s,st.xy,st.g_target):
@@ -89,7 +89,7 @@ def main():
     fig.tight_layout(rect=[0,0,1,.95])
     fig.savefig(args.output_dir/'profiles.png',dpi=150)
     plt.close(fig)
-    (args.output_dir/'summary.json').write_text(json.dumps([p[-1] for p in prepared],indent=2)+'\n')
+    (args.output_dir/'summary.json').write_text(json.dumps([p[-1] for p in prepared],indent=2)+'\n', encoding='utf-8')
     for entry in prepared:
         print(json.dumps(entry[-1]))
     print('Saved:', args.output_dir)

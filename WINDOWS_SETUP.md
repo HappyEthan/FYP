@@ -27,10 +27,10 @@ ESP32 连接后先运行 `arduino-cli board list`，将程序参数中的端口�
 ## 核心检查
 
 ```powershell
-python -m pytest tests\test_platform_support.py tests\test_local_ipc.py -q
-python -m pytest tests\test_monitor_sources.py tests\test_monitor_core.py -q
-python -m pytest tests\test_experiment_adapter.py tests\test_experiment_ipc.py -q
-python scripts\run_ladder_experiment.py --dry-run --serial-port COM7
+python -m pytest tests\core\test_platform_support.py tests\core\test_local_ipc.py -q
+python -m pytest tests\monitor\test_monitor_sources.py tests\monitor\test_monitor_core.py -q
+python -m pytest tests\experiments\test_experiment_adapter.py tests\experiments\test_experiment_ipc.py -q
+python scripts\calibration\run_ladder_experiment.py --dry-run --serial-port COM7
 ```
 
 MuJoCo、`src/brushbot/exhibition*` 及对应测试不包含在上述 Windows 验收命令中。

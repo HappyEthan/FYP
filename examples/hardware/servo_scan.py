@@ -126,7 +126,7 @@ def main() -> None:
         z_act = float(act[3]) if act[0] == "0" else float("nan")
         rows.append((t, pose[2], z_act, ov, (time.perf_counter() - w0) * 1000))
 
-    with open(out, "w", newline="") as f:
+    with open(out, "w", encoding='utf-8', newline="") as f:
         w = csv.writer(f)
         w.writerow(["t_s", "z_cmd_mm", "z_act_mm", "overrun", "work_ms"])
         w.writerows(rows)

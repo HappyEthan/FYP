@@ -11,7 +11,7 @@ status: active
 
 源码：[esp32s3_pico1_mlx90393_lsm6dsox_monitor_fixed90.ino](../../firmware/esp32s3_pico1_mlx90393_lsm6dsox_monitor_fixed90/esp32s3_pico1_mlx90393_lsm6dsox_monitor_fixed90.ino)。整个 sketch 目录包含主程序、`frame_guard.h`、`serial_commands.h` 和 `sketch.yaml`，使用 Arduino IDE 时应保留在同一目录。
 
-固件沿用 [XIAO fixed90 固件](../../firmware/xiao_esp32s3_mlx90393_monitor_fixed90/xiao_esp32s3_mlx90393_monitor_fixed90.ino)的异常帧保护和重启协议，并增加多地址扫描、独立采集与按地址输出。两个头文件随新 sketch 独立保存，方便整目录复制烧录；以后若修改采集保护或重启命令逻辑，需要同步检查两个版本。
+固件沿用 [XIAO fixed90 固件](../../firmware/legacy/xiao_esp32s3_mlx90393_monitor_fixed90/xiao_esp32s3_mlx90393_monitor_fixed90.ino)的异常帧保护和重启协议，并增加多地址扫描、独立采集与按地址输出。两个头文件随新 sketch 独立保存，方便整目录复制烧录；以后若修改采集保护或重启命令逻辑，需要同步检查两个版本。
 
 ## 接线
 
@@ -142,8 +142,8 @@ READY
 
 ```bash
 PYTHONPATH=src:. python -m pytest \
-  tests/test_multi_address_firmware.py \
-  tests/test_monitor_sources.py tests/test_sensor_reboot.py -q
+  tests/firmware/test_multi_address_firmware.py \
+  tests/monitor/test_monitor_sources.py tests/monitor/test_sensor_reboot.py -q
 ```
 
 以上为离线验证。本轮没有连接新板烧录或测量实际帧率，不能据此确认实板的固件版本或接线。

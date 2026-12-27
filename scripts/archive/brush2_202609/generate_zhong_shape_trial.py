@@ -78,10 +78,10 @@ def generate(output=OUTPUT, *, third_start_trim_mm=11., tail_extension_mm=15.,
     if not np.isfinite(third_tail_extension_mm) or third_tail_extension_mm <= 0.:
         raise ValueError('third tail extension must be finite and positive')
     plan = copy.deepcopy(original)
-    table = json.loads((SOURCE/'feedforward.json').read_text())
-    setup = json.loads((SOURCE/'settings.json').read_text())
-    entry = json.loads((SOURCE/'entry_profile.json').read_text())
-    control = json.loads((SOURCE/'resolved.json').read_text())['control']
+    table = json.loads((SOURCE/'feedforward.json').read_text(encoding='utf-8'))
+    setup = json.loads((SOURCE/'settings.json').read_text(encoding='utf-8'))
+    entry = json.loads((SOURCE/'entry_profile.json').read_text(encoding='utf-8'))
+    control = json.loads((SOURCE/'resolved.json').read_text(encoding='utf-8'))['control']
     pi = {k:control[k] for k in ('kp','ki','max_correction_mm','max_correction_speed_mm_s',
                                 'max_correction_accel_mm_s2','taper_ticks','integral_limit_mm','anti_windup')}
     pi['ki'] = .1
@@ -135,7 +135,7 @@ def generate(output=OUTPUT, *, third_start_trim_mm=11., tail_extension_mm=15.,
              artifact_role='derived_nominal_trajectory_not_feedback_commands')
     for name,value in [('feedforward.json',table),('settings.json',setup),('pi_profile.json',pi),
                        ('entry_profile.json',entry),('protocol.json',report)]:
-        (output/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
+        (output/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
     return report
 
 

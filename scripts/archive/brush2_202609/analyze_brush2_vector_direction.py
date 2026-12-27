@@ -46,14 +46,14 @@ def write_csv(path: Path, records: list[dict]) -> None:
 
 
 def load_run(folder: Path) -> dict:
-    manifest = json.loads((folder / "manifest.json").read_text())
+    manifest = json.loads((folder / "manifest.json").read_text(encoding='utf-8'))
     if (manifest["status"] != "completed"
             or manifest["execution_environment"] != "hardware"):
         raise ValueError(f"expected completed hardware run: {folder}")
     for filename, digest in manifest["sha256"].items():
         if hashlib.sha256((folder / filename).read_bytes()).hexdigest() != digest:
             raise ValueError(f"snapshot hash mismatch: {folder / filename}")
-    setup = json.loads((folder / "setup.json").read_text())
+    setup = json.loads((folder / "setup.json").read_text(encoding='utf-8'))
     origin_x_mm = float(setup["origin_x_mm"])
     sensor = {}
     with (folder / "sensor.csv").open(newline="", encoding="utf-8") as stream:

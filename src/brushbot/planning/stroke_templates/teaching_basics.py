@@ -105,7 +105,7 @@ def _feature(name,part,label,width=1.,action='press_hint',t=.5):
 
 
 def _make(identifier,name,kind,variant,image,parts,rules,features=(),width=(.4,.9,.55,0),body_speed='unspecified'):
-    asset=json.loads(Path(__file__).with_name('teaching_assets.json').read_text())[str(image)]
+    asset=json.loads(Path(__file__).with_name('teaching_assets.json').read_text(encoding='utf-8'))[str(image)]
     events=[_event('start','entry',0,'起笔','touch_hint'),
             _event('body_start','entry',1,'转入行笔',speed_hint=body_speed)]
     knots=[('start',width[0]),('body_start',width[1])]

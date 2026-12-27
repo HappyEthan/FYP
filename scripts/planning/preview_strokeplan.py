@@ -37,7 +37,7 @@ def main():
         arc = np.r_[0., np.cumsum(np.linalg.norm(np.diff(xy, axis=0), axis=1))]
         speed = np.linalg.norm(np.diff(xy, axis=0), axis=1)/np.diff(st.t)
         name = f'stroke_{i:02}'
-        with (args.output_dir/f'{name}.csv').open('x', newline='') as stream:
+        with (args.output_dir/f'{name}.csv').open('x', encoding='utf-8', newline='') as stream:
             writer = csv.writer(stream)
             writer.writerow(['t_s','s','x_mm','y_mm','g_target_uT'])
             for t, s, point, g in zip(st.t, st.s, xy, st.g_target):
@@ -63,7 +63,7 @@ def main():
             duration_s=float(st.t[-1]), peak_xy_speed_mm_s=float(speed.max()),
             target_range_uT=[float(np.min(st.g_target)),float(np.max(st.g_target))],
             csv=f'{name}.csv', png=f'{name}.png'))
-    with (args.output_dir/'summary.json').open('x') as stream:
+    with (args.output_dir/'summary.json').open('x', encoding='utf-8') as stream:
         json.dump(report, stream, ensure_ascii=False, indent=2, allow_nan=False)
         stream.write('\n')
     print(json.dumps(report, ensure_ascii=False, indent=2))

@@ -54,7 +54,7 @@ def generate(output=OUTPUT, *, source=SOURCE, mirror_x=False):
                               'glyph_right_base_xy': [-1. if mirror_x else 1., 0.]},
     )
     names = ('feedforward.json', 'settings.json', 'pi_profile.json', 'entry_profile.json')
-    table, setup, pi, entry = [json.loads((source/name).read_text()) for name in names]
+    table, setup, pi, entry = [json.loads((source/name).read_text(encoding='utf-8')) for name in names]
     compiled = compile_recorded_plan(plan, table, setup, label='zhong_negative_y_up_pi',
                                     control_mode='pi', feedback_profile=pi, entry_profile=entry)
     limits = _check_trajectory(compiled['pose_m_rad'], setup, entry)
@@ -85,7 +85,7 @@ def generate(output=OUTPUT, *, source=SOURCE, mirror_x=False):
     np.savez(output/'compiled_character.npz', **{k: compiled[k] for k in
              ('t_s', 's', 'phase', 'pose_m_rad', 'g_ref_uT', 'depth_ff_m')},
              artifact_role='derived_nominal_trajectory_not_feedback_commands')
-    (output/'protocol.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n')
+    (output/'protocol.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     return report
 
 

@@ -23,24 +23,24 @@ def error_metrics(e):
 
 def load_run(path):
     path=Path(path)
-    manifest=json.loads((path/'manifest.json').read_text())
+    manifest=json.loads((path/'manifest.json').read_text(encoding='utf-8'))
     for name,digest in manifest['sha256'].items():
         if hashlib.sha256((path/name).read_bytes()).hexdigest()!=digest:
             raise ValueError(f'snapshot hash mismatch: {path/name}')
-    rows=[json.loads(s) for s in (path/'control.jsonl').read_text().splitlines()]
+    rows=[json.loads(s) for s in (path/'control.jsonl').read_text(encoding='utf-8').splitlines()]
     base=rows[0]['host_ns']
     t=(np.array([r['host_ns'] for r in rows])-base)/1e9
     pose=np.array([[r[k] for k in ('x_cmd_m','y_cmd_m','z_cmd_m','rx_cmd_rad','ry_cmd_rad','rz_cmd_rad')] for r in rows])
-    with (path/'actual_tcp.csv').open() as stream:
+    with (path/'actual_tcp.csv').open(encoding='utf-8') as stream:
         actual=[r for r in csv.DictReader(stream) if r['valid']=='true']
     at=(np.array([(int(r['request_start_ns'])+int(r['request_end_ns']))/2 for r in actual])-base)/1e9
     ap=np.array([[float(r[k]) for k in ('x_m','y_m','z_m','rx_rad','ry_rad','rz_rad')] for r in actual])
-    with (path/'sensor.csv').open() as stream:
+    with (path/'sensor.csv').open(encoding='utf-8') as stream:
         sensor=list(csv.DictReader(stream))
     phase=np.array([r['phase'] for r in rows])
     measured=np.array([r['a_control_uT'] for r in rows])
     plan=StrokePlan.load(path/'strokeplan.npz')
-    resolved=json.loads((path/'resolved.json').read_text())
+    resolved=json.loads((path/'resolved.json').read_text(encoding='utf-8'))
     limit=resolved['control']['max_correction_mm']
     segments=[]
     metrics=[]
@@ -87,7 +87,7 @@ def load_run(path):
     report=dict(run_dir=str(path.resolve()),run_id=manifest['run_id'],status=manifest['status'],
         snapshot_hashes_verified=True,control=resolved['control'],
         sensor_rows=len(sensor),sensor_valid_counts=valid_labels,
-        tcp_capture=json.loads((path/'actual_tcp_meta.json').read_text()),
+        tcp_capture=json.loads((path/'actual_tcp_meta.json').read_text(encoding='utf-8')),
         baseline=manifest['baseline'],nominal_duration_s=float(rows[-1]['t_s']),
         max_tick_lateness_ms=float(max(r['lateness_s'] for r in rows)*1000),
         p99_tick_lateness_ms=float(np.percentile([r['lateness_s'] for r in rows],99)*1000),
@@ -96,9 +96,9 @@ def load_run(path):
         final_hold_response_mean_uT=float(measured[phase=='hold'].mean()),
         all_writing=error_metrics(np.concatenate([s['g']-s['ref'] for s in segments])),strokes=metrics)
     return dict(path=path,plan=plan,report=report,segments=segments,t=t,phase=phase,g=measured,
-                ff=json.loads((path/'feedforward.json').read_text()),
-                setup=json.loads((path/'settings.json').read_text()),
-                entry=json.loads((path/'entry_profile.json').read_text()))
+                ff=json.loads((path/'feedforward.json').read_text(encoding='utf-8')),
+                setup=json.loads((path/'settings.json').read_text(encoding='utf-8')),
+                entry=json.loads((path/'entry_profile.json').read_text(encoding='utf-8')))
 
 
 def compare(first,second,output):
@@ -159,7 +159,7 @@ def compare(first,second,output):
     fig.savefig(output/'tracking_comparison.png',dpi=160)
     entryfig.savefig(output/'entry_comparison.png',dpi=160)
     plt.close(fig);plt.close(entryfig)
-    (output/'comparison.json').write_text(json.dumps(comparison,ensure_ascii=False,indent=2)+'\n')
+    (output/'comparison.json').write_text(json.dumps(comparison,ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
     return comparison
 
 

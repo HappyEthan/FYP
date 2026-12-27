@@ -19,7 +19,7 @@ def load(folder):
         jf = csv.replace(".csv", ".json")
         if not os.path.exists(jf):
             continue
-        j = json.load(open(jf))
+        j = json.load(open(jf, encoding='utf-8'))
         if j.get("valid") is False:
             continue
         d = np.genfromtxt(csv, delimiter=",", names=True)

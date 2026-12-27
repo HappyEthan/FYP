@@ -201,7 +201,7 @@ def main() -> None:
         label = f"strokeplan_p_{profile}" if args.control_mode == "p" else f"strokeplan_{profile}"
         folders = []
         for path in args.run_dir.glob("*/manifest.json"):
-            resolved = json.loads((path.parent / "resolved.json").read_text())
+            resolved = json.loads((path.parent / "resolved.json").read_text(encoding='utf-8'))
             control = resolved["control"]
             if resolved["run_label"] != label:
                 continue

@@ -8,7 +8,7 @@ dependencies = ["numpy", "pillow", "matplotlib", "mujoco"]
 monitor = ["pyqtgraph>=0.13", "PyQt5>=5.15", "pyserial>=3.5", "websocket-client>=1.7"]
 pen-monitor = ["numpy>=1.25,<3", "pyqtgraph>=0.14,<0.15", "PySide6-Essentials>=6.8,<7", "pyserial==3.5"]
 windows = ["tzdata>=2024.1", "portalocker>=2.8"]
-test = ["pytest>=8", "pytest-qt>=4"]
+test = ["pytest>=8", "pytest-qt>=4", "wheel>=0.42"]
 
 [build-system]
 requires = ["setuptools>=61"]
@@ -23,3 +23,4 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-v"
+pythonpath = ["src", "."]

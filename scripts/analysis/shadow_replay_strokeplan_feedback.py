@@ -21,7 +21,7 @@ from brushbot.planning.target_strokeplan import StrokePlan
 
 def replay_run(run_dir: Path):
     run_dir = Path(run_dir)
-    manifest = json.loads((run_dir/'manifest.json').read_text())
+    manifest = json.loads((run_dir/'manifest.json').read_text(encoding='utf-8'))
     if manifest['status'] != 'completed':
         raise ValueError('shadow replay requires a completed source run')
     resolved_bytes = (run_dir/'resolved.json').read_bytes()
@@ -47,7 +47,7 @@ def replay_run(run_dir: Path):
                 raise ValueError('stored timeline differs from current compiler: ' + key)
         if not np.array_equal(stored['phase'], current['phase']):
             raise ValueError('stored phases differ from current compiler')
-    original = [json.loads(line) for line in (run_dir/'control.jsonl').read_text().splitlines()]
+    original = [json.loads(line) for line in (run_dir/'control.jsonl').read_text(encoding='utf-8').splitlines()]
     observations = {}
     for row in original:
         tick = round(float(row['t_s'])/.02)
@@ -130,13 +130,13 @@ def main(argv=None):
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)
     runs = sorted(p for p in args.run_day.iterdir() if (p/'manifest.json').is_file()
-                  and json.loads((p/'manifest.json').read_text()).get('status') == 'completed')
+                  and json.loads((p/'manifest.json').read_text(encoding='utf-8')).get('status') == 'completed')
     if not runs:
         parser.error('no completed runs found')
     results = [replay_run(path) for path in runs]
     args.output.mkdir(parents=True, exist_ok=False)
     for (summary, rows), path in zip(results, runs):
-        with (args.output/(path.name+'.csv')).open('x', newline='') as stream:
+        with (args.output/(path.name+'.csv')).open('x', encoding='utf-8', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
             writer.writeheader()
             writer.writerows(rows)
@@ -149,7 +149,7 @@ def main(argv=None):
                           'estimate closed-loop tracking improvement.',
         'runs': [summary for summary, _ in results],
     }
-    (args.output/'summary.json').write_text(json.dumps(payload, indent=2)+'\n')
+    (args.output/'summary.json').write_text(json.dumps(payload, indent=2)+'\n', encoding='utf-8')
     print(f'{len(results)} shadow replays: boundary valid; output: {args.output}')
     return 0
 

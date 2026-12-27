@@ -446,14 +446,14 @@ python -m brushbot.monitor
 <a id="source-3-验证"></a>
 ### 验证
 
-新增 `tests/test_monitor_window.py`，使用真实 Qt 控件、合成源、Recorder 与预设文件，仅替换文件/命名对话框以便无人值守。覆盖未连接状态、合成录制与原始数值保持、显示参数、笔记本尺寸、标定与预设往返、回放暂停/重播/断开。
+新增 `tests/monitor/test_monitor_window.py`，使用真实 Qt 控件、合成源、Recorder 与预设文件，仅替换文件/命名对话框以便无人值守。覆盖未连接状态、合成录制与原始数值保持、显示参数、笔记本尺寸、标定与预设往返、回放暂停/重播/断开。
 
 改版前新增交互检查复现了 3 个失败：无连接按钮未禁用、合成录制入口隐藏、窄窗口关键按钮不可见。另单独复现标定时录制按钮仍可用后修正。
 
 相关回归命令：
 
 ```bash
-PYTHONPATH=src QT_QPA_PLATFORM=offscreen python -m pytest tests/test_monitor_window.py tests/test_filter.py tests/test_compare_filters.py tests/test_monitor_core.py tests/test_monitor_contracts.py tests/test_monitor_sources.py tests/test_monitor_recorder.py tests/test_monitor_normconfig.py -q
+PYTHONPATH=src QT_QPA_PLATFORM=offscreen python -m pytest tests/monitor/test_monitor_window.py tests/core/test_filter.py tests/scripts/analysis/test_compare_filters.py tests/monitor/test_monitor_core.py tests/monitor/test_monitor_contracts.py tests/monitor/test_monitor_sources.py tests/monitor/test_monitor_recorder.py tests/test_monitor_normconfig.py -q
 ```
 
 最终相关回归结果：105 passed，4.70 s。`python scripts/check_docs_layout.py` 和 `git diff --check` 均通过。
@@ -581,7 +581,7 @@ GUI 的 X 增益、负 Y 增益和边界钳位会改变显示几何；各轴 One
 <a id="source-4-五本次验证与待办"></a>
 ### 五、本次验证与待办
 
-相关检查：`PYTHONPATH=src python -m pytest tests/test_filter.py tests/test_compare_filters.py tests/test_monitor_core.py tests/test_monitor_contracts.py tests/test_monitor_sources.py tests/test_monitor_recorder.py tests/test_monitor_normconfig.py -q`，99 passed，4.27 s。
+相关检查：`PYTHONPATH=src python -m pytest tests/core/test_filter.py tests/scripts/analysis/test_compare_filters.py tests/monitor/test_monitor_core.py tests/monitor/test_monitor_contracts.py tests/monitor/test_monitor_sources.py tests/monitor/test_monitor_recorder.py tests/test_monitor_normconfig.py -q`，99 passed，4.27 s。
 
 V0 idle 复算（同一整段标准差口径，µT）：raw 6.935155；EMA .3 3.306521；Butterworth 8 Hz 3.292758；OneEuro .5/.03 2.674491。仅代表该裸态记录，不证明装配态性能。
 

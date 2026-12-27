@@ -16,7 +16,7 @@
 
 挤压百分比是与显示量程相关的相对指示，不能换算为牛顿。笔杆在纸面上的位置固定。模拟模式按动作节奏演示提笔高度，硬件模式仅区分接触和悬空，未测量真实高度或纸面 XY 轨迹。三组演示由数学模型生成，不属于实测数据。
 
-运行 `python -m pytest -q -o pythonpath=src tests/test_pen_monitor.py tests/test_pen_studio.py` 可验证原有功能和新版窗口。以下保留 0.18.4 的安装、接线和校准说明，其中罗盘和复位按钮的描述对应原版布局。
+运行 `python -m pytest -q -o pythonpath=src tests/pen_monitor/test_pen_monitor.py tests/pen_monitor/test_pen_studio.py` 可验证原有功能和新版窗口。以下保留 0.18.4 的安装、接线和校准说明，其中罗盘和复位按钮的描述对应原版布局。
 
 适用于 11 × 40 mm 四层笔杆板和双 MLX90393、LSM6DSOX 组合。电脑通过 USB 读数。**拿到已经烧好固件的笔，直接安装桌面端即可。** 仅在换板或需要恢复固件时参阅[编译、烧录及串口协议](../../../firmware/pen_strip_teammate/README.md)。
 
@@ -25,9 +25,9 @@
 准备 Git 和 64 位 Python 3.13。下面的命令只取 PenScope 所需的源码及测试目录，省去大型硬件文件。已有本分支完整副本时，直接在仓库根目录执行对应系统的安装命令。
 
 ```sh
-git clone --depth 1 --single-branch --branch codex/penscope-handoff --filter=blob:none --sparse https://github.com/HappyEthan/FYP.git FYP-PenScope
+git clone --depth 1 --single-branch --branch refactor/project-structure --filter=blob:none --sparse https://github.com/HappyEthan/FYP.git FYP-PenScope
 cd FYP-PenScope
-git sparse-checkout set src/brushbot/pen_monitor src/brushbot/simulation/tactile firmware/pen_strip_teammate scripts tests
+git sparse-checkout set src/brushbot/pen_monitor src/brushbot/simulation/tactile apps/penscope firmware/pen_strip_teammate scripts tests
 ```
 
 **Windows · PowerShell**
@@ -111,15 +111,15 @@ python3.13 -m venv .venv-pen-monitor
 | --- | --- |
 | [core.py](core.py) · [field.py](field.py) | 快照解析、重力姿态、均值校准和地磁补偿 |
 | [window.py](window.py) · [recording.py](recording.py) | 串口、回放、界面及手动采集 |
-| [widgets.py](widgets.py) · [paper.py](paper.py) | 罗盘、整笔模型与纸面接触，复用 [antenna_model.py](../tactile/antenna_model.py) 的弯曲计算 |
+| [widgets.py](widgets.py) · [paper.py](paper.py) | 罗盘、整笔模型与纸面接触，复用 [antenna_model.py](../simulation/tactile/antenna_model.py) 的弯曲计算 |
 
 补偿使用 `ΔB = (P − P₀) − Rz(ε) M₀ (H − H₀)`。P 是笔头磁场，H 是板载磁场，M₀ 将板载坐标变为 `(Hy, −Hz, −Hx)`。前两姿态拟合安装偏角 ε，第三姿态检验预测残差。
 
-在虚拟环境安装 `pytest` 后，从根目录运行[离线测试](../../../tests/test_pen_monitor.py)。测试使用模拟数据和离屏 Qt，不需连接实物。
+在虚拟环境安装 `pytest` 后，从根目录运行[离线测试](../../../tests/pen_monitor/test_pen_monitor.py)。测试使用模拟数据和离屏 Qt，不需连接实物。
 
 ```sh
 .venv-pen-monitor/bin/python -m pip install pytest
-.venv-pen-monitor/bin/python -m pytest -q -o pythonpath=src tests/test_pen_monitor.py
+.venv-pen-monitor/bin/python -m pytest -q -o pythonpath=src tests/pen_monitor/test_pen_monitor.py
 ```
 
 Windows 将两行开头换成 `.\.venv-pen-monitor\Scripts\python.exe`。macOS 如需本机应用，安装 `pyinstaller` 后执行 `sh apps/penscope/launchers/build_pen_monitor_app.sh`，输出到 `output/pen_monitor/PenScope.app`。该构建未做 Apple 开发者签名和公证。

@@ -84,7 +84,7 @@ def generate(output=OUTPUT, *, source=SOURCE, entry_reverse_mm=5.):
              orientation_source='15 degree tilt along 1 mm Gaussian-smoothed XY tangent; Rz(h) Ry(15) Rz(-h)',
              time_source='local arclength retiming for linear and angular rate/acceleration limits',
              source_target_sha256=hashlib.sha256((source/'character.npz').read_bytes()).hexdigest()))
-    table,setup,pi=[json.loads((source/n).read_text()) for n in ['feedforward.json','settings.json','pi_profile.json']]
+    table,setup,pi=[json.loads((source/n).read_text(encoding='utf-8')) for n in ['feedforward.json','settings.json','pi_profile.json']]
     setup.update(max_xy_speed_mm_s=80.,max_z_speed_mm_s=60.,return_speed_mm_s=80.)
     entry=dict(CHARACTER_ENTRY, entry_reverse_mm=entry_reverse_mm)
     table.update(approved=False,transient_approved=False,approval_scope=output.name+': offline candidate',
@@ -109,7 +109,7 @@ def generate(output=OUTPUT, *, source=SOURCE, entry_reverse_mm=5.):
               artifact_role='derived_nominal_trajectory_not_feedback_commands')
     for name,value in [('feedforward.json',table),('settings.json',setup),('pi_profile.json',pi),
                        ('entry_profile.json',entry),('protocol.json',report)]:
-        (output/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
+        (output/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
     return report
 
 

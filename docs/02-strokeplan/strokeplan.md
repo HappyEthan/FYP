@@ -97,6 +97,6 @@ StrokePlan（XY、时间、磁目标、可选姿态）
 | 合成目标 | [`scripts/generate_strokeplan.py`](../../scripts/generate_strokeplan.py)、[`scripts/planning/generate_strokeplan_suite.py`](../../scripts/planning/generate_strokeplan_suite.py) |
 | 前馈与编译 | [`src/brushbot/planning/feedforward.py`](../../src/brushbot/planning/feedforward.py)、[`src/brushbot/planning/strokeplan_compile.py`](../../src/brushbot/planning/strokeplan_compile.py) |
 | 录制执行与 P 反馈 | [`scripts/run_strokeplan_experiment.py`](../../scripts/run_strokeplan_experiment.py)、[`src/brushbot/experiments/strokeplan_execution.py`](../../src/brushbot/experiments/strokeplan_execution.py)、[`src/brushbot/experiments/strokeplan_feedback.py`](../../src/brushbot/experiments/strokeplan_feedback.py) |
-| 目标契约测试 | [`tests/test_target_strokeplan.py`](../../tests/test_target_strokeplan.py) |
+| 目标契约测试 | [`tests/planning/test_target_strokeplan.py`](../../tests/planning/test_target_strokeplan.py) |
 
 其他名称中含 `strokeplan` 的实验脚本可能仍读取旧格式，不能仅凭文件名认定它使用现行契约。代码支持范围与真机验证结论应分别陈述。

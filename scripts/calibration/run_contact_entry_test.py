@@ -95,7 +95,7 @@ def planned_timing(compiled, setup):
 def write_json(path, value):
     path = Path(path)
     temporary = path.with_suffix(path.suffix+'.tmp')
-    temporary.write_text(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
+    temporary.write_text(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n', encoding='utf-8')
     temporary.replace(path)
 
 
@@ -177,7 +177,7 @@ class ContactRecorder(DatedLadderRecorder):
         path = self.run_dir/'contact_metrics.json'
         if not path.exists():
             source = self.run_dir/'control.jsonl'
-            rows = [json.loads(line) for line in source.read_text().splitlines()]
+            rows = [json.loads(line) for line in source.read_text(encoding='utf-8').splitlines()]
             metrics = summarize_rows(rows,self._trial,status=self._manifest['status'])
             metrics.update(run_id=self.run_id,source_control_sha256=hashlib.sha256(source.read_bytes()).hexdigest())
             write_json(path,metrics)
@@ -268,7 +268,7 @@ def result_record(trial,engine=None,*,execution_ok=False,reason=''):
         last_deadline_recovery=snapshot.get('last_deadline_recovery'))
     if folder:
         try:
-            record['metrics'] = json.loads((folder/'contact_metrics.json').read_text())
+            record['metrics'] = json.loads((folder/'contact_metrics.json').read_text(encoding='utf-8'))
         except (OSError,ValueError) as exc:
             record.update(metrics_error=f'{type(exc).__name__}: {exc}',execution_ok=False)
     return record
@@ -276,7 +276,7 @@ def result_record(trial,engine=None,*,execution_ok=False,reason=''):
 
 def analyze_batch(path):
     path = Path(path)
-    batch = json.loads(path.read_text())
+    batch = json.loads(path.read_text(encoding='utf-8'))
     if batch.get('entry_policy') not in {ENTRY_POLICY, LEGACY_ENTRY_POLICY}:
         raise ValueError('not a contact-entry-test batch')
     records = []
@@ -284,7 +284,7 @@ def analyze_batch(path):
         record = copy.deepcopy(record)
         if record.get('run_dir') and record.get('execution_ok',True):
             folder = Path(record['run_dir'])
-            metrics = json.loads((folder/'contact_metrics.json').read_text())
+            metrics = json.loads((folder/'contact_metrics.json').read_text(encoding='utf-8'))
             if hashlib.sha256((folder/'control.jsonl').read_bytes()).hexdigest() != metrics['source_control_sha256']:
                 raise ValueError('control source changed: '+str(folder))
             record['metrics'] = metrics

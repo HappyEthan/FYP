@@ -171,8 +171,8 @@ def main():
             parser.error('V3 requires independent --feedforward and --settings files')
         try:
             plan = TargetPlan.load(args.plan)
-            table = json.loads(args.feedforward.read_text())
-            setup = json.loads(args.settings.read_text())
+            table = json.loads(args.feedforward.read_text(encoding='utf-8'))
+            setup = json.loads(args.settings.read_text(encoding='utf-8'))
             poses, phases = compile_target_plan(plan, table, setup, dt_s=DT)
             if args.execute:
                 require_execution_approval(table, setup)
@@ -198,12 +198,12 @@ def main():
             trajectory_points=len(poses),hold_points=10,dt_s=DT,
             duration_s=(len(poses)-1)*DT+.2,limitations=LIMITATIONS,
             validation='offline kinematic limits only; not collision clearance or dynamic response validation')
-        with args.preview.open('x', newline='') as f:
+        with args.preview.open('x', encoding='utf-8', newline='') as f:
             writer = csv.writer(f)
             writer.writerow(['t_s','phase','x_mm','y_mm','z_mm','rx_deg','ry_deg','rz_deg'])
             for i,(pose,phase) in enumerate(zip(poses,phases)):
                 writer.writerow([i*DT,phase,*pose[:3]*1000,*np.rad2deg(pose[3:])])
-        with report_path.open('x') as f:
+        with report_path.open('x', encoding='utf-8') as f:
             json.dump(report,f,indent=2,ensure_ascii=False,allow_nan=False)
             f.write('\n')
     if not args.execute:

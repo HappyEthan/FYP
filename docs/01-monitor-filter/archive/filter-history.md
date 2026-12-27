@@ -118,7 +118,7 @@ class OneEuroFilter:
 并给出：**推荐滤波器 + 参数 + 选型理由 + 装配态重跑指令**。
 
 <a id="source-1-6-测试teststestfilterpy新建"></a>
-### 6. 测试（`tests/test_filter.py`，新建）
+### 6. 测试（`tests/core/test_filter.py`，新建）
 
 - 阶跃响应：稳态收敛到终值 ±5% 以内，收敛时间与解析预期一致。
 - 批量 (N,3) 与逐样本 (3,)×N 输出逐位一致。
@@ -608,7 +608,7 @@ tests/
 1. **先測裝配態 E0**（最高優先級）：裸態數字之後的一切推導都依賴這一步。沒有裝配態 σ_ΔB，濾波器設計只是紙上作業。
 2. **在 `src/brushbot/` 下新建 `filter.py`**，實現 2 階 Butterworth biquad。用 `np.array` 存狀態，零外部依賴。
 3. **用 V0 idle 數據跑量化對比**：EMA (α=0.3) vs IIR (fc=8 Hz) 的噪聲衰減和相位滯後。
-4. **寫 `tests/test_filter.py`**：覆蓋單樣本/批量/步階響應/reset。
+4. **寫 `tests/core/test_filter.py`**：覆蓋單樣本/批量/步階響應/reset。
 5. **掛入 ZController**：在 `step()` 中加一個可選的 filter 參數，默認 `None`（不啟用）。Phase 1 再默認啟用。
 
 ---
@@ -641,7 +641,7 @@ tests/
 ### 1. 跑测试（20 个新增测试 + 全量回归）
 
 ```bash
-cd /home/ethan/FYP && python -m pytest tests/test_filter.py tests/test_compare_filters.py -v
+cd /home/ethan/FYP && python -m pytest tests/core/test_filter.py tests/scripts/analysis/test_compare_filters.py -v
 ```
 
 预期：`31 passed`（ButterworthFilter 11 + OneEuroFilter 9 + 指标函数 11），全绿。

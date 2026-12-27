@@ -23,7 +23,7 @@ COMMON_WAIT = np.array([-.15, .5, .07, 0., math.radians(15), 0.])
 def write_json(path, value):
     path = Path(path)
     temporary = path.with_suffix(path.suffix+'.tmp')
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False)+'\n')
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False)+'\n', encoding='utf-8')
     temporary.replace(path)
 
 

@@ -56,7 +56,7 @@ def generate(output=OUTPUT):
                    np.interp(s, old_third.s, old_third.g_target))
     plan.strokes[2] = directional_stroke(third)
     adjustments = []
-    table = json.loads((SOURCE/'feedforward.json').read_text())
+    table = json.loads((SOURCE/'feedforward.json').read_text(encoding='utf-8'))
     for i in (0, 2, 3):
         st = plan.strokes[i]
         arc_mm = np.r_[0., np.cumsum(np.linalg.norm(np.diff(st.xy,axis=0),axis=1))]*1000
@@ -79,9 +79,9 @@ def generate(output=OUTPUT):
         g_target_source='synthetic revision from recorded V5: strokes 1/3/4 start at 100 uT with 15 mm smooth blend; strokes 1/4 add 12 uT in body with endpoint taper',
         refinement_evidence_run='20260925T120715.997281Z-823a7e',
     )
-    setup = json.loads((SOURCE/'settings.json').read_text())
-    entry = json.loads((SOURCE/'entry_profile.json').read_text())
-    control = json.loads((SOURCE/'resolved.json').read_text())['control']
+    setup = json.loads((SOURCE/'settings.json').read_text(encoding='utf-8'))
+    entry = json.loads((SOURCE/'entry_profile.json').read_text(encoding='utf-8'))
+    control = json.loads((SOURCE/'resolved.json').read_text(encoding='utf-8'))['control']
     pi = {k:control[k] for k in ('kp','ki','max_correction_mm','max_correction_speed_mm_s',
                                 'max_correction_accel_mm_s2','taper_ticks','integral_limit_mm','anti_windup')}
     pi['ki'] = 0.1  # User-selected gain for the refined character trial.
@@ -107,7 +107,7 @@ def generate(output=OUTPUT):
              artifact_role='derived_nominal_trajectory_not_feedback_commands')
     for name,value in [('feedforward.json',table),('settings.json',setup),('pi_profile.json',pi),
                        ('entry_profile.json',entry),('protocol.json',report)]:
-        (output/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
+        (output/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
     return report
 
 

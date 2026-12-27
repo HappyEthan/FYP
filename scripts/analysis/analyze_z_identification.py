@@ -25,7 +25,7 @@ def analyze(folders, output):
     curves = []
     for summary, rows in loaded:
         sid = summary['run_id']
-        (output/(sid+'.json')).write_text(json.dumps(summary, indent=2, ensure_ascii=False)+'\n')
+        (output/(sid+'.json')).write_text(json.dumps(summary, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
         t = (np.array([r['host_ns'] for r in rows])-rows[0]['host_ns'])/1e9
         fig, axes = plt.subplots(3, 1, figsize=(12, 9), sharex=True, layout='constrained')
         axes[0].plot(t, [r['z_cmd_m']*1000 for r in rows], label='command Z')
@@ -33,7 +33,7 @@ def analyze(folders, output):
         axes[2].plot(t, [r['a_control_uT'] for r in rows], label='measured EMA |dBxy|')
         folder = Path(summary['run_directory'])
         if (folder/'actual_tcp.csv').exists():
-            with (folder/'actual_tcp.csv').open() as stream:
+            with (folder/'actual_tcp.csv').open(encoding='utf-8') as stream:
                 tcp = [p for p in csv.DictReader(stream) if p['valid'] == 'true']
             if tcp:
                 times = np.array([(int(p['request_start_ns'])+int(p['request_end_ns']))/2 for p in tcp])
@@ -68,7 +68,7 @@ def analyze(folders, output):
                                 quality_flags=';'.join(step['quality_flags'])))
     for name, data in [('transition_metrics.csv', metrics), ('sweep_curves.csv', curves)]:
         if data:
-            with (output/name).open('x', newline='') as stream:
+            with (output/name).open('x', encoding='utf-8', newline='') as stream:
                 writer = csv.DictWriter(stream, fieldnames=list(data[0]))
                 writer.writeheader()
                 writer.writerows(data)
@@ -76,7 +76,7 @@ def analyze(folders, output):
     index = {'runs': [s for s, _ in loaded], 'interpretation':
              'Compare only matching profiles and installation conditions; order is an explicit condition. '
              'Per-run estimates retain quality flags. Synthetic runs are not hardware evidence.'}
-    (output/'comparison.json').write_text(json.dumps(index, indent=2, ensure_ascii=False)+'\n')
+    (output/'comparison.json').write_text(json.dumps(index, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
     return output
 
 

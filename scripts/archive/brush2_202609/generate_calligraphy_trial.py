@@ -171,7 +171,7 @@ def generate(output: Path, *, source_dir=SOURCE, size_mm=180., speed_mm_s=10.):
                  artifact_role='derived_nominal_trajectory_not_feedback_commands')
     for name, value in [('feedforward.json',table),('settings.json',setup),
                         ('pi_profile.json',pi),('entry_profile.json',entry),('protocol.json',report)]:
-        (output/name).write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n')
+        (output/name).write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     return report
 
 

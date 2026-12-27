@@ -115,7 +115,7 @@ class TickLog:
                 "max_jitter_s": jitter, "abort": self._abort}
 
     def save(self, path) -> None:
-        with open(path, "w") as f:
+        with open(path, "w", encoding='utf-8') as f:
             f.write(",".join(self.COLUMNS) + "\n")
             for r in self._rows:
                 f.write(",".join(

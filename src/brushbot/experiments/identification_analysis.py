@@ -53,8 +53,8 @@ def fit_response(time_s, depth_mm, magnetic_uT):
 
 def summarize_run(folder):
     folder = Path(folder)
-    manifest = json.loads((folder/'manifest.json').read_text())
-    spec = json.loads((folder/'resolved.json').read_text())
+    manifest = json.loads((folder/'manifest.json').read_text(encoding='utf-8'))
+    spec = json.loads((folder/'resolved.json').read_text(encoding='utf-8'))
     if spec.get('control', {}).get('mode') != 'identification':
         raise ValueError('not a Z identification run')
     if manifest['status'] != 'completed':
@@ -65,8 +65,8 @@ def summarize_run(folder):
         if name in manifest['sha256'] and digest != manifest['sha256'][name]:
             raise ValueError('snapshot hash mismatch: '+name)
         hashes[name] = digest
-    segments = json.loads((folder/'segments.json').read_text())
-    records = [json.loads(line) for line in (folder/'control.jsonl').read_text().splitlines()]
+    segments = json.loads((folder/'segments.json').read_text(encoding='utf-8'))
+    records = [json.loads(line) for line in (folder/'control.jsonl').read_text(encoding='utf-8').splitlines()]
     t = np.array([r['host_ns'] for r in records], float)/1e9
     t -= t[0]
     y = np.array([r['a_control_uT'] for r in records])
@@ -159,7 +159,7 @@ def summarize_run(folder):
                                      samples=len(select)))
     tcp = None
     if (folder/'actual_tcp_meta.json').exists():
-        tcp = json.loads((folder/'actual_tcp_meta.json').read_text())
+        tcp = json.loads((folder/'actual_tcp_meta.json').read_text(encoding='utf-8'))
         for name in ['actual_tcp_meta.json', 'actual_tcp.csv']:
             hashes[name] = hashlib.sha256((folder/name).read_bytes()).hexdigest()
     result = dict(run_id=manifest['run_id'], run_directory=str(folder.resolve()),

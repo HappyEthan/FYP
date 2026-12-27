@@ -64,7 +64,7 @@ def generate(output: Path, *, source_dir: Path = SOURCE):
     for name, value in [('feedforward.json', table), ('settings.json', setup),
                         ('entry_profile.json', entry), ('p_profile.json', p),
                         ('pi_profile.json', pi), ('protocol.json', summary)]:
-        (output/name).write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n')
+        (output/name).write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     return summary
 
 

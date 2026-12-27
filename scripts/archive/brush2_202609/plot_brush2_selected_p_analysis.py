@@ -47,12 +47,12 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9,
 
 def load(short_id: str) -> dict:
     matches = [path.parent for path in DAY.glob("*/raw/*/manifest.json")
-               if json.loads(path.read_text())["run_id"].endswith("-" + short_id)]
+               if json.loads(path.read_text(encoding='utf-8'))["run_id"].endswith("-" + short_id)]
     if len(matches) != 1:
         raise ValueError(f"expected one run for {short_id}, got {len(matches)}")
     folder = matches[0]
-    manifest = json.loads((folder / "manifest.json").read_text())
-    resolved = json.loads((folder / "resolved.json").read_text())
+    manifest = json.loads((folder / "manifest.json").read_text(encoding='utf-8'))
+    resolved = json.loads((folder / "resolved.json").read_text(encoding='utf-8'))
     if manifest.get("status") != "completed" or manifest.get("execution_environment") != "hardware":
         raise ValueError(f"incomplete or non-hardware run: {short_id}")
     for name in SNAPSHOTS:
@@ -62,7 +62,7 @@ def load(short_id: str) -> dict:
     control = resolved["control"]
     if not control["enabled"] or control["mode"] != "p" or control["ki"] != 0:
         raise ValueError(f"not a P-only run: {short_id}")
-    with (folder / "control.jsonl").open() as stream:
+    with (folder / "control.jsonl").open(encoding='utf-8') as stream:
         all_rows = [json.loads(line) for line in stream]
     measure = [row for row in all_rows if row["phase"] == "measure_00"]
     if len(measure) != 1011:
@@ -95,7 +95,7 @@ def load(short_id: str) -> dict:
     }
     meta_path = folder / "actual_tcp_meta.json"
     if meta_path.exists():
-        meta = json.loads(meta_path.read_text())
+        meta = json.loads(meta_path.read_text(encoding='utf-8'))
         metrics["actual_tcp_valid_rows"] = meta["valid_samples"]
         if meta["invalid_samples"] or meta["worker_error"]:
             raise ValueError(f"invalid actual TCP stream: {short_id}")
@@ -107,7 +107,7 @@ def load(short_id: str) -> dict:
 
 
 def write_csv(path: Path, records: list[dict]) -> None:
-    with path.open("w", newline="") as stream:
+    with path.open("w", encoding='utf-8', newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(records[0]))
         writer.writeheader()
         writer.writerows(records)
@@ -225,7 +225,7 @@ def actual_tcp_summary(run: dict) -> dict:
     rows = run["all_rows"]
     times = [r["host_ns"] for r in rows]
     paired = []
-    with path.open() as stream:
+    with path.open(encoding='utf-8') as stream:
         for pose in csv.DictReader(stream):
             if pose["valid"] != "true":
                 continue
@@ -261,8 +261,8 @@ def replay(source: dict, overrides: dict) -> np.ndarray:
     control = source["resolved"]["control"]
     profile = {k: control[k] for k in PROFILE_KEYS}
     profile.update(overrides)
-    feedback = StrokePlanPFeedback(json.loads((folder / "feedforward.json").read_text()),
-                                   json.loads((folder / "settings.json").read_text()),
+    feedback = StrokePlanPFeedback(json.loads((folder / "feedforward.json").read_text(encoding='utf-8')),
+                                   json.loads((folder / "settings.json").read_text(encoding='utf-8')),
                                    .02, measure_ticks=len(source["measure"]), profile=profile)
     feedback.reset(pose[0])
     measure_tick = 0
@@ -377,7 +377,7 @@ def main() -> None:
         "interpretation": "Descriptive run-level comparison; one repeat except P=0.05. "
                           "Do not infer an optimal gain from these observations alone.",
         "excluded": "Other P runs changed correction limits and are not part of the gain sweep.",
-    }, indent=2) + "\n")
+    }, indent=2) + "\n", encoding='utf-8')
     (limit_dir / "selection.json").write_text(json.dumps({
         "analysis": "Selected measured limit profiles at P=2, plus one-factor command replay",
         "run_ids": list(LIMIT_IDS), "input_sha256": common,
@@ -393,7 +393,7 @@ def main() -> None:
         "replay_interpretation": "Recorded magnetic signal is held fixed. One limit changes at a time; "
                                  "this compares software commands only, not counterfactual "
                                  "magnetic tracking or actual TCP movement.",
-    }, indent=2) + "\n")
+    }, indent=2) + "\n", encoding='utf-8')
     print(f"gain: {gain_dir} ({len(gain)} runs)")
     print(f"limits: {limit_dir} ({len(limits)} measured runs, {len(replay_metrics)} replays)")
 

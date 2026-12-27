@@ -159,7 +159,7 @@ build_plan(demo, calib_z_mm, calib_abs_dB, fc=3.0, M=200, sigma=None) -> StrokeP
 | npz load 时标定指纹与当前表不符 | 由消费方自查（meta 提供指纹），本期不强制 |
 
 <a id="source-2-5-测试策略teststeststrokeplanpy--teststestdemopipelinepy"></a>
-### 5. 测试策略（tests/test_strokeplan.py + tests/test_demo_pipeline.py）
+### 5. 测试策略（tests/planning/test_strokeplan.py + tests/legacy/test_demo_pipeline.py）
 
 - **strokeplan**：npz 往返逐字段相等；`to_waypoints` 结构（悬空进入/抬笔点次序、z 范围合法、总点数 = Σ(M+2)）；`to_gd_series` 长度、悬空段位置、g_d 非负。
 - **pipeline**：合成 3 笔示范 → 切出恰好 3 笔且边界 ±2 拍；**变速不变性**（同一真值、两种速度剖面 → 恢复差 RMS ≤ 1 µT）；恢复精度（≤ 3 µT）；饱和保护与 meta 计数；三条报错路径（缺列/NaN/首段不静）各一测。
@@ -172,9 +172,9 @@ build_plan(demo, calib_z_mm, calib_abs_dB, fc=3.0, M=200, sigma=None) -> StrokeP
 | # | 问题 | 判据 | 实测 |
 |---|---|---|---|
 | Q1 | 带噪变速录音里恢复的 g_press(s) 离真值多远？ | 逐笔 RMS ≤ 3 µT（≈零相位滤波残噪水平，量程 200 µT 的 1.5%） | 2.70 / 2.06 / 2.41 µT（≤3 ✓） |
-| Q2 | 匀速 vs 变速示范的恢复结果差多少？ | 单测（fc=10 弱滤波，隔离耦合）互差 RMS ≤ 1 µT——纯考弧长重参数化；全管线 fc=3 的 E2E 互差**如实报告**（含"时域滤波×速度"固有耦合，预期 ~2–3 µT，sanity 上限 3.5 µT）（2026-07-31 实施期修订，见 §8.5） | 单测（fc=10）0.37 / 0.40 µT（≤1 ✓，见 `tests/test_demo_pipeline.py::test_speed_invariance`）；全管线 fc=3 E2E 互差 2.57 / 1.68 / 2.26 µT（如实报告，落在预测的 ~2–3 µT 耦合带，sanity ≤3.5 ✓） |
+| Q2 | 匀速 vs 变速示范的恢复结果差多少？ | 单测（fc=10 弱滤波，隔离耦合）互差 RMS ≤ 1 µT——纯考弧长重参数化；全管线 fc=3 的 E2E 互差**如实报告**（含"时域滤波×速度"固有耦合，预期 ~2–3 µT，sanity 上限 3.5 µT）（2026-07-31 实施期修订，见 §8.5） | 单测（fc=10）0.37 / 0.40 µT（≤1 ✓，见 `tests/legacy/test_demo_pipeline.py::test_speed_invariance`）；全管线 fc=3 E2E 互差 2.57 / 1.68 / 2.26 µT（如实报告，落在预测的 ~2–3 µT 耦合带，sanity ≤3.5 ✓） |
 | Q3 | 管线产出目标喂两臂，calib×0.8 下各偏多少？ | 闭环 RMS < 开环 RMS，方向与层 2 结论一致 | 开环 17.57% vs 闭环 10.60%（closed < open ✓，方向与 Phase 1 层 2 一致） |
-| Q4 | to_waypoints 能否被 B1 链路原样消费？ | OpenLoopController 实际驱动通过 | 通过（`tests/test_strokeplan.py::test_waypoints_drive_openloop_controller`） |
+| Q4 | to_waypoints 能否被 B1 链路原样消费？ | OpenLoopController 实际驱动通过 | 通过（`tests/planning/test_strokeplan.py::test_waypoints_drive_openloop_controller`） |
 
 <a id="source-2-7-文件变动"></a>
 ### 7. 文件变动
@@ -185,7 +185,7 @@ build_plan(demo, calib_z_mm, calib_abs_dB, fc=3.0, M=200, sigma=None) -> StrokeP
 | `src/brushbot/legacy/demo_pipeline.py` | **新建** |
 | `src/brushbot/control/z_control.py` | 小改：提取 `calib_lookup_z` 公开函数，ZController 委托 |
 | `scripts/synth_demo.py` / `scripts/demo_target_pipeline.py` | **新建** |
-| `tests/test_strokeplan.py` / `tests/test_demo_pipeline.py` | **新建** |
+| `tests/planning/test_strokeplan.py` / `tests/legacy/test_demo_pipeline.py` | **新建** |
 | `pyproject.toml` | 不变（零新依赖） |
 
 <a id="source-2-8-风险与边界"></a>

@@ -7,11 +7,29 @@ not each carry their own ``/dev`` or ``/tmp`` assumptions.
 
 from __future__ import annotations
 
+import io
 import os
 from pathlib import Path
 import sys
 import tempfile
 from collections.abc import Iterable
+
+
+def configure_console(errors: str = "replace") -> None:
+    """Keep CLI output from failing on symbols unsupported by the console.
+
+    Windows consoles may default to a legacy code page (for example GBK) that
+    cannot encode symbols such as ``µ`` or ``mm/s²``.  Replace unencodable
+    characters in the stream instead of aborting the experiment command.
+    """
+
+    for stream in (sys.stdout, sys.stderr):
+        if not hasattr(stream, "reconfigure"):
+            continue
+        try:
+            stream.reconfigure(errors=errors)
+        except (AttributeError, OSError, ValueError, io.UnsupportedOperation):
+            pass
 
 
 def is_windows(platform: str | None = None) -> bool:

@@ -7,7 +7,7 @@
 ## 已核实的状态
 
 - 五页、55 元件、229 引脚、36 命名网络；五份原理图 SHA-256 均与 `easyeda_std/validation_report.json` 一致。
-- 本次运行 `python3 -B hardware/round_sensor_v0/scripts/test_easyeda_checker.py`：4 项通过，包括正常五页和三项断线/短路/USB 标签故障注入。该检查证明导出图与连接清单一致，不验证供电动态或器件模拟行为。
+- 本次运行 `python3 -B archive/hardware/round_sensor_v0/scripts/test_easyeda_checker.py`：4 项通过，包括正常五页和三项断线/短路/USB 标签故障注入。该检查证明导出图与连接清单一致，不验证供电动态或器件模拟行为。
 - `easyeda_std/editor_validation.json` 记录 2026-09-12 在线导入、保存和设计管理器刷新，55 元件、36/36 网络、0 可见错误；本次没有重新读取云端状态。
 - 全部正式 PCB 封装未绑定；没有 PCB 布线、DRC、射频调谐、温升和续航结果。
 
@@ -43,7 +43,7 @@ Espressif 对自供电 USB 的指导给出有效/无效电压区间和拔线后 
 
 ### R4 / P2：现有采集成果可以复用，但“固件只需很小修改”证据不足
 
-证据：`firmware/mlx90393_sensor/mlx90393_sensor.ino:18,195–198` 使用 `0x0E` 和 `Wire.begin(D1,D2)`；`docs/sensor-bringup.md:3–24` 描述的是 XIAO ESP32-C3、GPIO3/4。用户近期说明正在使用 XIAO ESP32S3，两者记录不一致，因此不能宣称已核实当前上机版本。
+证据：`firmware/legacy/mlx90393_sensor/mlx90393_sensor.ino:18,195–198` 使用 `0x0E` 和 `Wire.begin(D1,D2)`；`docs/sensor-bringup.md:3–24` 描述的是 XIAO ESP32-C3、GPIO3/4。用户近期说明正在使用 XIAO ESP32S3，两者记录不一致，因此不能宣称已核实当前上机版本。
 
 SCH-A1 定义 SDA=GPIO1、SCL=GPIO2，MLX90393 地址=0x10、IMU=0x6A。检查到的草图只有 MLX 单传感器采集和 Serial 输出，没有 BLE、IMU 驱动及新板充电/USB 状态管理。板级 D1/D2 名称不能跨开发板直接沿用；应使用明确 GPIO 配置。
 

@@ -58,7 +58,7 @@ status: archived
 
 ## 任务 1：增加无 Z 的版本化目标格式
 
-**Files:** 新建 `src/brushbot/planning/target_strokeplan.py`、`tests/test_target_strokeplan.py`；原 V2 文件仅补充 legacy 说明，不更改数据行为。
+**Files:** 新建 `src/brushbot/planning/target_strokeplan.py`、`tests/planning/test_target_strokeplan.py`；原 V2 文件仅补充 legacy 说明，不更改数据行为。
 
 **Interfaces:**
 
@@ -102,9 +102,9 @@ def test_round_trip_has_no_z(tmp_path):
     assert q.strokes[0].g_target.tolist() == [30., 40.]
 ```
 
-- [ ] 运行 `PYTHONPATH=src python -m pytest tests/test_target_strokeplan.py -q`，确认新能力缺失导致失败。
+- [ ] 运行 `PYTHONPATH=src python -m pytest tests/planning/test_target_strokeplan.py -q`，确认新能力缺失导致失败。
 - [ ] 实现 V3 校验及 NPZ I/O：键为 `format_version/n_strokes/meta_json/sN_s/sN_xy/sN_t/sN_g`，可选姿态独立键。来源、坐标系及磁特征必须明确；归一化 s 从 XY 验证，允许停顿但拒绝整笔长度为零。禁止 Z/前馈数据进入 metadata。
-- [ ] 重跑新测试与 `tests/test_strokeplan.py`，确保 V2 行为未变。
+- [ ] 重跑新测试与 `tests/planning/test_strokeplan.py`，确保 V2 行为未变。
 
 ## 任务 2：独立前馈配置与无数据依赖的目标生成
 
@@ -142,7 +142,7 @@ def test_lookup_rejects_extrapolation(valid_table):
 - [ ] 套件保留渐变、单峰、双峰、平滑多档的目标形状，改为无 Z 生成，不调用编译器或读取 run。所有图改为 XY/目标/时间信息，不画不存在的 Z。
 - [ ] 旧 `generate_measured_strokeplan.py` 的旧 API 保留并标记 legacy；CLI 要求显式 legacy 选择才输出旧混合格式，提示新入口。不删除旧脚本或产物。
 - [ ] 新配置保存到新的输出路径；现场设置仅标记为历史 run 派生建议，不能视为当前现场已验证。
-- [ ] 重跑上述测试和 `tests/test_measured_strokeplan.py`。
+- [ ] 重跑上述测试和 `tests/scripts/legacy/test_measured_strokeplan.py`。
 
 ## 任务 3：执行器接入独立输入并保留离线安全边界
 
@@ -162,7 +162,7 @@ def compile_target_plan(plan, table: dict, settings: dict,
 - [ ] 初版仍限制标定覆盖的 +X 直线。对加减速过渡和停顿明确报告不属于匀速标定有效段，不能把 10 mm/s 的表宣称成任意速度标定；真机批准流程需覆盖这些过渡条件。
 - [ ] CLI 增加 `--feedforward`、`--settings`，V3 缺少任一项即离线报错；V2 要求 `--legacy-v2`，保留原编译行为但不得作为默认路径。默认仅预览；候选表不能通过 `--execute`。
 - [ ] 预览旁保存计划/表/设置的标识、哈希、预检结果及限制说明；避免覆盖。硬件分支继续复用原 TCP/UCS、wait/FSM 检查和原 SI 下发函数，不改变异常停止行为。
-- [ ] 重跑 `tests/test_target_compilation.py`、`tests/test_measured_strokeplan.py`、`tests/test_execute_strokeplan.py` 和适配层测试，全程假机械臂。
+- [ ] 重跑 `tests/test_target_compilation.py`、`tests/scripts/legacy/test_measured_strokeplan.py`、`tests/scripts/legacy/test_execute_strokeplan.py` 和适配层测试，全程假机械臂。
 
 ## 任务 4：离线联调、迁移说明与交接
 

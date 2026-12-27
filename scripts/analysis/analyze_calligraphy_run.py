@@ -16,11 +16,11 @@ import numpy as np
 
 def analyze(run, output):
     run, output = Path(run), Path(output)
-    manifest = json.loads((run/'manifest.json').read_text())
+    manifest = json.loads((run/'manifest.json').read_text(encoding='utf-8'))
     for name, digest in manifest['sha256'].items():
         if hashlib.sha256((run/name).read_bytes()).hexdigest() != digest:
             raise ValueError(f'snapshot hash mismatch: {name}')
-    rows = [json.loads(line) for line in (run/'control.jsonl').read_text().splitlines()]
+    rows = [json.loads(line) for line in (run/'control.jsonl').read_text(encoding='utf-8').splitlines()]
     origin_ns = rows[0]['host_ns']
     t = (np.array([r['host_ns'] for r in rows])-origin_ns)/1e9
     phase = np.array([r['phase'] for r in rows])
@@ -29,14 +29,14 @@ def analyze(run, output):
     target = np.array([np.nan if r['a_ref_uT'] is None else r['a_ref_uT'] for r in rows])
     depth = np.array([r['depth_cmd_m'] for r in rows])*1000
     feedback = np.array([r['depth_fb_m'] for r in rows])*1000
-    with (run/'actual_tcp.csv').open() as stream:
+    with (run/'actual_tcp.csv').open(encoding='utf-8') as stream:
         actual = [r for r in csv.DictReader(stream) if r['valid']=='true']
     ta = (np.array([(int(r['request_start_ns'])+int(r['request_end_ns']))/2 for r in actual])-origin_ns)/1e9
     actual_xyz = np.array([[float(r[k]) for k in ('x_m','y_m','z_m')] for r in actual])*1000
     measure_phases = list(dict.fromkeys(p for p in phase if p.startswith('measure_')))
     report = dict(run_dir=str(run.resolve()), run_id=manifest['run_id'],
                   status=manifest['status'], snapshot_hashes_verified=True,
-                  tcp_capture=json.loads((run/'actual_tcp_meta.json').read_text()),
+                  tcp_capture=json.loads((run/'actual_tcp_meta.json').read_text(encoding='utf-8')),
                   notes=[
                       'Depth is nominal contact Z minus TCP Z, not a measured brush indentation.',
                       'TCP uses asynchronous 10 Hz reads at request midpoint; lag is an empirical fit, not a controller latency measurement.',
@@ -124,7 +124,7 @@ def analyze(run, output):
     ax.set(xlabel='Base X (mm)',ylabel='Base Y (mm)',title='Commanded centerlines and measured TCP\nDashed: reverse entry; dotted: actual TCP; circle: start; cross: end')
     ax.set_aspect('equal');ax.grid(alpha=.2);ax.legend(fontsize=9)
     fig.tight_layout();fig.savefig(output/'xy_connections.png',dpi=160);plt.close(fig)
-    (output/'analysis.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    (output/'analysis.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
     return report
 
 

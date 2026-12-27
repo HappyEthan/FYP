@@ -32,7 +32,7 @@ status: archived
 
 ### Task 1: 数据契约与分段适配
 
-**Files:** `src/brushbot/planning/stroke_templates/{__init__,schema,geometry}.py`; `tests/test_stroke_templates.py`。
+**Files:** `src/brushbot/planning/stroke_templates/{__init__,schema,geometry}.py`; `tests/planning/test_stroke_templates.py`。
 
 **Interfaces:** `validate_annotation`, `build_template`, `validate_template`, `adapt_stroke`。模板以参考宽度为单位；生成结果保留阶段和基线。
 
@@ -42,7 +42,7 @@ status: archived
 
 ### Task 2: 图片标注与宽度
 
-**Files:** `src/brushbot/planning/stroke_templates/{annotations,widths}.py`; `tests/test_stroke_template_annotations.py`。
+**Files:** `src/brushbot/planning/stroke_templates/{annotations,widths}.py`; `tests/planning/test_stroke_template_annotations.py`。
 
 **Interfaces:** `prepare_annotation`, `reference_from_annotation` 消费 Task 1 契约；字库中线只生成未复核先验。
 
@@ -52,7 +52,7 @@ status: archived
 
 ### Task 3: 可修正报告、CLI 与发布
 
-**Files:** `src/brushbot/planning/stroke_templates/{report,bundle}.py`; `scripts/stroke_templates.py`; `tests/test_stroke_template_cli.py`。
+**Files:** `src/brushbot/planning/stroke_templates/{report,bundle}.py`; `scripts/stroke_templates.py`; `tests/scripts/planning/test_stroke_template_cli.py`。
 
 **Interfaces:** prepare/build/fit 子命令消费前两任务；产生可下载标注、模板、几何和 manifest。
 

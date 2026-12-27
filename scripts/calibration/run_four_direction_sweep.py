@@ -77,7 +77,7 @@ def position_at_wait(arm, setup, *, sleep=time.sleep, monotonic=time.monotonic,
             path = Path(record_path)
             path.parent.mkdir(parents=True, exist_ok=True)
             temporary = path.with_suffix('.tmp')
-            temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2, allow_nan=False))
+            temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
             temporary.replace(path)
 
     lower, upper = np.asarray(setup['workspace_min_mm']), np.asarray(setup['workspace_max_mm'])
@@ -257,7 +257,7 @@ def build_stack(*, profile, setup, root, arm, source, clock,
         sensor_reboot = dict(status='requested', method='esp32_software_restart',
             batch_id=batch_id, trial_index=trial_index, trial_count=trial_count,
             started_at=datetime.now().astimezone().isoformat(), record_path=str(path))
-        path.write_text(json.dumps(sensor_reboot, ensure_ascii=False, indent=2)+'\n')
+        path.write_text(json.dumps(sensor_reboot, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
         print('发送 REBOOT；等待板子重新初始化、READY 与新数据（最多15秒）…')
         try:
             sensor_reboot.update(source.reboot())
@@ -268,7 +268,7 @@ def build_stack(*, profile, setup, root, arm, source, clock,
             raise
         finally:
             sensor_reboot['finished_at'] = datetime.now().astimezone().isoformat()
-            path.write_text(json.dumps(sensor_reboot, ensure_ascii=False, indent=2)+'\n')
+            path.write_text(json.dumps(sensor_reboot, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     if auto_position:
         date = datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y-%m-%d')
         attempt = f'{batch_id or "single"}_{trial_index or 1}_{uuid.uuid4().hex}.json'

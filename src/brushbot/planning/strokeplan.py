@@ -131,7 +131,7 @@ class StrokePlan:
         与 to_gd_series 同参数 → 同长度逐拍对齐; 笔内 z = z_surface + interp(z_ff),
         悬空段 = z_surface. 注意: 本序列按 lookup 表在示范支撑点上的取值插值,
         与闭环臂逐拍 lookup(g_d) 在线性标定表下严格等价 (等价锁测试见
-        tests/test_strokeplan.py); 表转非线性时两者分叉, 需显式重新决策."""
+        tests/planning/test_strokeplan.py); 表转非线性时两者分叉, 需显式重新决策."""
         if not self.strokes:
             raise ValueError("StrokePlan 无笔画, 无法生成开环 z 序列")
         durs = self._durations(stroke_duration_s)

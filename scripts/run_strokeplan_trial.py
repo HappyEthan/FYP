@@ -81,7 +81,7 @@ RECORD_ACTUAL_TCP = None
 sys.path.insert(0, str(ROOT / "src"))
 from brushbot.planning.feedforward import require_execution_approval
 from brushbot.experiments.strokeplan_execution import runtime_settings
-from brushbot.core.platform_support import default_serial_port
+from brushbot.core.platform_support import configure_console, default_serial_port
 
 SERIAL_PORT = default_serial_port()
 
@@ -123,8 +123,8 @@ def _command(args, trial, target, *, label, folder, condition, entry=False, exec
 
 
 def _run_character(args, trial):
-    profile = json.loads((trial / "pi_profile.json").read_text()) if args.mode == "pi" else None
-    entry = json.loads((trial / "entry_profile.json").read_text())
+    profile = json.loads((trial / "pi_profile.json").read_text(encoding='utf-8')) if args.mode == "pi" else None
+    entry = json.loads((trial / "entry_profile.json").read_text(encoding='utf-8'))
     if entry.get("mode") == "directional_character":
         target = "character.npz" if args.stroke is None else f"stroke_{args.stroke:02}.npz"
         label = "整字" if args.stroke is None else f"第{args.stroke}笔"
@@ -147,8 +147,8 @@ def _run_character(args, trial):
             return status
     if not args.execute:
         return 0
-    table = json.loads(Path(FEEDFORWARD or trial / "feedforward.json").read_text())
-    setup = json.loads(Path(SETTINGS or trial / "settings.json").read_text())
+    table = json.loads(Path(FEEDFORWARD or trial / "feedforward.json").read_text(encoding='utf-8'))
+    setup = json.loads(Path(SETTINGS or trial / "settings.json").read_text(encoding='utf-8'))
     require_execution_approval(table, setup)
     runtime_settings(setup, hardware=True)
     print("整字自动执行：每笔结束返回等待位，自动开始下一笔并重新采集基线；分别保存记录。")
@@ -192,7 +192,7 @@ def _run_single(args, trial):
     elif args.experiment == "nonlinear":
         target = trial / "hard_160_240.npz"
         if args.mode == "p":
-            profile = json.loads((trial / "p_profile.json").read_text())
+            profile = json.loads((trial / "p_profile.json").read_text(encoding='utf-8'))
             if args.p_dynamics == "smooth":
                 profile.update(max_correction_speed_mm_s=2., max_correction_accel_mm_s2=30., taper_ticks=50)
             if args.kp is not None:
@@ -210,7 +210,7 @@ def _run_single(args, trial):
         label = "nonlinear_hard_" + ("ff" if profile is None else "p") + ("_scan" if args.scan else "")
     elif args.experiment == "short_plateau":
         target = trial / "plateau_160_240_160.npz"
-        profile = json.loads((trial / (args.mode + "_profile.json")).read_text())
+        profile = json.loads((trial / (args.mode + "_profile.json")).read_text(encoding='utf-8'))
         condition = (f"平台160到240回160_{args.mode.upper()}_Kp{profile['kp']:g}_Ki{profile['ki']:g}"
                      f"_总修正{profile['max_correction_mm']:g}mm")
         if args.mode == "pi":
@@ -219,10 +219,10 @@ def _run_single(args, trial):
     else:
         target = trial / "plateau_160_240_160.npz"
         ki = _KI_SEQUENCE[args.step - 1]
-        protocol = json.loads((trial / "protocol.json").read_text())
+        protocol = json.loads((trial / "protocol.json").read_text(encoding='utf-8'))
         if protocol["ki_sequence"] != list(_KI_SEQUENCE):
             raise ValueError("Ki scan protocol sequence differs from the frozen design")
-        profile = json.loads((trial / f"pi_ki_{ki:g}.json").read_text())
+        profile = json.loads((trial / f"pi_ki_{ki:g}.json").read_text(encoding='utf-8'))
         if profile != dict(_KI_FIXED_PROFILE, ki=ki):
             raise ValueError("Ki scan profile differs from the frozen gain or common limits")
         print(f"Ki 参数扫描：第 {args.step}/6 笔，Ki={ki:g}；单笔手动启动。")
@@ -234,6 +234,7 @@ def _run_single(args, trial):
 
 
 def main(argv=None):
+    configure_console()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("strokeplan", nargs="?", help="单笔 FF/P 的 NPZ，相对当前目录；省略时使用顶部 STROKEPLAN")
     parser.add_argument("--experiment", choices=tuple(TRIAL_DIRS), default=EXPERIMENT)

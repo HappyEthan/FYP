@@ -26,7 +26,9 @@ from brushbot.experiments.strokeplan_execution import (
 from brushbot.experiments.tcp_pose_capture import TCPPoseSampler
 from brushbot.planning.feedforward import require_execution_approval
 from brushbot.monitor.sources import SerialSource
-from brushbot.core.platform_support import default_serial_port, runtime_temp_path
+from brushbot.core.platform_support import (
+    configure_console, default_serial_port, runtime_temp_path,
+)
 from brushbot.planning.target_strokeplan import StrokePlan
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,7 +90,7 @@ def build_stack(*, plan, table, setup, artifacts, label, root, arm, source, cloc
         positioning = position_at_wait(arm, setup, record_path=path,
             context=dict(run_label=label, installation_id=setup['installation_id']))
         positioning.update(record_path=str(path), sensor_buffer_reset=source.discard_pending())
-        path.write_text(json.dumps(positioning, ensure_ascii=False, indent=2, allow_nan=False)+'\n')
+        path.write_text(json.dumps(positioning, ensure_ascii=False, indent=2, allow_nan=False)+'\n', encoding='utf-8')
         print('自动定位完成；开始核验等待位并重新采集基线。')
     return engine, hub
 
@@ -171,6 +173,7 @@ def _drive_recorded(engine, hub, *, clock, sleep, live_output_fn):
 
 
 def main(argv=None, *, feedback_profile=None, confirm_execution=None):
+    configure_console()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('plan', type=Path)
     parser.add_argument('--feedforward', type=Path, required=True)

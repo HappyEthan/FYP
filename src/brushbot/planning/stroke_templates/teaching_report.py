@@ -44,7 +44,7 @@ def write_library_report(entries,destination):
         title=(str(category['order'])+' · ' if 'order' in category else '')+category['name']
         text+='<section class="category" id="category-'+html.escape(kind,quote=True)+'"><h2>'+html.escape(title)+f' <small>· {len(group)} 种写法</small></h2><div class="cards">'
         for entry in group:
-            model=json.loads((Path(destination).parent/'templates'/entry['id']/'template.json').read_text())
+            model=json.loads((Path(destination).parent/'templates'/entry['id']/'template.json').read_text(encoding='utf-8'))
             xy=np.asarray(model['references'][0]['xy_px']);a=model['references'][0]['anchors']
             low=xy.min(axis=0);high=xy.max(axis=0);pad=max(float(np.ptp(xy,axis=0).max())*.15,5)
             view=[low[0]-pad,-high[1]-pad,*(high-low+2*pad)]

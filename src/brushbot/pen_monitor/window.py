@@ -113,7 +113,7 @@ class MonitorWindow(QMainWindow):
         self.repaint_timer.timeout.connect(self.present_latest)
         self.repaint_timer.start(16)
         if replay:
-            self.replay_frames = [s for line in Path(replay).read_text().splitlines()
+            self.replay_frames = [s for line in Path(replay).read_text(encoding='utf-8').splitlines()
                                   if (s := parse_sample(line)) is not None]
             if not self.replay_frames:
                 raise ValueError('回放文件没有有效的 20 或 21 列传感器数据')

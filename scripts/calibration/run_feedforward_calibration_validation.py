@@ -21,6 +21,7 @@ from brushbot.experiments.feedforward_calibration_validation import (
     COMMON_WAIT, ValidationEngine, ValidationHub, compile_trial, load_calibration,
     summarize_rows, trial_metadata, write_json,
 )
+from brushbot.core.platform_support import configure_console
 from brushbot.experiments.strokeplan_execution import runtime_settings
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -90,7 +91,7 @@ class ValidationRecorder(DatedLadderRecorder):
         result = super().finish(status, reason)
         metric_path = self.run_dir/'validation_metrics.json'
         if not metric_path.exists():
-            rows = [json.loads(line) for line in (self.run_dir/'control.jsonl').read_text().splitlines()]
+            rows = [json.loads(line) for line in (self.run_dir/'control.jsonl').read_text(encoding='utf-8').splitlines()]
             metrics = summarize_rows(rows, self._trial)
             metrics.update(run_id=self.run_id, run_status=self._manifest['status'])
             write_json(metric_path, metrics)
@@ -146,6 +147,7 @@ def export_preview(folder, trials, compiled, calibration, source_bytes):
 
 
 def main(argv=None):
+    configure_console()
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--execute', action='store_true')
@@ -221,7 +223,7 @@ def main(argv=None):
                 if engine.run_dir:
                     metric_path = Path(engine.run_dir)/'validation_metrics.json'
                     if metric_path.exists():
-                        result['metrics'] = json.loads(metric_path.read_text())
+                        result['metrics'] = json.loads(metric_path.read_text(encoding='utf-8'))
                         metric = result['metrics']['primary']
                         print('本笔中段:', json.dumps({k:metric[k] for k in (
                             'coverage', 'calibrated_median_uT', 'calibrated_rmse_uT_valid_only',

@@ -26,7 +26,7 @@ def build(run_dirs):
     try:
         context={k:setup[k] for k in CONTEXT_KEYS}
         for folder in dirs:
-            current=json.loads((folder/'setup.json').read_text())
+            current=json.loads((folder/'setup.json').read_text(encoding='utf-8'))
             for key in CONTEXT_KEYS:
                 if key=='vertical_rpy_rad':
                     match=np.allclose(context[key],current[key],atol=np.deg2rad(.1),rtol=0)
@@ -55,7 +55,7 @@ def main():
     table,settings=build(args.runs)
     args.output_dir.mkdir(parents=True,exist_ok=False)
     for name,value in [('feedforward.json',table),('settings.json',settings)]:
-        with (args.output_dir/name).open('x') as f:
+        with (args.output_dir/name).open('x', encoding='utf-8') as f:
             json.dump(value,f,indent=2,ensure_ascii=False,allow_nan=False)
             f.write('\n')
     print('Saved independent candidate table and UNVERIFIED settings:',args.output_dir)

@@ -2,13 +2,28 @@
 
 本仓库包含触觉毛笔的传感硬件、采集工具及书写机器人相关代码。当前硬件入口已更新为 **11 × 40 mm 四层笔杆传感板**；圆形板和早期双层方案保留为历史资料。
 
+## 仓库结构
+
+| 路径 | 内容 |
+|---|---|
+| [`apps/penscope/`](apps/penscope/README.md) | PenScope 单文件发布版、启动器、打包脚本、设计与复核报告 |
+| [`src/brushbot/`](src/brushbot/README.md) | 分模块主实现：`core/`、`planning/`、`control/`、`experiments/`、`simulation/`、桌面与展示应用 |
+| [`scripts/`](scripts/README.md) | 按分析、标定、计划、操作、历史和分析工具分类的脚本入口 |
+| [`tests/`](tests/README.md) | 按领域、脚本类别、GUI、浏览器和固件分组的测试 |
+| [`firmware/`](firmware/README.md) | 当前笔杆板/USB 固件与历史固件 |
+| [`hardware/`](hardware/README.md) | 当前板卡与实验平台；历史圆板在 `archive/hardware/` |
+| [`docs/`](docs/README.md) | 八个研究项目的文档导航 |
+| `configs/` | 版本化的实验模板、安装模板和笔画模板 |
+| `runs/`、`outputs/`、`recordings/`、`data/` | 本机采集与生成数据，不进入 Git |
+
 ## PenScope 0.18.4 · 触觉毛笔交接
 
 **拿到笔后先看 [Windows / macOS 安装与第一次试笔](src/brushbot/pen_monitor/README.md)。** 已有配套固件时无需重刷。将 SW1 拨到 USB，用数据线连接，确认三个传感器正常后悬空归零。连接默认 100 Hz，只做预览，按 **开始采集** 才保存数据。
 
-- [桌面端源码](src/brushbot/pen_monitor/)提供三轴曲线、笔锋罗盘、IMU 整笔姿态和纸面挤压预览。换电脑时按指南重新做三姿态标定，地磁补偿参数保存在本机。
-- [长条板 USB 固件](firmware/pen_strip_teammate/README.md)包含 ESP32-S3 引脚、编译烧录步骤和 21 列数据格式。使用这套固件时，桌面端只需要 [PenScope 依赖](apps/penscope/requirements.txt)。
-- [离线测试](tests/test_pen_monitor.py)覆盖数据解析、校准、断流、记录和显示。个人采集数据、设备标定和应用构建产物留在本机。
+- [分模块主实现](src/brushbot/pen_monitor/)提供三轴曲线、笔锋罗盘、IMU 整笔姿态和纸面挤压预览。换电脑时按指南重新做三姿态标定，地磁补偿参数保存在本机。
+- [单文件发布版与启动器](apps/penscope/README.md)：`apps/penscope/` 保存可直接运行的 Python 单文件版、桌面启动器、打包脚本和设计/复核报告；依赖见 [PenScope 依赖](apps/penscope/requirements.txt)。
+- [长条板 USB 固件](firmware/pen_strip_teammate/README.md)包含 ESP32-S3 引脚、编译烧录步骤和 21 列数据格式。
+- [离线测试](tests/pen_monitor/test_pen_monitor.py)覆盖数据解析、校准、断流、记录和显示。个人采集数据、设备标定和应用构建产物留在本机。
 
 ## 当前笔杆板 · 2026-11-05
 
@@ -29,11 +44,12 @@ SW1 强制选择 USB 或电池供电。所选电源接入即上电，缺失时�
 ## 其他项目入口
 
 - [XZ 电机与触觉磁场采集工作台](hardware/xz-control/README.md)：Linux 键盘/鼠标点动、动作流程、空载基线校准和原始/校正磁场记录。采集数据保留在本地。
-- [旧单 MLX90393 固件](firmware/mlx90393_sensor/mlx90393_sensor.ino)：旧硬件迁移参考，不是当前笔杆板的完整固件。
+- [固件目录说明](firmware/README.md)：当前与历史固件清单。
+- [旧单 MLX90393 固件](firmware/legacy/mlx90393_sensor/mlx90393_sensor.ino)：旧硬件迁移参考，不是当前笔杆板的完整固件。
 - [Windows 环境与首次试笔](WINDOWS_SETUP.md)。
 - [研究文档导航](docs/README.md)。
 - [MuJoCo 仿真文档](docs/06-mujoco-simulation-platform/README.md)。
 - [机器人代码说明](src/brushbot/README.md)。
-- [圆板历史入口](hardware/round_sensor_v0/README.md)。
+- [圆板历史入口](archive/hardware/round_sensor_v0/README.md)。
 
 原有项目计划和实验记录按其记录日期阅读；当前笔杆板的接线、供电及验收状态以本页链接的长条板工程为准。

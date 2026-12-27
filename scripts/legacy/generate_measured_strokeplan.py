@@ -21,9 +21,9 @@ def extract_reference(run_dirs):
     setup = None
     passes = []
     for folder in map(Path, run_dirs):
-        current = json.loads((folder / 'setup.json').read_text())
-        spec = json.loads((folder / 'resolved.json').read_text())
-        manifest = json.loads((folder / 'manifest.json').read_text())
+        current = json.loads((folder / 'setup.json').read_text(encoding='utf-8'))
+        spec = json.loads((folder / 'resolved.json').read_text(encoding='utf-8'))
+        manifest = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
         if manifest['status'] not in ('completed', 'fault', 'aborted', 'interrupted'):
             raise ValueError('source run is still running')
         if spec['path']['axis'] != '+x' or spec['motion']['speed_mm_s'] != 10:
@@ -40,7 +40,7 @@ def extract_reference(run_dirs):
             if not matches:
                 raise ValueError(f'incompatible reference context: {key}')
         groups = {}
-        for line in (folder / 'control.jsonl').read_text().splitlines():
+        for line in (folder / 'control.jsonl').read_text(encoding='utf-8').splitlines():
             row = json.loads(line)
             if row.get('phase', '').startswith('measure_'):
                 groups.setdefault(row['phase'], []).append(row)
@@ -107,7 +107,7 @@ def main():
         parser.error('output exists; choose another --output')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     plan.save(args.output)
-    args.output.with_suffix('.json').write_text(json.dumps(plan.meta, ensure_ascii=False, indent=2)+'\n')
+    args.output.with_suffix('.json').write_text(json.dumps(plan.meta, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     print(f'Saved {args.output}; candidate table: {plan.meta["reference_table"]["amplitude_uT"]} uT')
 
 
