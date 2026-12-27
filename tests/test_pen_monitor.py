@@ -345,7 +345,7 @@ def test_only_button_selected_frames_are_saved_and_preview_continues(preview_win
     w.serial.write(frame(43)[7:]+frame(44)); w.tick()
     w.serial.write(frame(45)+frame(46)[:7]); w.record_button.click()
     assert first.read_bytes().splitlines()==(frame(44)+frame(45)).splitlines()
-    events = [json.loads(s) for s in first.with_suffix('.jsonl').read_text().splitlines()]
+    events = [json.loads(s) for s in first.with_suffix('.jsonl').read_text(encoding='utf-8').splitlines()]
     assert events[0]['event']=='recording_started' and events[0]['baseline']['pen']==[-50,-60,-10]
     assert events[-1]['reason']=='manual' and events[-1]['frames']==2
     assert w.recording is None and w.record_button.text()=='开始采集'
@@ -355,7 +355,7 @@ def test_only_button_selected_frames_are_saved_and_preview_continues(preview_win
     second = w.recording.path
     w.serial.write(frame(47)); w.tick(); w.connect_button.click()
     assert not w.record_button.isEnabled() and second!=first and second.read_bytes().splitlines()==frame(47).splitlines()
-    assert json.loads(second.with_suffix('.jsonl').read_text().splitlines()[-1])['reason']=='disconnect'
+    assert json.loads(second.with_suffix('.jsonl').read_text(encoding='utf-8').splitlines()[-1])['reason']=='disconnect'
     w.connect_button.click()
     assert w.recording is None and len(list(w.log_dir.iterdir()))==4
 
