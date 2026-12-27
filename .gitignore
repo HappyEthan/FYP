@@ -57,3 +57,11 @@ output/
 
 # Local sensor capture package; the tracked root manifest remains the index
 data/sensor/delta_b/
+
+# 固件编译产物；固件源码单独保留
+firmware/*/build/
+
+# 本地生成的预览、实验运行结果与海报导出
+outputs/
+runs/
+poster/
