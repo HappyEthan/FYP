@@ -3,7 +3,7 @@
 
 用法 (单行):
     python scripts/analysis/compare_filters.py
-    python scripts/analysis/compare_filters.py path/to/*.csv --out docs/01-monitor-filter/filter-comparison.md
+    python scripts/analysis/compare_filters.py path/to/*.csv --out docs/90-other/signal-monitor/filter-comparison.md
 
 默认跑 delta_b_v0_20260724/ 全部数据. 装配态 E0 数据到位后, 用装配态 CSV
 重跑同一命令即可重新选型 (spec §4).
@@ -309,7 +309,7 @@ def main(argv=None):
     ap.add_argument("csvs", nargs="*", help="ΔB CSV; 默认 delta_b_v0_20260724/ 全部")
     ap.add_argument(
         "--out",
-        default=str(ROOT / "docs" / "01-monitor-filter" / "experiments" / "filter-comparison.md"),
+        default=str(ROOT / "docs" / "90-other" / "signal-monitor" / "experiments" / "filter-comparison.md"),
     )
     args = ap.parse_args(argv)
 
@@ -328,7 +328,7 @@ def main(argv=None):
 
     out_md = Path(args.out)
     asset_dir = (
-        ROOT / "docs" / "assets" / "01-monitor-filter" / "generated" / "filter"
+        ROOT / "docs" / "assets" / "other" / "signal-monitor" / "generated" / "filter"
     )
     asset_dir.mkdir(parents=True, exist_ok=True)
     out_png = asset_dir / "filter-comparison.png"

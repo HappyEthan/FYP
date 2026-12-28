@@ -13,9 +13,9 @@
 | `control/` | 机械臂接口、运行时、Z 控制、夹爪、开环控制和厂商通信 |
 | `experiments/` | 实验引擎、采集、记录、服务、标定和数据分析 |
 | `simulation/` | 闭环仿真、MuJoCo 触觉模型和机器人模型资产 |
-| `monitor/` | 磁信号 Monitor 桌面应用 |
-| `pen_monitor/` | PenScope 分模块主实现 |
-| `exhibition/`、`exhibition_monitor/` | 展示服务与展示监控客户端 |
+| `monitor/` | 旧磁信号监视器（Signal Monitor）桌面应用 |
+| `pen_monitor/` | Monitor（原 PenScope）分模块主实现 |
+| `exhibition/`、`exhibition_monitor/` | 展示工作站服务与客户端 |
 | `legacy/` | 旧 V2 演示管线与旧示例；新入口不依赖它 |
 
 `planning/` 中 `target_strokeplan.py` 是当前 V3 目标契约，`strokeplan.py` 是仍被

@@ -1,4 +1,6 @@
-# PenScope · Windows 三维监测与触觉毛笔使用指南
+# Monitor（原 PenScope） · Windows 三维监测与触觉毛笔使用指南
+
+> 文档主线称该平台为 Monitor；包名、目录、源码和单文件脚本名仍暂用 PenScope。板块文档见 [Monitor 数采平台](../../../docs/04-monitor/README.md)。
 
 ## Windows 三维监测
 

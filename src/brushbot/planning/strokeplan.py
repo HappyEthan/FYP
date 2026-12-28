@@ -10,7 +10,7 @@ z 帧纪律 (审计 R3 修正, 2026-08-10):
 - `to_gd_series`/`to_open_z_series` 服务 **压深正向帧** (z_surface + 压深,
   ZController/sim_loop/TactileExecutor 的内部约定). 真机接入时两帧的符号定点
   见 docs/risk-register.md R20.
-见 docs/02-strokeplan/archive/v2-pipeline.md
+见 docs/03-strokeplan/archive/v2-pipeline.md
 """
 import json
 from dataclasses import dataclass, field

@@ -6,22 +6,24 @@
 
 | 路径 | 内容 |
 |---|---|
-| [`apps/penscope/`](apps/penscope/README.md) | PenScope 单文件发布版、启动器、打包脚本、设计与复核报告 |
+| [`apps/penscope/`](apps/penscope/README.md) | Monitor（原 PenScope）单文件发布版、启动器与打包脚本 |
 | [`src/brushbot/`](src/brushbot/README.md) | 分模块主实现：`core/`、`planning/`、`control/`、`experiments/`、`simulation/`、桌面与展示应用 |
 | [`scripts/`](scripts/README.md) | 按分析、标定、计划、操作、历史和分析工具分类的脚本入口 |
 | [`tests/`](tests/README.md) | 按领域、脚本类别、GUI、浏览器和固件分组的测试 |
 | [`firmware/`](firmware/README.md) | 当前笔杆板/USB 固件与历史固件 |
 | [`hardware/`](hardware/README.md) | 当前板卡与实验平台；历史圆板在 `archive/hardware/` |
-| [`docs/`](docs/README.md) | 八个研究项目的文档导航 |
+| [`docs/`](docs/README.md) | 四个板块的文档导航；跨板块与暂缓资料在 `90-other/` |
 | `configs/` | 版本化的实验模板、安装模板和笔画模板 |
 | `runs/`、`outputs/`、`recordings/`、`data/` | 本机采集与生成数据，不进入 Git |
 
-## PenScope 0.18.4 · 触觉毛笔交接
+> 文档中的 **Monitor** 指当前毛笔数采平台；早期磁信号监视器称 **Signal Monitor**。代码目录和单文件脚本仍保留 PenScope 名称。
+
+## Monitor（原 PenScope）0.18.4 · 触觉毛笔交接
 
 **拿到笔后先看 [Windows / macOS 安装与第一次试笔](src/brushbot/pen_monitor/README.md)。** 已有配套固件时无需重刷。将 SW1 拨到 USB，用数据线连接，确认三个传感器正常后悬空归零。连接默认 100 Hz，只做预览，按 **开始采集** 才保存数据。
 
 - [分模块主实现](src/brushbot/pen_monitor/)提供三轴曲线、笔锋罗盘、IMU 整笔姿态和纸面挤压预览。换电脑时按指南重新做三姿态标定，地磁补偿参数保存在本机。
-- [单文件发布版与启动器](apps/penscope/README.md)：`apps/penscope/` 保存可直接运行的 Python 单文件版、桌面启动器、打包脚本和设计/复核报告；依赖见 [PenScope 依赖](apps/penscope/requirements.txt)。
+- [单文件发布版与启动器](apps/penscope/README.md)：`apps/penscope/` 保存可直接运行的 Python 单文件版、桌面启动器与打包脚本；依赖见 [Monitor 依赖](apps/penscope/requirements.txt)。
 - [长条板 USB 固件](firmware/pen_strip_teammate/README.md)包含 ESP32-S3 引脚、编译烧录步骤和 21 列数据格式。
 - [离线测试](tests/pen_monitor/test_pen_monitor.py)覆盖数据解析、校准、断流、记录和显示。个人采集数据、设备标定和应用构建产物留在本机。
 
@@ -37,7 +39,7 @@
 
 SW1 强制选择 USB 或电池供电。所选电源接入即上电，缺失时不自动回退。板上不充电，SW1 只切换电源。本分支提供 USB 通信，BLE 演示固件尚未实现。
 
-2026-11-05 正式 PCB 已将 U5 旁 VSYS 短颈改为 0.40 mm，并采用平滑渐变接入焊盘；此前 USB 孔避让和电池 GND 丝印调整均保留。原工程保存重开后 DRC 0、27/27 网络连通，新 Gerber 连通检查通过。以上是制板前的验证记录。实物 USB 采集及校准请按上方 PenScope 指南操作。
+2026-11-05 正式 PCB 已将 U5 旁 VSYS 短颈改为 0.40 mm，并采用平滑渐变接入焊盘；此前 USB 孔避让和电池 GND 丝印调整均保留。原工程保存重开后 DRC 0、27/27 网络连通，新 Gerber 连通检查通过。以上是制板前的验证记录。实物 USB 采集及校准请按上方 Monitor（原 PenScope）指南操作。
 
 ![当前 Gerber 正反面 CAM 预览](hardware/pen_sensor_strip_v1/verification/20261105_vsys/PCB_Gerber_top_bottom.png)
 
@@ -48,7 +50,7 @@ SW1 强制选择 USB 或电池供电。所选电源接入即上电，缺失时�
 - [旧单 MLX90393 固件](firmware/legacy/mlx90393_sensor/mlx90393_sensor.ino)：旧硬件迁移参考，不是当前笔杆板的完整固件。
 - [Windows 环境与首次试笔](WINDOWS_SETUP.md)。
 - [研究文档导航](docs/README.md)。
-- [MuJoCo 仿真文档](docs/06-mujoco-simulation-platform/README.md)。
+- [MuJoCo 仿真文档](docs/02-robot-control/simulation/README.md)。
 - [机器人代码说明](src/brushbot/README.md)。
 - [圆板历史入口](archive/hardware/round_sensor_v0/README.md)。
 

@@ -139,7 +139,7 @@ canvas{width:100%;display:block;border-radius:5px;cursor:crosshair}
     </div>
   </div>
   <p class="hint">数据：真机 MLX90393 @100 Hz，ΔB = B − B0（每段自带基线）。单位 µT。
-  分析见 <span class="mono">docs/01-monitor-filter/sensor-v0-results.md</span>。</p>
+  分析见 <span class="mono">docs/90-other/signal-monitor/sensor-v0-results.md</span>。</p>
 </div>
 <script>
 const DATA = __DATA__;

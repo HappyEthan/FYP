@@ -5,7 +5,7 @@
   - 横向位移 dxy                                     → 拖拽弯(方向=反运动方向)
   - 只在接触时(penetration>阈值)有信号; 抬笔→ΔB=0
 形变经触角模型 sensor_B → 合成 ΔB。输入轨迹可以来自独立的仿真或回放；
-这里不执行机械臂书写。见 docs/06-mujoco-simulation-platform/archive/fem-design.md / deltaB-control.md.
+这里不执行机械臂书写。见 docs/02-robot-control/simulation/archive/fem-design.md / deltaB-control.md.
 """
 import numpy as np
 from brushbot.core import config

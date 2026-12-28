@@ -35,8 +35,8 @@ def _frontmatter(project, status="draft"):
 
 def test_accepts_new_local_document_with_matching_metadata(tmp_path):
     _write(
-        tmp_path / "docs" / "01-monitor-filter" / "design" / "new-design.md",
-        _frontmatter("01-monitor-filter"),
+        tmp_path / "docs" / "01-hardware" / "design" / "new-design.md",
+        _frontmatter("01-hardware"),
     )
 
     result = _run_checker(tmp_path)
@@ -47,7 +47,7 @@ def test_accepts_new_local_document_with_matching_metadata(tmp_path):
 
 def test_rejects_new_document_without_metadata(tmp_path):
     _write(
-        tmp_path / "docs" / "02-strokeplan" / "generation" / "new-plan.md",
+        tmp_path / "docs" / "03-strokeplan" / "generation" / "new-plan.md",
         "# 没有元信息\n",
     )
 
@@ -59,20 +59,20 @@ def test_rejects_new_document_without_metadata(tmp_path):
 
 def test_rejects_project_metadata_that_disagrees_with_folder(tmp_path):
     _write(
-        tmp_path / "docs" / "04-robot-control" / "wrong.md",
-        _frontmatter("03-transformer"),
+        tmp_path / "docs" / "02-robot-control" / "wrong.md",
+        _frontmatter("03-strokeplan"),
     )
 
     result = _run_checker(tmp_path)
 
     assert result.returncode == 1
-    assert "project 应为 04-robot-control" in result.stdout
+    assert "project 应为 02-robot-control" in result.stdout
 
 
 def test_rejects_obsolete_sync_directory(tmp_path):
     _write(
-        tmp_path / "docs" / "同步" / "02-strokeplan" / "contract.md",
-        _frontmatter("02-strokeplan", status="stable"),
+        tmp_path / "docs" / "同步" / "02-robot-control" / "contract.md",
+        _frontmatter("02-robot-control", status="stable"),
     )
 
     result = _run_checker(tmp_path)
@@ -83,8 +83,8 @@ def test_rejects_obsolete_sync_directory(tmp_path):
 
 def test_rejects_obsolete_sync_metadata(tmp_path):
     _write(
-        tmp_path / "docs" / "05-data-acquisition" / "protocol" / "capture.md",
-        _frontmatter("05-data-acquisition").replace("status: draft\n", "status: draft\nsync: local\n"),
+        tmp_path / "docs" / "04-monitor" / "protocol" / "capture.md",
+        _frontmatter("04-monitor").replace("status: draft\n", "status: draft\nsync: local\n"),
     )
 
     result = _run_checker(tmp_path)
@@ -115,11 +115,11 @@ def test_rejects_legacy_archive_directory(tmp_path):
 
 
 def test_grandfathers_existing_document_from_allowlist(tmp_path):
-    legacy_doc = tmp_path / "docs" / "03-transformer" / "design" / "legacy.md"
+    legacy_doc = tmp_path / "docs" / "90-other" / "transformer" / "design" / "legacy.md"
     _write(legacy_doc, "# 历史文档没有元信息\n")
     _write(
         tmp_path / "docs" / "其他" / "history" / "legacy-document-allowlist.txt",
-        "docs/03-transformer/design/legacy.md\n",
+        "docs/90-other/transformer/design/legacy.md\n",
     )
 
     result = _run_checker(tmp_path)
@@ -129,8 +129,8 @@ def test_grandfathers_existing_document_from_allowlist(tmp_path):
 
 def test_rejects_unknown_status_value(tmp_path):
     _write(
-        tmp_path / "docs" / "06-mujoco-simulation-platform" / "models" / "model.md",
-        _frontmatter("06-mujoco-simulation-platform", status="finished"),
+        tmp_path / "docs" / "02-robot-control" / "simulation" / "models" / "model.md",
+        _frontmatter("02-robot-control", status="finished"),
     )
 
     result = _run_checker(tmp_path)
@@ -148,14 +148,15 @@ def test_rejects_markdown_inside_assets(tmp_path):
     assert "assets 目录不能存放 Markdown 文档" in result.stdout
 
 
-def test_accepts_image_to_strokeplan_baseline_document(tmp_path):
+def test_accepts_stroke_library_document(tmp_path):
     _write(
         tmp_path
         / "docs"
-        / "07-image-to-strokeplan-baseline"
+        / "03-strokeplan"
+        / "stroke-library"
         / "template-migration"
         / "baseline.md",
-        _frontmatter("07-image-to-strokeplan-baseline"),
+        _frontmatter("03-strokeplan"),
     )
 
     result = _run_checker(tmp_path)
@@ -163,19 +164,32 @@ def test_accepts_image_to_strokeplan_baseline_document(tmp_path):
     assert result.returncode == 0, result.stdout + result.stderr
 
 
-def test_accepts_system_evaluation_document(tmp_path):
+def test_accepts_tracked_other_document_with_other_metadata(tmp_path):
     _write(
         tmp_path
         / "docs"
-        / "08-system-evaluation"
+        / "90-other"
+        / "system-evaluation"
         / "ablations"
         / "open-vs-closed-loop.md",
-        _frontmatter("08-system-evaluation"),
+        _frontmatter("other"),
     )
 
     result = _run_checker(tmp_path)
 
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_rejects_90_other_document_with_project_owner(tmp_path):
+    _write(
+        tmp_path / "docs" / "90-other" / "signal-monitor" / "wrong.md",
+        _frontmatter("04-monitor"),
+    )
+
+    result = _run_checker(tmp_path)
+
+    assert result.returncode == 1
+    assert "project 应为 other" in result.stdout
 
 
 def test_accepts_other_document_with_other_metadata(tmp_path):
@@ -192,7 +206,7 @@ def test_accepts_other_document_with_other_metadata(tmp_path):
 def test_rejects_other_document_with_project_owner(tmp_path):
     _write(
         tmp_path / "docs" / "其他" / "references" / "misclassified.md",
-        _frontmatter("01-monitor-filter"),
+        _frontmatter("04-monitor"),
     )
 
     result = _run_checker(tmp_path)
@@ -242,7 +256,7 @@ def test_rejects_unknown_asset_owner_directory(tmp_path):
 
 def test_accepts_resource_under_project_asset_directory(tmp_path):
     _write(
-        tmp_path / "docs" / "assets" / "04-robot-control" / "figure.png",
+        tmp_path / "docs" / "assets" / "02-robot-control" / "figure.png",
         "not-an-image",
     )
 
@@ -264,10 +278,10 @@ def test_rejects_markdown_nested_inside_assets(tmp_path):
         tmp_path
         / "docs"
         / "assets"
-        / "02-strokeplan"
+        / "03-strokeplan"
         / "generated"
         / "notes.md",
-        _frontmatter("02-strokeplan"),
+        _frontmatter("03-strokeplan"),
     )
 
     result = _run_checker(tmp_path)

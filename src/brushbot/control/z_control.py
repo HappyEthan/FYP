@@ -4,7 +4,7 @@
   e = |ΔB_d| − |ΔB_meas|
   前馈为主, 积分仅补残差.
 
-见 docs/04-robot-control/archive/z-control-design.md
+见 docs/02-robot-control/archive/z-control-design.md
 """
 import numpy as np
 
@@ -41,7 +41,7 @@ class ZController:
         dt : 控制周期 (s)
         kp/ki : 误差到压深的比例/积分增益。默认数字来自早期裸态仿真，
             不作为当前 StrokePlan 真机参数；现行单笔反馈入口显式使用 ki=0。
-            控制思路见 docs/04-robot-control/archive/z-control-design.md。
+            控制思路见 docs/02-robot-control/archive/z-control-design.md。
         z_surface : 纸面高度 (m)
         dz_margin : 积分限幅 ±m
         noise_std : 噪声标准差 (μT), 全带宽裸态口径，接滤波后必须显式传滤波后 σ；用于接触判定

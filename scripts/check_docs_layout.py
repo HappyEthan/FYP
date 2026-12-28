@@ -6,17 +6,14 @@ from pathlib import Path
 
 
 PROJECTS = (
-    "01-monitor-filter",
-    "02-strokeplan",
-    "03-transformer",
-    "04-robot-control",
-    "05-data-acquisition",
-    "06-mujoco-simulation-platform",
-    "07-image-to-strokeplan-baseline",
-    "08-system-evaluation",
+    "01-hardware",
+    "02-robot-control",
+    "03-strokeplan",
+    "04-monitor",
 )
+OTHER_TRACKED = "90-other"
 ASSET_OWNERS = {*PROJECTS, "other"}
-ALLOWED_TOP_LEVEL = {*PROJECTS, "README.md", "assets", "其他", "tmp"}
+ALLOWED_TOP_LEVEL = {*PROJECTS, OTHER_TRACKED, "README.md", "assets", "其他", "tmp"}
 ALLOWED_STATUS = {"draft", "active", "stable", "archived"}
 DEFAULT_ALLOWLIST = Path("docs/其他/history/legacy-document-allowlist.txt")
 
@@ -112,12 +109,12 @@ def validate_repository(repo_root, allowlist_path=DEFAULT_ALLOWLIST):
         if parts[0] == "assets":
             errors.append(f"{relative}: assets 目录不能存放 Markdown 文档")
             continue
-        if parts[0] not in {*PROJECTS, "其他"}:
+        if parts[0] not in {*PROJECTS, "其他", OTHER_TRACKED}:
             continue
         if relative in legacy_paths:
             continue
 
-        if parts[0] == "其他":
+        if parts[0] in {"其他", OTHER_TRACKED}:
             expected_project = "other"
         else:
             expected_project = parts[0]
