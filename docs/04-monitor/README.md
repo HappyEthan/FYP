@@ -13,7 +13,8 @@ Monitor 是当前毛笔数采平台的主线名称。原 **PenScope** 是同一�
 
 | 入口 | 内容 |
 |---|---|
-| [apps/penscope/README.md](../../apps/penscope/README.md) | 单文件发布版、启动器、依赖与运行方式。 |
+| [scripts/run_monitor.py](../../scripts/run_monitor.py) | 新 Monitor 的常用源码启动入口（模块化主实现）。 |
+| [apps/penscope/README.md](../../apps/penscope/README.md) | 单文件发布版、打包入口、依赖与运行方式。 |
 | [src/brushbot/pen_monitor/README.md](../../src/brushbot/pen_monitor/README.md) | 分模块主实现、连接、校准、记录和回放指南。 |
 | [硬件与固件板块](../01-hardware/README.md) | 笔杆板、PICO 固件和长条板固件入口。 |
 

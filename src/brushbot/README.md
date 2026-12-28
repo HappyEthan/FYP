@@ -31,6 +31,8 @@ from brushbot.planning.target_strokeplan import StrokePlan
 from brushbot.control.runtime import RealClock
 ```
 
-桌面应用可用 `python -m brushbot.monitor`、`python -m brushbot.pen_monitor` 等入口。
+新 Monitor 可用 `python scripts/run_monitor.py` 启动，旧 Signal Monitor 可用
+`python scripts/run_signal_monitor.py` 或 `python -m brushbot.monitor` 启动；也可直接使用
+`python -m brushbot.pen_monitor` 等模块入口。
 所有实验脚本入口的索引见 [`scripts/README.md`](../../scripts/README.md)，测试说明见
 [`tests/README.md`](../../tests/README.md)。

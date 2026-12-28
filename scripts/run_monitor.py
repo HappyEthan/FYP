@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""启动 Monitor 主界面，无需手动设置 PYTHONPATH。"""
+"""启动 Monitor 主界面（模块化主实现），无需手动设置 PYTHONPATH。"""
 
 from pathlib import Path
 import os
@@ -11,9 +11,10 @@ def main() -> int:
     sys.path.insert(0, str(root / "src"))
     os.chdir(root)
 
-    from brushbot.monitor.window import main as monitor_main
+    from brushbot.pen_monitor.__main__ import main as monitor_main
 
-    return monitor_main(sys.argv)
+    monitor_main()
+    return 0
 
 
 if __name__ == "__main__":

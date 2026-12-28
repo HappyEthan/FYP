@@ -3,7 +3,8 @@
 > 文档主线将该平台称为 **Monitor**；本目录、包和单文件脚本仍暂用 PenScope 名称。完整文档见 [docs/04-monitor](../../docs/04-monitor/README.md)。
 
 本目录统一保存 Monitor 单文件发布版、桌面启动器、打包脚本和依赖。
-分模块主实现仍位于 [`src/brushbot/pen_monitor/`](../../src/brushbot/pen_monitor/README.md)；
+分模块主实现的常用源码启动入口是 [`scripts/run_monitor.py`](../../scripts/run_monitor.py)，
+实现仍位于 [`src/brushbot/pen_monitor/`](../../src/brushbot/pen_monitor/README.md)；
 单文件版是面向不需要安装整个仓库的发布入口。
 
 ## 目录
@@ -14,7 +15,7 @@
 | `requirements.txt` | 单文件版与分模块桌面端运行依赖（含 OpenCV） |
 | `dev/PenScope-白点识别测试.py` | 白点识别/相机取流的独立开发测试工具，不是主程序依赖 |
 | `assets/` | 白点预览图、相机标定板等应用资料 |
-| `launchers/pen_monitor_app.py` | 启动分模块主实现，也可作为 PyInstaller 入口 |
+| `launchers/pen_monitor_app.py` | PyInstaller 打包入口；源码启动新 Monitor 使用 `scripts/run_monitor.py` |
 | `launchers/build_pen_monitor_app.sh` | macOS PyInstaller 打包脚本 |
 | `launchers/启动笔杆监控.command` | macOS 一键启动分模块主实现 |
 | `configs/`、`output/`、`tmp/` | 本机设备偏好、预览/构建产物和开发验证材料；按仓库规则不入 Git |
@@ -28,11 +29,14 @@ python -m pip install -r apps/penscope/requirements.txt
 python apps/penscope/PenScope-监测脚本-v2.py
 ```
 
-分模块主实现，从仓库根目录执行：
+分模块主实现，从仓库根目录使用安装了依赖的 Python 环境执行（安装示例见
+[`src/brushbot/pen_monitor/README.md`](../../src/brushbot/pen_monitor/README.md)）：
 
 ```powershell
-python apps/penscope/launchers/pen_monitor_app.py
+python scripts/run_monitor.py
 ```
+
+`apps/penscope/launchers/pen_monitor_app.py` 保留为 PyInstaller 打包入口。
 
 ## 文档
 

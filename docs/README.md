@@ -39,6 +39,7 @@ Git 跟踪本页、四个板块和 `90-other/`；`docs/其他/`、`docs/assets/`
 
 - [仓库结构总览](../README.md#仓库结构)
 - [brushbot 源码包](../src/brushbot/README.md)
+- [Monitor 启动脚本（scripts/run_monitor.py）](../scripts/run_monitor.py)
 - [Monitor 单文件发布版与启动器](../apps/penscope/README.md)
 - [分模块实现（brushbot.pen_monitor）](../src/brushbot/pen_monitor/README.md)
 - [脚本分类与常用入口](../scripts/README.md)

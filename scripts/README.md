@@ -8,7 +8,8 @@
 
 | 脚本 | 用途 |
 |---|---|
-| `run_monitor.py` | 启动磁信号 Monitor |
+| `run_monitor.py` | 启动新的 Monitor（模块化主实现） |
+| `run_signal_monitor.py` | 启动旧信号监视器（Signal Monitor） |
 | `clamp_brush.py` | 人工确认后只控制夹爪开口 |
 | `return_to_origin.py` | 安全回固定笛卡尔原点 |
 | `run_strokeplan_experiment.py` | 执行单个 StrokePlan 并录制磁数据与执行日志 |
@@ -44,5 +45,9 @@
 - `archive/brush2_202609/`：2026-09 brush2 历史实验脚本，冻结归档。
 - `run_strokeplan_trial.py` 与 `examples/legacy/write_air.py` 等历史操作请结合对应项目文档阅读。
 
-PenScope 的启动、打包与单文件发布入口统一位于 [`apps/penscope/`](../apps/penscope/README.md)，
-不放在本目录。各实验的理论边界、使用条件和原始记录请以 `docs/` 与对应 README 为准。
+Monitor 的常用源码启动入口是 `scripts/run_monitor.py`；它需要安装
+[apps/penscope/requirements.txt](../apps/penscope/requirements.txt) 所属依赖的 Python 环境
+（例如仓库的 `.venv-pen-monitor`）。单文件发布版、打包脚本和 macOS 启动器仍位于
+[`apps/penscope/`](../apps/penscope/README.md)；旧 Signal Monitor 可用
+`scripts/run_signal_monitor.py` 或 `python -m brushbot.monitor` 启动。
+各实验的理论边界、使用条件和原始记录请以 `docs/` 与对应 README 为准。

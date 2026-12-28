@@ -9,7 +9,7 @@ status: active
 
 ## 功能与数据流
 
-本文对应 `src/brushbot/monitor/`，默认入口为 `python -m brushbot.monitor`。窗口读取串口或既有录制，扣除悬空静止基线，显示磁场变化并保存未经过显示平滑或显示裁剪的 ΔB。它与 `src/brushbot/exhibition_monitor/` 展示客户端不是同一个界面。
+本文对应 `src/brushbot/monitor/`，可用 `python -m brushbot.monitor` 或 [scripts/run_signal_monitor.py](../../../scripts/run_signal_monitor.py) 启动。窗口读取串口或既有录制，扣除悬空静止基线，显示磁场变化并保存未经过显示平滑或显示裁剪的 ΔB。它与 `src/brushbot/exhibition_monitor/` 展示客户端不是同一个界面。
 
 ## 当前软件状态
 
